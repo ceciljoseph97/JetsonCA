@@ -114,7 +114,7 @@ def detect(a, data, dev, say):
     for cam in clips:
         d, st = cam.parent.parent, cam.stem; out = d / "person_boxes" / f"{st}.npy"
         imgs = np.load(cam, mmap_mode="r"); gpu_sync(); t0 = time.perf_counter()
-        boxes = PB.detect(model, imgs, dev, 0.5, 16); gpu_sync(); dt = time.perf_counter() - t0
+        boxes = PB.detect(model, imgs, dev, 0.5, a.det_batch); gpu_sync(); dt = time.perf_counter() - t0
         t_det += dt; frames += len(imgs); out.parent.mkdir(exist_ok=True); np.save(out, boxes)
         lab = d / "labels" / f"{st}.json"
         if lab.exists():
@@ -140,6 +140,12 @@ def detect(a, data, dev, say):
          "mean_iou": round(float(np.mean(ious)), 3) if ious else None, "gt_frames": n_gt}
     say(f"detector: {frames} frames, {r['batched_ms_per_frame']} ms/frame batched, single frame p50 {r['single_frame_ms'].get('p50')} ms; "
         f"recall@0.5 {r['recall_at_iou_0_5']}, mean IoU {r['mean_iou']}")
+    del model                                           # free the detector before the model stage (8 GB shared memory on a Jetson)
+    try:
+        import torch
+        if torch.cuda.is_available(): torch.cuda.empty_cache()
+    except Exception:
+        pass
     return r
 
 
@@ -296,7 +302,7 @@ def index_html(od, rep, md):
         '<a href="profile_model.txt">profile_model.txt</a> <a href="bench.log">bench.log</a></p>', encoding="utf-8")
 
 
-HAR_ONLY = {"--people": 1, "--clocks": 1, "--scene": 1, "--activities": 1, "--data": 1, "--keep-data": 0, "--har-checkpoint": 1}
+HAR_ONLY = {"--people": 1, "--clocks": 1, "--scene": 1, "--activities": 1, "--data": 1, "--keep-data": 0, "--har-checkpoint": 1, "--det-batch": 1}
 SHARED = {"--device": 1, "--torch-profile": 0, "--no-cprofile": 0, "--micro-iters": 1, "--out": 1}
 
 
@@ -320,6 +326,8 @@ def main(argv=None, repo_root=None, ds_root=None):
     ap.add_argument("--activities", default="walk_slow,walk_fast,sit_floor,stand_up,wave,exercise,stand_idle")
     ap.add_argument("--data", default=None, help="reuse an existing clip set (skip the simulation)")
     ap.add_argument("--keep-data", action="store_true", help="keep the generated clips (default: deleted after the run)")
+    ap.add_argument("--det-batch", type=int, default=int(os.environ.get("HAR_SIM_DET_BATCH", 16)),
+                    help="person-detector batch (frames per forward); lower it on small GPUs, e.g. 4 on a Jetson Orin")
     ap.add_argument("--micro-iters", type=int, default=20); ap.add_argument("--torch-profile", action="store_true")
     ap.add_argument("--no-cprofile", action="store_true")
     ap.add_argument("--out", default=os.environ.get("SIM_BENCH_OUT", str(Path(sys.executable).parent / "sim_bench_out") if FROZEN else "sim_bench_out"))
