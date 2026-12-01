@@ -1,0 +1,48 @@
+         48657283 function calls (47942913 primitive calls) in 757.035 seconds
+
+   Ordered by: cumulative time
+   List reduced from 5850 to 40 due to restriction <40>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000  757.108  757.108 har_sim_bench.py:101(simulate)
+        1    0.001    0.001  757.100  757.100 discosim/tools/har_clips.py:403(main)
+        1    0.020    0.020  757.095  757.095 discosim/tools/har_clips.py:352(run_generate)
+       14    0.101    0.007  638.352   45.597 discosim/engine.py:324(record)
+     1008    0.058    0.000  566.731    0.562 discosim/engine.py:346(camera_cb)
+     3024    0.038    0.000  564.899    0.187 discosim/engine.py:87(render_camera)
+     4650    0.156    0.000  468.216    0.101 pyvista/plotting/plotter.py:2535(render)
+     3033  467.790    0.154  467.790    0.154 {method 'Render' of 'vtkmodules.vtkRenderingOpenGL2.vtkXOpenGLRenderWindow' objects}
+     1008    0.008    0.000  402.568    0.399 discosim/engine.py:345(<lambda>)
+     1008    0.062    0.000  397.174    0.394 discosim/sensors/render.py:146(render)
+    15531    0.568    0.000  145.971    0.009 discosim/avatar/skinned.py:207(pose_source)
+46645/12857    0.684    0.000  119.718    0.009 pyvista/_deprecate_positional_args.py:200(inner_f)
+       15    0.002    0.000  115.440    7.696 discosim/engine.py:174(set_scenario)
+       15    0.001    0.000  111.719    7.448 discosim/avatar/skinned.py:254(attach_footlock)
+       15    0.247    0.016  111.718    7.448 discosim/avatar/ik.py:42(__init__)
+     1008    0.559    0.001   98.479    0.098 discosim/sensors/render.py:190(render)
+    21169    0.509    0.000   90.668    0.004 discosim/avatar/motion.py:277(pose)
+38872/28373    1.627    0.000   67.110    0.002 discosim/avatar/motion.py:252(_eval)
+    28847    0.994    0.000   63.596    0.002 discosim/avatar/motion.py:105(frame)
+    28847    8.513    0.000   59.491    0.002 discosim/avatar/motion.py:108(<listcomp>)
+4527/4518   53.478    0.012   53.584    0.012 {method 'Update' of 'vtkmodules.vtkCommonExecutionModel.vtkAlgorithm' objects}
+     3033    0.190    0.000   51.634    0.017 pyvista/plotting/utilities/regression.py:86(run_image_filter)
+     2025    0.099    0.000   51.586    0.025 pyvista/plotting/plotter.py:6972(screenshot)
+     1008    0.598    0.001   48.641    0.048 pyvista/plotting/plotter.py:6144(get_image_depth)
+16310/16035    0.231    0.000   43.898    0.003 discosim/avatar/motion.py:327(idle_mode)
+     1008    0.233    0.000   43.739    0.043 discosim/sensors/render.py:238(render)
+   799521   28.575    0.000   38.134    0.000 discosim/avatar/motion.py:45(q_to_mat)
+    34362   36.773    0.001   36.986    0.001 discosim/avatar/skinned.py:169(joint_world)
+     1512    0.016    0.000   34.459    0.023 discosim/engine.py:258(body)
+     2520    0.045    0.000   34.305    0.014 discosim/avatar/skinned.py:260(surface)
+     1008    0.137    0.000   27.979    0.028 discosim/avatar/skinned.py:263(surface_and_velocity)
+     1008    0.050    0.000   27.722    0.028 discosim/engine.py:263(radar_frame)
+     3024    0.038    0.000   25.469    0.008 discosim/engine.py:60(renderer)
+     7204    0.718    0.000   22.204    0.003 discosim/avatar/motion.py:287(<listcomp>)
+   793122   13.505    0.000   21.615    0.000 discosim/avatar/motion.py:51(q_slerp)
+     1008    0.281    0.000   19.068    0.019 discosim/sensors/radar/fast.py:204(frame)
+333721/197619    1.377    0.000   18.935    0.000 pyvista/core/utilities/misc.py:570(__setattr__)
+        9    0.007    0.001   16.764    1.863 discosim/sensors/render.py:171(__init__)
+  1720200    9.668    0.000   16.670    0.000 numpy/linalg/linalg.py:2383(norm)
+  1087/65    0.013    0.000   15.417    0.237 <frozen importlib._bootstrap>:1022(_find_and_load)
+
+

@@ -1,7 +1,7 @@
 {
- "status": "fail",
- "stage": "detect",
- "run_id": "har_sim_20261201_205104",
+ "status": "pass",
+ "stage": "done",
+ "run_id": "har_sim_20261201_212114",
  "device": "cuda",
  "people": [
   "rb_female_adult_07",
@@ -19,7 +19,8 @@
   "scene": "lab_room",
   "activities": "walk_slow,walk_fast,sit_floor,stand_up,wave,exercise,stand_idle",
   "data": null,
-  "keep_data": false,
+  "keep_data": true,
+  "det_batch": 4,
   "micro_iters": 20,
   "torch_profile": true,
   "no_cprofile": false,
@@ -28,21 +29,21 @@
  "stages": [
   {
    "name": "simulate",
-   "wall_s": 735.21,
-   "cpu_s": 2222.94,
-   "cpu_pct_of_one_core": 302.0,
-   "rss_peak_mb": 2294.6,
+   "wall_s": 757.13,
+   "cpu_s": 2237.98,
+   "cpu_pct_of_one_core": 296.0,
+   "rss_peak_mb": 1400.9,
    "t_start_s": 0.51,
-   "t_end_s": 735.21,
-   "gpu_peak_mb": 32.8,
+   "t_end_s": 757.13,
+   "gpu_peak_mb": 21.6,
    "by_package": {
     "builtin": {
-     "s": 563.24,
-     "pct": 76.6
+     "s": 571.32,
+     "pct": 75.5
     },
     "other": {
-     "s": 171.94,
-     "pct": 23.4
+     "s": 185.72,
+     "pct": 24.5
     },
     "numpy/scipy": {
      "s": 0.0,
@@ -53,37 +54,406 @@
      "pct": 0.0
     }
    },
-   "per_item": "52.5 s / take"
+   "per_item": "54.1 s / take"
+  },
+  {
+   "name": "detect",
+   "wall_s": 107.54,
+   "cpu_s": 31.13,
+   "cpu_pct_of_one_core": 29.0,
+   "rss_peak_mb": 2653.3,
+   "t_start_s": 757.75,
+   "t_end_s": 864.79,
+   "gpu_peak_mb": 624.4,
+   "by_package": {
+    "builtin": {
+     "s": 90.94,
+     "pct": 84.6
+    },
+    "other": {
+     "s": 16.01,
+     "pct": 14.9
+    },
+    "har_sim": {
+     "s": 0.57,
+     "pct": 0.5
+    }
+   },
+   "per_item": "99.66 ms / frame"
+  },
+  {
+   "name": "model",
+   "wall_s": 26.6,
+   "cpu_s": 33.07,
+   "cpu_pct_of_one_core": 124.0,
+   "rss_peak_mb": 2908.5,
+   "t_start_s": 864.89,
+   "t_end_s": 891.52,
+   "gpu_peak_mb": 821.6,
+   "by_package": {
+    "har_sim": {
+     "s": 10.36,
+     "pct": 39.0
+    },
+    "builtin": {
+     "s": 9.34,
+     "pct": 35.2
+    },
+    "other": {
+     "s": 6.86,
+     "pct": 25.8
+    }
+   },
+   "per_item": "72.97 ms / clip (forward)"
   }
  ],
- "error": "RuntimeError: NVML_SUCCESS == r INTERNAL ASSERT FAILED at \"/opt/pytorch/c10/cuda/CUDACachingAllocator.cpp\":1154, please report a bug to PyTorch. ",
+ "error": null,
  "sim": {
   "takes": 14,
-  "s_per_take": 52.52,
+  "s_per_take": 54.08,
   "take_s": 12.0
  },
- "sheet": null,
+ "detector": {
+  "compute": {
+   "mmacs": 10668.2,
+   "gflops": 21.336,
+   "achieved_gflops_per_s": 213.3,
+   "mmacs_by_block": {
+    "roi_heads": 6174.61,
+    "backbone": 3629.39,
+    "rpn": 864.21
+   },
+   "mmacs_by_op": {
+    "conv2d": 4493.59,
+    "linear": 6174.61
+   },
+   "counted": "conv1d/2d/3d, linear, multihead_attention (Tq,Tk), transformer_encoder_layer, lstm/gru/rnn",
+   "excluded": "norm, activation, pooling, softmax, elementwise"
+  },
+  "clips": 14,
+  "frames": 1008,
+  "batched_ms_per_frame": 99.66,
+  "single_frame_ms": {
+   "n": 20,
+   "mean": 101.0,
+   "p50": 100.05,
+   "p95": 108.11,
+   "max": 110.44
+  },
+  "recall_at_iou_0_5": 0.876,
+  "mean_iou": 0.773,
+  "gt_frames": 1008
+ },
+ "model": {
+  "checkpoint": "/home/cj/AIDisco/JetsonCA/simbench/src/multimodalhar/dist/multimodalhar-simbench-linux-arm64/sim_bench/_internal/artifacts/har_sim_v3_Cdet_s2/best_har_sim.pt",
+  "params": 3114508,
+  "device": "cuda",
+  "streams": [
+   "radar1",
+   "radar2",
+   "rgb",
+   "depth",
+   "thermal"
+  ],
+  "classes": [
+   "exercise",
+   "sit_floor",
+   "stand_idle",
+   "stand_up",
+   "walk_fast",
+   "walk_slow",
+   "wave"
+  ],
+  "crop": "detector",
+  "seq_len": 30,
+  "image_size": 112,
+  "eval": {
+   "lab_room|sync": {
+    "macro_f1": 1.0,
+    "acc": 1.0,
+    "n": 14,
+    "people": [
+     "rb_female_adult_07",
+     "rb_male_adult_02"
+    ],
+    "per_class_f1": {
+     "exercise": 1.0,
+     "sit_floor": 1.0,
+     "stand_idle": 1.0,
+     "stand_up": 1.0,
+     "walk_fast": 1.0,
+     "walk_slow": 1.0,
+     "wave": 1.0
+    },
+    "confusion": {
+     "exercise": {
+      "exercise": 2
+     },
+     "sit_floor": {
+      "sit_floor": 2
+     },
+     "stand_idle": {
+      "stand_idle": 2
+     },
+     "stand_up": {
+      "stand_up": 2
+     },
+     "walk_fast": {
+      "walk_fast": 2
+     },
+     "walk_slow": {
+      "walk_slow": 2
+     },
+     "wave": {
+      "wave": 2
+     }
+    },
+    "ms_per_clip": 166.0,
+    "without": {
+     "radar1": 0.9238095238095239,
+     "radar2": 1.0,
+     "rgb": 1.0,
+     "depth": 1.0,
+     "thermal": 1.0,
+     "radar1+radar2": 0.4666666666666667
+    },
+    "only": {
+     "radar only": 1.0,
+     "rgb only": 0.1090909090909091,
+     "depth only": 0.6333333333333334,
+     "thermal only": 0.37619047619047613
+    }
+   }
+  },
+  "forward_ms_batch1": {
+   "n": 12,
+   "mean": 73.03,
+   "p50": 72.97,
+   "p95": 73.51,
+   "max": 73.85
+  },
+  "data_prep_ms_per_clip": {
+   "n": 13,
+   "mean": 62.38,
+   "p50": 62.0,
+   "p95": 66.14,
+   "max": 69.63
+  },
+  "reference": {
+   "lab_room|sync": {
+    "macro_f1": 0.9641,
+    "acc": 0.9643,
+    "n": 56,
+    "radar_only": 0.9458,
+    "without_radar1": 0.8557
+   },
+   "lab_room|async": {
+    "macro_f1": 0.9628,
+    "acc": 0.9643,
+    "n": 56,
+    "radar_only": 0.9821,
+    "without_radar1": 0.9086
+   }
+  },
+  "predictions": [
+   {
+    "dir": "/home/cj/AIDisco/JetsonCA/simbench/reports/2026-12-01_jetson-orin/multimodalhar/sim_bench_out/har_sim/har_sim_20261201_212114/clips/sync/exercise/rb_female_adult_07@lab_room",
+    "stem": "00",
+    "activity": "exercise",
+    "character": "rb_female_adult_07",
+    "scene": "lab_room",
+    "clock": "sync",
+    "true": "exercise",
+    "pred": "exercise",
+    "conf": 0.971
+   },
+   {
+    "dir": "/home/cj/AIDisco/JetsonCA/simbench/reports/2026-12-01_jetson-orin/multimodalhar/sim_bench_out/har_sim/har_sim_20261201_212114/clips/sync/exercise/rb_male_adult_02@lab_room",
+    "stem": "01",
+    "activity": "exercise",
+    "character": "rb_male_adult_02",
+    "scene": "lab_room",
+    "clock": "sync",
+    "true": "exercise",
+    "pred": "exercise",
+    "conf": 0.97
+   },
+   {
+    "dir": "/home/cj/AIDisco/JetsonCA/simbench/reports/2026-12-01_jetson-orin/multimodalhar/sim_bench_out/har_sim/har_sim_20261201_212114/clips/sync/sit_floor/rb_female_adult_07@lab_room",
+    "stem": "00",
+    "activity": "sit_floor",
+    "character": "rb_female_adult_07",
+    "scene": "lab_room",
+    "clock": "sync",
+    "true": "sit_floor",
+    "pred": "sit_floor",
+    "conf": 0.973
+   },
+   {
+    "dir": "/home/cj/AIDisco/JetsonCA/simbench/reports/2026-12-01_jetson-orin/multimodalhar/sim_bench_out/har_sim/har_sim_20261201_212114/clips/sync/sit_floor/rb_male_adult_02@lab_room",
+    "stem": "01",
+    "activity": "sit_floor",
+    "character": "rb_male_adult_02",
+    "scene": "lab_room",
+    "clock": "sync",
+    "true": "sit_floor",
+    "pred": "sit_floor",
+    "conf": 0.976
+   },
+   {
+    "dir": "/home/cj/AIDisco/JetsonCA/simbench/reports/2026-12-01_jetson-orin/multimodalhar/sim_bench_out/har_sim/har_sim_20261201_212114/clips/sync/stand_idle/rb_female_adult_07@lab_room",
+    "stem": "00",
+    "activity": "stand_idle",
+    "character": "rb_female_adult_07",
+    "scene": "lab_room",
+    "clock": "sync",
+    "true": "stand_idle",
+    "pred": "stand_idle",
+    "conf": 0.945
+   },
+   {
+    "dir": "/home/cj/AIDisco/JetsonCA/simbench/reports/2026-12-01_jetson-orin/multimodalhar/sim_bench_out/har_sim/har_sim_20261201_212114/clips/sync/stand_idle/rb_male_adult_02@lab_room",
+    "stem": "01",
+    "activity": "stand_idle",
+    "character": "rb_male_adult_02",
+    "scene": "lab_room",
+    "clock": "sync",
+    "true": "stand_idle",
+    "pred": "stand_idle",
+    "conf": 0.93
+   },
+   {
+    "dir": "/home/cj/AIDisco/JetsonCA/simbench/reports/2026-12-01_jetson-orin/multimodalhar/sim_bench_out/har_sim/har_sim_20261201_212114/clips/sync/stand_up/rb_female_adult_07@lab_room",
+    "stem": "00",
+    "activity": "stand_up",
+    "character": "rb_female_adult_07",
+    "scene": "lab_room",
+    "clock": "sync",
+    "true": "stand_up",
+    "pred": "stand_up",
+    "conf": 0.976
+   },
+   {
+    "dir": "/home/cj/AIDisco/JetsonCA/simbench/reports/2026-12-01_jetson-orin/multimodalhar/sim_bench_out/har_sim/har_sim_20261201_212114/clips/sync/stand_up/rb_male_adult_02@lab_room",
+    "stem": "01",
+    "activity": "stand_up",
+    "character": "rb_male_adult_02",
+    "scene": "lab_room",
+    "clock": "sync",
+    "true": "stand_up",
+    "pred": "stand_up",
+    "conf": 0.935
+   },
+   {
+    "dir": "/home/cj/AIDisco/JetsonCA/simbench/reports/2026-12-01_jetson-orin/multimodalhar/sim_bench_out/har_sim/har_sim_20261201_212114/clips/sync/walk_fast/rb_female_adult_07@lab_room",
+    "stem": "00",
+    "activity": "walk_fast",
+    "character": "rb_female_adult_07",
+    "scene": "lab_room",
+    "clock": "sync",
+    "true": "walk_fast",
+    "pred": "walk_fast",
+    "conf": 0.944
+   },
+   {
+    "dir": "/home/cj/AIDisco/JetsonCA/simbench/reports/2026-12-01_jetson-orin/multimodalhar/sim_bench_out/har_sim/har_sim_20261201_212114/clips/sync/walk_fast/rb_male_adult_02@lab_room",
+    "stem": "01",
+    "activity": "walk_fast",
+    "character": "rb_male_adult_02",
+    "scene": "lab_room",
+    "clock": "sync",
+    "true": "walk_fast",
+    "pred": "walk_fast",
+    "conf": 0.967
+   },
+   {
+    "dir": "/home/cj/AIDisco/JetsonCA/simbench/reports/2026-12-01_jetson-orin/multimodalhar/sim_bench_out/har_sim/har_sim_20261201_212114/clips/sync/walk_slow/rb_female_adult_07@lab_room",
+    "stem": "00",
+    "activity": "walk_slow",
+    "character": "rb_female_adult_07",
+    "scene": "lab_room",
+    "clock": "sync",
+    "true": "walk_slow",
+    "pred": "walk_slow",
+    "conf": 0.824
+   },
+   {
+    "dir": "/home/cj/AIDisco/JetsonCA/simbench/reports/2026-12-01_jetson-orin/multimodalhar/sim_bench_out/har_sim/har_sim_20261201_212114/clips/sync/walk_slow/rb_male_adult_02@lab_room",
+    "stem": "01",
+    "activity": "walk_slow",
+    "character": "rb_male_adult_02",
+    "scene": "lab_room",
+    "clock": "sync",
+    "true": "walk_slow",
+    "pred": "walk_slow",
+    "conf": 0.963
+   },
+   {
+    "dir": "/home/cj/AIDisco/JetsonCA/simbench/reports/2026-12-01_jetson-orin/multimodalhar/sim_bench_out/har_sim/har_sim_20261201_212114/clips/sync/wave/rb_female_adult_07@lab_room",
+    "stem": "00",
+    "activity": "wave",
+    "character": "rb_female_adult_07",
+    "scene": "lab_room",
+    "clock": "sync",
+    "true": "wave",
+    "pred": "wave",
+    "conf": 0.964
+   },
+   {
+    "dir": "/home/cj/AIDisco/JetsonCA/simbench/reports/2026-12-01_jetson-orin/multimodalhar/sim_bench_out/har_sim/har_sim_20261201_212114/clips/sync/wave/rb_male_adult_02@lab_room",
+    "stem": "01",
+    "activity": "wave",
+    "character": "rb_male_adult_02",
+    "scene": "lab_room",
+    "clock": "sync",
+    "true": "wave",
+    "pred": "wave",
+    "conf": 0.964
+   }
+  ],
+  "compute": {
+   "mmacs": 11665.0,
+   "gflops": 23.33,
+   "achieved_gflops_per_s": 319.7,
+   "mmacs_by_block": {
+    "encoder": 11565.71,
+    "layers": 68.44,
+    "temporal": 30.64,
+    "shared_proj": 0.15,
+    "activity_classifier": 0.02,
+    "quality": 0.0
+   },
+   "mmacs_by_op": {
+    "conv2d": 11565.71,
+    "multihead_attention": 47.97,
+    "linear": 51.28
+   },
+   "counted": "conv1d/2d/3d, linear, multihead_attention (Tq,Tk), transformer_encoder_layer, lstm/gru/rnn",
+   "excluded": "norm, activation, pooling, softmax, elementwise"
+  }
+ },
+ "sheet": "sheet.png",
  "resources_png": "resources.png",
  "resources": {
   "rss_mb": {
-   "mean": 2262.2,
-   "max": 3802.0
+   "mean": 1535.1,
+   "max": 2908.5
   },
   "cpu_proc_pct": {
-   "mean": 301.8,
-   "max": 600.1
+   "mean": 259.4,
+   "max": 600.2
   },
   "cpu_sys_pct": {
-   "mean": 51.1,
+   "mean": 44.0,
    "max": 100.0
   },
   "gpu_alloc_mb": {
-   "mean": 24.5,
-   "max": 1630.8
+   "mean": 25.4,
+   "max": 453.5
   },
   "gpu_peak_mb": {
-   "mean": 38.3,
-   "max": 1630.8
+   "mean": 113.6,
+   "max": 821.6
   }
  }
 }

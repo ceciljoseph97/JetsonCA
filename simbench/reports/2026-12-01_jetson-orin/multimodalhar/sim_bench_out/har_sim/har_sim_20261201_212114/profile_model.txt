@@ -1,0 +1,48 @@
+         3155780 function calls (2754770 primitive calls) in 26.556 seconds
+
+   Ordered by: cumulative time
+   List reduced from 987 to 40 due to restriction <40>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.012    0.012   26.579   26.579 har_sim_bench.py:159(model_stage)
+        1    0.002    0.002   19.598   19.598 eval_har_sim.py:90(sim_eval)
+       11    0.033    0.003   19.586    1.781 train_har_sim.py:176(evaluate)
+  9868/42    0.058    0.000   11.030    0.263 torch/nn/modules/module.py:1772(_wrapped_call_impl)
+  9868/42    0.082    0.000   11.029    0.263 torch/nn/modules/module.py:1780(_call_impl)
+       42    7.640    0.182   11.024    0.262 har_sim_model.py:126(forward)
+       48    0.003    0.000   10.577    0.220 torch/utils/data/dataloader.py:736(__next__)
+       48    0.013    0.000   10.520    0.219 torch/utils/data/dataloader.py:799(_next_data)
+       36    0.001    0.000   10.506    0.292 torch/utils/data/_utils/fetch.py:49(fetch)
+      170    0.296    0.002   10.358    0.061 train_har_sim.py:124(__getitem__)
+       36    0.058    0.002   10.286    0.286 torch/utils/data/_utils/fetch.py:54(<listcomp>)
+      510    0.624    0.001    7.885    0.015 train_har_sim.py:105(_img)
+        1    0.000    0.000    3.704    3.704 torch/profiler/profiler.py:340(key_averages)
+        1    0.000    0.000    3.704    3.704 torch/autograd/profiler.py:525(key_averages)
+    15810    0.342    0.000    2.952    0.000 torch/nn/functional.py:4613(interpolate)
+      340    0.573    0.002    2.603    0.008 train_har_sim.py:114(<listcomp>)
+    15810    2.401    0.000    2.401    0.000 {built-in method torch._C._nn.upsample_bilinear2d}
+        1    0.000    0.000    2.369    2.369 torch/autograd/profiler.py:432(_ensure_function_events)
+      170    0.263    0.002    2.006    0.012 train_har_sim.py:112(<listcomp>)
+        1    0.905    0.905    1.672    1.672 torch/autograd/profiler.py:559(_parse_kineto_results)
+     1176    0.045    0.000    1.335    0.001 torch/nn/modules/container.py:248(forward)
+        1    0.030    0.030    1.334    1.334 torch/autograd/profiler_util.py:373(key_averages)
+       84    0.140    0.002    1.177    0.014 har_sim_model.py:64(forward)
+    14700    0.111    0.000    1.173    0.000 torch/autograd/profiler_util.py:910(add)
+    15300    0.549    0.000    1.118    0.000 train_har_sim.py:71(crop_box)
+    16150    1.028    0.000    1.028    0.000 {built-in method numpy.ascontiguousarray}
+     1020    0.036    0.000    1.019    0.001 numpy/lib/npyio.py:282(load)
+      210    0.003    0.000    0.865    0.004 model.py:28(forward)
+      850    0.024    0.000    0.772    0.001 numpy/lib/format.py:844(open_memmap)
+        1    0.001    0.001    0.697    0.697 torch/autograd/profiler_util.py:106(_build_tree)
+250628/117728    0.193    0.000    0.648    0.000 {built-in method builtins.sum}
+95850/40050    0.404    0.000    0.611    0.000 torch/autograd/profiler_util.py:759(device_time_total)
+        1    0.053    0.053    0.605    0.605 torch/autograd/profiler_util.py:139(_populate_cpu_children)
+      850    0.559    0.001    0.577    0.001 numpy/core/memmap.py:334(__getitem__)
+    47090    0.083    0.000    0.549    0.000 numpy/core/fromnumeric.py:2100(clip)
+      341    0.026    0.000    0.531    0.002 torch/nn/modules/activation.py:1255(forward)
+    33662    0.269    0.000    0.502    0.000 {built-in method numpy.asarray}
+      850    0.079    0.000    0.500    0.001 numpy/core/memmap.py:209(__new__)
+      630    0.008    0.000    0.487    0.001 torch/nn/modules/conv.py:552(forward)
+    48450    0.060    0.000    0.483    0.000 numpy/core/fromnumeric.py:53(_wrapfunc)
+
+

@@ -1,0 +1,37 @@
+<!doctype html><meta charset=utf-8><title>har_sim bench</title><style>body{font-family:sans-serif;max-width:1100px;margin:auto}pre{background:#f4f4f4;padding:8px;overflow:auto}</style><h1>Simulated-HAR model benchmark: pass</h1><pre># Simulated-HAR model benchmark (pass)
+
+model `/home/cj/AIDisco/JetsonCA/simbench/src/multimodalhar/dist/multimodalhar-simbench-linux-arm64/sim_bench/_internal/artifacts/har_sim_v3_Cdet_s2/best_har_sim.pt` | 3.11 M params | device cuda | people rb_female_adult_07, rb_male_adult_02 | scene lab_room | clocks sync
+
+## HAR result (people and room never trained on)
+
+| cell | macro-F1 | accuracy | clips | reference | ms / clip (batch 8) |
+|---|---|---|---|---|---|
+| lab_room|sync | 1.000 | 1.000 | 14 | 0.964 (+0.036) | 166.0 |
+
+### lab_room|sync
+
+per class F1: exercise 1.00, sit_floor 1.00, stand_idle 1.00, stand_up 1.00, walk_fast 1.00, walk_slow 1.00, wave 1.00
+
+without one stream: radar1 0.924, radar2 1.000, rgb 1.000, depth 1.000, thermal 1.000, radar1+radar2 0.467
+
+one sensor type only: radar only 1.000, rgb only 0.109, depth only 0.633, thermal only 0.376
+
+confusion (true: predicted counts): exercise: exercise 2; sit_floor: sit_floor 2; stand_idle: stand_idle 2; stand_up: stand_up 2; walk_fast: walk_fast 2; walk_slow: walk_slow 2; wave: wave 2
+
+## Profile per stage
+
+| stage | wall s | per item | CPU (% of one core) | peak RSS MB | GPU peak MB | top packages (own time) |
+|---|---|---|---|---|---|---|
+| simulate | 757.13 | 54.1 s / take | 296.0 | 1400.9 | 21.6 | builtin 75.5%, other 24.5%, numpy/scipy 0.0%, har_sim 0.0% |
+| detect | 107.54 | 99.66 ms / frame | 29.0 | 2653.3 | 624.4 | builtin 84.6%, other 14.9%, har_sim 0.5% |
+| model | 26.6 | 72.97 ms / clip (forward) | 124.0 | 2908.5 | 821.6 | har_sim 39.0%, builtin 35.2%, other 25.8% |
+
+## Latency
+
+- simulation: 54.08 s per take (14 takes, all sensors, 12.0 s each)
+- detector: 99.66 ms / frame batched; single frame {&#x27;n&#x27;: 20, &#x27;mean&#x27;: 101.0, &#x27;p50&#x27;: 100.05, &#x27;p95&#x27;: 108.11, &#x27;max&#x27;: 110.44}; recall@IoU0.5 0.876, mean IoU 0.773
+- model forward (batch 1, one 30-step window): {&#x27;n&#x27;: 12, &#x27;mean&#x27;: 73.03, &#x27;p50&#x27;: 72.97, &#x27;p95&#x27;: 73.51, &#x27;max&#x27;: 73.85}
+- model compute per window: 11665.0 MMAC (23.33 GFLOP), achieved 319.7 GFLOP/s; by block (MMAC) {&#x27;encoder&#x27;: 11565.71, &#x27;layers&#x27;: 68.44, &#x27;temporal&#x27;: 30.64, &#x27;shared_proj&#x27;: 0.15, &#x27;activity_classifier&#x27;: 0.02, &#x27;quality&#x27;: 0.0}
+- detector compute per frame: 10668.2 MMAC, achieved 213.3 GFLOP/s
+- data preparation per clip (load + crop + resize): {&#x27;n&#x27;: 13, &#x27;mean&#x27;: 62.38, &#x27;p50&#x27;: 62.0, &#x27;p95&#x27;: 66.14, &#x27;max&#x27;: 69.63}
+</pre><h2>Clips: true -> predicted</h2><img src="sheet.png" style="max-width:100%"><h2>Resources</h2><img src="resources.png" style="max-width:100%"><p>Files: <a href="report.json">report.json</a> <a href="report.md">report.md</a> <a href="profile_simulate.txt">profile_simulate.txt</a> <a href="profile_model.txt">profile_model.txt</a> <a href="bench.log">bench.log</a></p>
