@@ -402,6 +402,7 @@ BENCH_MODES = (
   "both",
   "radar_only",
   "camera_only",
+  "camera_radar",
   "audio_only",
   "audio_radar",
   "audio_camera",
@@ -418,6 +419,7 @@ def modality_present(mode: str, *, enable_audio: bool) -> tuple[bool, bool, bool
     "both": (True, True, True),
     "radar_only": (True, False, False),
     "camera_only": (False, True, False),
+    "camera_radar": (True, True, False),   # camera + both radars, audio branch masked (no microphone)
     "audio_only": (False, False, True),
     "audio_radar": (True, False, True),
     "audio_camera": (False, True, True),

@@ -268,3 +268,18 @@ Host (RTX) already clears these; **re-run on Orin** for the latency/FPS platform
 | Windows + desktop GPU | Jetson Nano class |
 
 Keep model code in sync manually (or cherry-pick) when `model.py` / checkpoint format changes.
+
+## Three-machine benchmark runs (Dec 2026)
+
+`scripts/run_benchmarks_all.sh` runs every benchmark used for the RTX 5090 / RTX 3050 / Jetson Orin comparison, with the same
+checkpoints and commands as on the PCs. It writes `artifacts/benchmark_*_jetson_<date>.json`.
+
+```bash
+git pull
+sudo nvpmodel -m 0 && sudo jetson_clocks      # full clocks, for comparable numbers
+./scripts/run_benchmarks_all.sh                # synthetic + live (both BGT60, LifeCam camera + mic plugged in)
+./scripts/run_benchmarks_all.sh --no-live      # synthetic only
+```
+
+- Gesture model (`gestureEdge/benchmark.py`): fixed input for both / radar1 / radar2, and `--live` with both BGT60 (new: one forward per fresh frame, stages capture / preprocess / inference / loop).
+- HAR model (`benchmark.py`): fixed input radar only and all inputs; live radar only, `camera_radar` (new: camera + both radars, audio masked) and `both` (camera + radars + mic).

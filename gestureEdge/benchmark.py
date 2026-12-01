@@ -4,6 +4,12 @@
   python gestureEdge/benchmark.py --device cuda --runs 200 --all-modes
   python gestureEdge/benchmark.py --device cuda --precision fp16 --sustain-s 20
   python gestureEdge/benchmark.py --device cpu --threads 4 --out artifacts/benchmark_gesture_edge_cpu.json
+  python gestureEdge/benchmark.py --device cuda --live --live-frames 100        # + real radars (both BGT60 on USB)
+
+--live adds a "live_both" profile: the two connected BGT60 radars are read like the GUI does (lockstep), every frame
+goes through live_rd_to_frame into the 40-frame window and the model runs on each new frame. Timed per frame:
+radar_capture_ms (wait for the next frame = radar frame period), preprocess_ms, inference_ms, total_loop_ms, and the
+interval between fresh frames. The synthetic profiles above stay as they are, so both can be compared.
 """
 
 from __future__ import annotations
@@ -367,6 +373,91 @@ def format_profile_report(report: dict[str, Any]) -> str:
   return "\n".join(lines)
 
 
+def run_live(args: argparse.Namespace) -> dict[str, Any]:
+  """Real radars: lockstep read (as gestureEdge.gui), window fill, then one forward per new frame."""
+  import inspect
+  import time
+  from collections import deque
+
+  from radar_utils import DualRadarSession
+  from gestureEdge.preprocess import live_rd_to_frame
+
+  device = torch.device(args.device)
+  model, labels, cfg = load_ckpt(Path(args.checkpoint), str(device))
+  model.eval()
+  window = int(getattr(args, "window", None) or cfg.get("window", 40) or 40)
+  raw = {"num_rx": 3, "profile": args.radar_profile, "frame_rate_hz": float(args.frame_rate),
+         "radar1_uuid": args.radar1_uuid, "radar2_uuid": args.radar2_uuid, "mirror_radar2": False}
+  allowed = set(inspect.signature(DualRadarSession.__init__).parameters)
+  kw = {k: v for k, v in raw.items() if k in allowed}
+  stages = {k: [] for k in ("radar_capture_ms", "preprocess_ms", "inference_ms", "total_loop_ms", "fresh_frame_interval_ms")}
+  buf1: deque = deque(maxlen=window)
+  buf2: deque = deque(maxlen=window)
+  preds: dict[str, int] = {}
+  misses = 0
+  fresh_count = [0, 0]
+  cuda = str(device).startswith("cuda") and torch.cuda.is_available()
+  print(f"live: opening radars ({kw}); filling a {window}-frame window first ...", flush=True)
+  with DualRadarSession(**kw) as session:
+    avail = [bool(session.slots[0].available), bool(session.slots[1].available)]
+    if not any(avail):
+      raise SystemExit("--live: no BGT60 radar found (check USB and the Infineon SDK)")
+    print(f"live: radar1 {'ok' if avail[0] else 'MISSING'}, radar2 {'ok' if avail[1] else 'MISSING'}", flush=True)
+    t_last_fresh = None
+    measured = 0
+    with torch.inference_mode():
+      while measured < int(args.live_frames):
+        t_loop = time.perf_counter()
+        t1, t2 = session.read_tensors()
+        t_cap = time.perf_counter()
+        fresh1 = t1 is not None and int(session._miss_streak[0]) == 0
+        fresh2 = t2 is not None and int(session._miss_streak[1]) == 0
+        if not (fresh1 or fresh2):
+          misses += 1
+          continue
+        fresh_count[0] += int(fresh1); fresh_count[1] += int(fresh2)
+        if t_last_fresh is not None:
+          stages["fresh_frame_interval_ms"].append((t_cap - t_last_fresh) * 1000.0)
+        t_last_fresh = t_cap
+        f1 = live_rd_to_frame(t1) if fresh1 else None
+        f2 = live_rd_to_frame(t2) if fresh2 else None
+        f1 = f1 if f1 is not None else f2
+        f2 = f2 if f2 is not None else f1
+        buf1.append(f1); buf2.append(f2)
+        t_pre = time.perf_counter()
+        if len(buf1) < window:
+          continue
+        r1 = torch.stack(list(buf1), 0).unsqueeze(0).to(device)
+        r2 = torch.stack(list(buf2), 0).unsqueeze(0).to(device)
+        p1 = torch.tensor([avail[0] and fresh1], device=device)
+        p2 = torch.tensor([avail[1] and fresh2], device=device)
+        if not bool(p1 | p2):
+          p1 = torch.tensor([True], device=device)
+        t0 = time.perf_counter()
+        out = model(r1, r2, radar1_present=p1, radar2_present=p2)
+        if cuda:
+          torch.cuda.synchronize()
+        t_inf = time.perf_counter()
+        lab = labels[int(out["logits"][0].argmax())] if labels else str(int(out["logits"][0].argmax()))
+        preds[lab] = preds.get(lab, 0) + 1
+        stages["radar_capture_ms"].append((t_cap - t_loop) * 1000.0)
+        stages["preprocess_ms"].append((t_pre - t_cap) * 1000.0 + (t0 - t_pre) * 1000.0)
+        stages["inference_ms"].append((t_inf - t0) * 1000.0)
+        stages["total_loop_ms"].append((time.perf_counter() - t_loop) * 1000.0)
+        measured += 1
+  inf = stages["inference_ms"]
+  return {
+    "mode": "live_both",
+    "input": {"batch": 1, "window": window, "shape": [1, window, 3, 32, 32], "radar1_present": avail[0], "radar2_present": avail[1]},
+    "live_capture": {"radar_profile": args.radar_profile, "frame_rate_hz": float(args.frame_rate), "radar1_live": avail[0],
+                     "radar2_live": avail[1], "frames_measured": len(inf), "read_misses": misses, "fresh_frames": fresh_count,
+                     "predictions": preds, "timing": {k: bc.series_stats(v) for k, v in stages.items()}},
+    "latency": bc.latency_stats(inf),
+    "notes": ["Real radars, lockstep read as in gestureEdge.gui; radar_capture_ms includes the wait for the next radar frame.",
+              "inference_ms = model forward with CUDA sync, one per new frame after the window is full."],
+  }
+
+
 def parse_args():
   p = argparse.ArgumentParser(description="gestureEdge latency / params / MACs / pipeline / power")
   p.add_argument("--checkpoint", type=Path, default=Path("artifacts/gesture_edge_soli/best_gesture_edge.pt"))
@@ -384,6 +475,13 @@ def parse_args():
   p.add_argument("--profile-resource", action="store_true", default=True)
   p.add_argument("--no-profile-resource", action="store_false", dest="profile_resource")
   p.add_argument("--system-monitor-interval-ms", type=int, default=250)
+  g = p.add_argument_group("live radars (--live)")
+  g.add_argument("--live", action="store_true", help="also benchmark on the connected BGT60 radars (profile live_both)")
+  g.add_argument("--live-frames", type=int, default=100, help="measured frames after the window is full")
+  g.add_argument("--radar-profile", default="gesture", help="radar_bgt profile (gesture = the GUI's 5 Hz profile)")
+  g.add_argument("--frame-rate", type=float, default=5.0)
+  g.add_argument("--radar1-uuid", default=None)
+  g.add_argument("--radar2-uuid", default=None)
   bc.add_common_args(p)
   return p.parse_args()
 
@@ -391,6 +489,16 @@ def parse_args():
 def main():
   args = parse_args()
   report = run_benchmark(args)
+  if getattr(args, "live", False):
+    live = run_live(args)
+    report.setdefault("profiles", []).append(live)
+    report["benchmark_source"] = "synthetic+live"
+    out = Path(args.out)
+    out.write_text(json.dumps({k: v for k, v in report.items() if k != "wrote"}, indent=2, default=str), encoding="utf-8")
+    t = live["live_capture"]["timing"]
+    print(f"live: {live['live_capture']['frames_measured']} frames, radar1 {live['live_capture']['radar1_live']}, radar2 {live['live_capture']['radar2_live']}; "
+          f"capture p50 {t['radar_capture_ms'].get('p50_ms', 0):.1f} ms, preprocess p50 {t['preprocess_ms'].get('p50_ms', 0):.2f} ms, "
+          f"inference p50 {t['inference_ms'].get('p50_ms', 0):.2f} ms, loop p50 {t['total_loop_ms'].get('p50_ms', 0):.1f} ms; predictions {live['live_capture']['predictions']}")
   print(format_profile_report(report))
 
 
