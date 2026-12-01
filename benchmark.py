@@ -10,18 +10,13 @@ Common commands:
   python benchmark.py --device cuda --runs 100 --warmup 20
   python benchmark.py --mode radar_only
   python benchmark.py --out artifacts/benchmark_cam1_radar2_kpi_RTX_5090.json
+  python benchmark.py --precision fp16 --sustain-s 30 --runs 200
 """
 
 from __future__ import annotations
 
 import argparse
 import json
-import platform
-import re
-import shutil
-import subprocess
-import sys
-import threading
 import time
 from collections import defaultdict, deque
 from contextlib import nullcontext
@@ -33,6 +28,7 @@ import numpy as np
 import torch
 import torch.nn as nn
 
+import bench_core as bc
 from jetson_env import apply_jetson_runtime_tweaks, default_device, is_jetson
 from checkpoint import audio_off_kwargs, default_checkpoint, load_checkpoint, preprocess_camera_frame, resolve_window_len
 
@@ -126,23 +122,13 @@ KEY_MEANINGS: dict[str, str] = {
 }
 
 
-def count_parameters(model: nn.Module) -> dict[str, int]:
-  total = sum(p.numel() for p in model.parameters())
-  trainable = sum(p.numel() for p in model.parameters() if p.requires_grad)
-  return {"total": int(total), "trainable": int(trainable)}
+IMPLEMENTATION = f"{Path(__file__).resolve().parent.name}/multimodal"
 
-
-def weight_memory_bytes(model: nn.Module) -> dict[str, float]:
-  total_bytes = 0
-  for p in model.parameters():
-    total_bytes += p.numel() * p.element_size()
-  for b in model.buffers():
-    total_bytes += b.numel() * b.element_size()
-  return {
-    "bytes": float(total_bytes),
-    "kb": float(total_bytes) / 1024.0,
-    "mb": float(total_bytes) / (1024.0 ** 2),
-  }
+count_parameters = bc.count_parameters
+snapshot_cuda_memory = bc.cuda_mem
+weight_memory_bytes = bc.weight_memory
+collect_platform_info = bc.platform_info
+SystemMonitor = bc.SystemMonitor
 
 
 def estimate_activation_buffer_mb(
@@ -175,191 +161,6 @@ def estimate_activation_buffer_mb(
     "n_audio": float(n_audio),
     "note": "input window buffers only (not full activation peak)",
   }
-
-
-def collect_platform_info(device: torch.device) -> dict[str, Any]:
-  info: dict[str, Any] = {
-    "hostname": platform.node(),
-    "os": platform.platform(),
-    "python": sys.version.split()[0],
-    "torch": torch.__version__,
-    "device": str(device),
-    "cuda_available": bool(torch.cuda.is_available()),
-    "machine": platform.machine(),
-    "processor": platform.processor(),
-  }
-  if device.type == "cuda" and torch.cuda.is_available():
-    idx = device.index or 0
-    props = torch.cuda.get_device_properties(idx)
-    info["gpu_name"] = props.name
-    info["gpu_total_memory_mb"] = round(props.total_memory / (1024 ** 2), 1)
-    info["jetson_like"] = "tegra" in props.name.lower() or "orin" in props.name.lower() or "nano" in props.name.lower()
-  else:
-    info["gpu_name"] = None
-    info["jetson_like"] = False
-  return info
-
-
-def _mean_max(values: list[float]) -> dict[str, float] | None:
-  if not values:
-    return None
-  arr = np.asarray(values, dtype=np.float64)
-  return {
-    "count": float(arr.size),
-    "mean": float(arr.mean()),
-    "max": float(arr.max()),
-  }
-
-
-def _parse_tegrastats_line(line: str) -> dict[str, float]:
-  stats: dict[str, float] = {}
-  ram = re.search(r"RAM (\d+)/(\d+)MB", line)
-  if ram:
-    stats["ram_used_mb"] = float(ram.group(1))
-    stats["ram_total_mb"] = float(ram.group(2))
-
-  emc = re.search(r"EMC_FREQ (\d+)%@?(\d+)?", line)
-  if emc:
-    stats["emc_util_percent"] = float(emc.group(1))
-    if emc.group(2):
-      stats["emc_freq_mhz"] = float(emc.group(2))
-
-  gr3d = re.search(r"GR3D_FREQ (\d+)%@?(\d+)?", line)
-  if gr3d:
-    stats["gr3d_util_percent"] = float(gr3d.group(1))
-    if gr3d.group(2):
-      stats["gr3d_freq_mhz"] = float(gr3d.group(2))
-
-  cpu = re.search(r"CPU \[(.*?)\]", line)
-  if cpu:
-    vals = [float(m.group(1)) for m in re.finditer(r"(\d+)%", cpu.group(1))]
-    if vals:
-      stats["cpu_avg_percent"] = float(np.mean(vals))
-      stats["cpu_peak_percent"] = float(np.max(vals))
-
-  return stats
-
-
-class SystemMonitor:
-  def __init__(self, *, enabled: bool, interval_ms: int = 1000):
-    self.enabled = bool(enabled)
-    self.interval_s = max(float(interval_ms) / 1000.0, 0.1)
-    self._stop = threading.Event()
-    self._thread: threading.Thread | None = None
-    self._tegrastats_thread: threading.Thread | None = None
-    self._tegrastats_proc: subprocess.Popen[str] | None = None
-    self._psutil = None
-    self._process = None
-    self.samples: list[dict[str, float]] = []
-    self.tegrastats_samples: list[dict[str, float]] = []
-    self.notes: list[str] = []
-
-  def start(self):
-    if not self.enabled:
-      return
-    try:
-      import psutil  # type: ignore
-
-      self._psutil = psutil
-      self._process = psutil.Process()
-      psutil.cpu_percent(interval=None, percpu=True)
-      self._process.cpu_percent(interval=None)
-    except Exception as exc:
-      self.notes.append(f"psutil unavailable: {exc}")
-      self._psutil = None
-      self._process = None
-
-    tegrastats_bin = shutil.which("tegrastats")
-    if tegrastats_bin is not None:
-      try:
-        self._tegrastats_proc = subprocess.Popen(
-          [tegrastats_bin, "--interval", str(int(self.interval_s * 1000))],
-          stdout=subprocess.PIPE,
-          stderr=subprocess.STDOUT,
-          text=True,
-          bufsize=1,
-        )
-        self._tegrastats_thread = threading.Thread(target=self._read_tegrastats, daemon=True)
-        self._tegrastats_thread.start()
-      except Exception as exc:
-        self.notes.append(f"tegrastats failed to start: {exc}")
-
-    if self._psutil is not None:
-      self._thread = threading.Thread(target=self._sample_loop, daemon=True)
-      self._thread.start()
-
-  def _sample_loop(self):
-    assert self._psutil is not None
-    assert self._process is not None
-    while not self._stop.wait(self.interval_s):
-      try:
-        cpu_per_core = self._psutil.cpu_percent(interval=None, percpu=True)
-        vm = self._psutil.virtual_memory()
-        sample = {
-          "system_cpu_avg_percent": float(np.mean(cpu_per_core)) if cpu_per_core else 0.0,
-          "system_cpu_peak_percent": float(np.max(cpu_per_core)) if cpu_per_core else 0.0,
-          "system_ram_used_mb": float(vm.used) / (1024.0 ** 2),
-          "process_cpu_percent": float(self._process.cpu_percent(interval=None)),
-          "process_rss_mb": float(self._process.memory_info().rss) / (1024.0 ** 2),
-          "process_threads": float(self._process.num_threads()),
-        }
-        self.samples.append(sample)
-      except Exception:
-        pass
-
-  def _read_tegrastats(self):
-    if self._tegrastats_proc is None or self._tegrastats_proc.stdout is None:
-      return
-    for line in self._tegrastats_proc.stdout:
-      if self._stop.is_set():
-        break
-      parsed = _parse_tegrastats_line(line.strip())
-      if parsed:
-        self.tegrastats_samples.append(parsed)
-
-  def stop(self):
-    if not self.enabled:
-      return
-    self._stop.set()
-    if self._thread is not None:
-      self._thread.join(timeout=2.0)
-    if self._tegrastats_proc is not None:
-      try:
-        self._tegrastats_proc.terminate()
-        self._tegrastats_proc.wait(timeout=2.0)
-      except Exception:
-        try:
-          self._tegrastats_proc.kill()
-        except Exception:
-          pass
-    if self._tegrastats_thread is not None:
-      self._tegrastats_thread.join(timeout=2.0)
-
-  def summary(self) -> dict[str, Any]:
-    proc_cpu = _mean_max([s["process_cpu_percent"] for s in self.samples if "process_cpu_percent" in s])
-    proc_rss = _mean_max([s["process_rss_mb"] for s in self.samples if "process_rss_mb" in s])
-    sys_cpu_avg = _mean_max([s["system_cpu_avg_percent"] for s in self.samples if "system_cpu_avg_percent" in s])
-    sys_cpu_peak = _mean_max([s["system_cpu_peak_percent"] for s in self.samples if "system_cpu_peak_percent" in s])
-    ram_used = _mean_max([s["system_ram_used_mb"] for s in self.samples if "system_ram_used_mb" in s])
-    gr3d = _mean_max([s["gr3d_util_percent"] for s in self.tegrastats_samples if "gr3d_util_percent" in s])
-    emc = _mean_max([s["emc_util_percent"] for s in self.tegrastats_samples if "emc_util_percent" in s])
-
-    out: dict[str, Any] = {
-      "enabled": self.enabled,
-      "sample_interval_ms": float(self.interval_s * 1000.0),
-      "process_cpu_percent": proc_cpu,
-      "process_rss_mb": proc_rss,
-      "system_cpu_avg_percent": sys_cpu_avg,
-      "system_cpu_peak_percent": sys_cpu_peak,
-      "system_ram_used_mb": ram_used,
-      "tegrastats_gr3d_util_percent": gr3d,
-      "tegrastats_emc_util_percent": emc,
-      "psutil_samples": float(len(self.samples)),
-      "tegrastats_samples": float(len(self.tegrastats_samples)),
-    }
-    if self.notes:
-      out["notes"] = self.notes
-    return out
 
 
 def build_kpi_report(
@@ -448,43 +249,6 @@ def build_kpi_report(
   }
 
 
-def _conv2d_macs(module: nn.Conv2d, input_shape: tuple[int, ...], output_shape: tuple[int, ...]) -> int:
-  # input: (N, C_in, H, W), output: (N, C_out, H_out, W_out)
-  batch = int(output_shape[0])
-  cout, hout, wout = int(output_shape[1]), int(output_shape[2]), int(output_shape[3])
-  cin = int(module.in_channels)
-  kh, kw = module.kernel_size if isinstance(module.kernel_size, tuple) else (module.kernel_size, module.kernel_size)
-  groups = int(module.groups)
-  # MACs per output element = (C_in / groups) * Kh * Kw
-  macs_per_out = (cin // groups) * kh * kw
-  return batch * cout * hout * wout * macs_per_out
-
-
-def _linear_macs(module: nn.Linear, input_shape: tuple[int, ...], output_shape: tuple[int, ...]) -> int:
-  # last dim is features; all leading dims are batch-like
-  out_elems = int(np.prod(output_shape[:-1])) if len(output_shape) > 1 else 1
-  return out_elems * int(module.in_features) * int(module.out_features)
-
-
-def _mha_macs(module: nn.MultiheadAttention, query_shape: tuple[int, ...]) -> int:
-  # Approximate: QKV proj + attn matmul + out proj for batch_first (B, T, E)
-  if len(query_shape) != 3:
-    return 0
-  batch, seq, embed = (int(x) for x in query_shape)
-  # 3 * B * T * E * E  (Q,K,V) + B * H * T * T * (E/H) roughly as B*T*T*E + B*T*E*E out
-  qkv = 3 * batch * seq * embed * embed
-  attn = batch * seq * seq * embed
-  out = batch * seq * embed * embed
-  return qkv + attn + out
-
-
-def _module_name(root: nn.Module, target: nn.Module) -> str:
-  for name, module in root.named_modules():
-    if module is target:
-      return name or target.__class__.__name__
-  return target.__class__.__name__
-
-
 def _classify_block(name: str) -> str:
   n = name or ""
   if n.startswith("radar_encoder") or n.startswith("radar2_encoder"):
@@ -504,16 +268,6 @@ def _classify_block(name: str) -> str:
   if n.startswith(("shared_proj", "activity_classifier", "classifier", "human_classifier", "detect_classifier", "coarse_classifier", "subaction_classifier")):
     return "head"
   return "other"
-
-
-def _is_under_mha(root: nn.Module, module: nn.Module) -> bool:
-  """True if module is nested inside a MultiheadAttention (avoid double-count)."""
-  for parent in root.modules():
-    if isinstance(parent, nn.MultiheadAttention) and parent is not module:
-      for child in parent.modules():
-        if child is module:
-          return True
-  return False
 
 
 def _agg_op_bundle(records: list[dict[str, Any]]) -> dict[str, Any]:
@@ -603,6 +357,7 @@ def build_operation_specs(records: list[dict[str, Any]], *, total_macs: int) -> 
       },
       "attn_macs": int(sum(int(r["macs"]) for r in temporal_records if r["op"] == "multihead_attention")),
       "ffn_macs": int(sum(int(r["macs"]) for r in temporal_records if r["op"] == "linear")),
+      "rnn_macs": int(sum(int(r["macs"]) for r in temporal_records if r["op"] in ("lstm", "gru", "rnn_tanh", "rnn_relu"))),
     },
     "cross_attention": {
       **cross,
@@ -616,106 +371,26 @@ def build_operation_specs(records: list[dict[str, Any]], *, total_macs: int) -> 
   }
 
 
-class FlopCounter:
-  """Hook-based MAC counter. FLOPs ≈ 2 * MACs for mul-add pairs."""
+class FlopCounter(bc.OpCounter):
+  """bench_core.OpCounter + legacy conv2d/operation_specs keys used by the GUI/HTML report."""
 
   def __init__(self, model: nn.Module):
-    self.model = model
-    self.records: list[dict[str, Any]] = []
-    self._handles: list[Any] = []
-
-  def __enter__(self) -> FlopCounter:
-    self.records.clear()
-
-    def conv_hook(module: nn.Conv2d, inputs, output):
-      x = inputs[0]
-      name = _module_name(self.model, module)
-      macs = _conv2d_macs(module, tuple(x.shape), tuple(output.shape))
-      self.records.append(
-        {
-          "op": "conv2d",
-          "block": _classify_block(name),
-          "name": name,
-          "in_shape": list(x.shape),
-          "out_shape": list(output.shape),
-          "kernel": list(module.kernel_size) if isinstance(module.kernel_size, tuple) else [module.kernel_size] * 2,
-          "macs": int(macs),
-          "flops": int(macs * 2),
-        }
-      )
-
-    def linear_hook(module: nn.Linear, inputs, output):
-      if _is_under_mha(self.model, module):
-        return  # counted inside multihead_attention formula
-      x = inputs[0]
-      name = _module_name(self.model, module)
-      macs = _linear_macs(module, tuple(x.shape), tuple(output.shape))
-      self.records.append(
-        {
-          "op": "linear",
-          "block": _classify_block(name),
-          "name": name,
-          "in_shape": list(x.shape),
-          "out_shape": list(output.shape),
-          "macs": int(macs),
-          "flops": int(macs * 2),
-        }
-      )
-
-    def mha_hook(module: nn.MultiheadAttention, inputs, output):
-      q = inputs[0]
-      name = _module_name(self.model, module)
-      macs = _mha_macs(module, tuple(q.shape))
-      self.records.append(
-        {
-          "op": "multihead_attention",
-          "block": _classify_block(name),
-          "name": name,
-          "in_shape": list(q.shape),
-          "macs": int(macs),
-          "flops": int(macs * 2),
-        }
-      )
-
-    for module in self.model.modules():
-      if isinstance(module, nn.Conv2d):
-        self._handles.append(module.register_forward_hook(conv_hook))
-      elif isinstance(module, nn.Linear):
-        self._handles.append(module.register_forward_hook(linear_hook))
-      elif isinstance(module, nn.MultiheadAttention):
-        self._handles.append(module.register_forward_hook(mha_hook))
-    return self
-
-  def __exit__(self, exc_type, exc, tb):
-    for h in self._handles:
-      h.remove()
-    self._handles.clear()
+    super().__init__(model, _classify_block)
 
   def summary(self) -> dict[str, Any]:
-    by_op: dict[str, int] = defaultdict(int)
-    conv_layers: list[dict[str, Any]] = []
-    total_macs = 0
-    for rec in self.records:
-      by_op[rec["op"]] += rec["macs"]
-      total_macs += rec["macs"]
-      if rec["op"] == "conv2d":
-        conv_layers.append(rec)
-
-    specs = build_operation_specs(self.records, total_macs=total_macs)
-    return {
-      "total_macs": int(total_macs),
-      "total_flops": int(total_macs * 2),
-      "total_mops": float(total_macs) / 1e6,
-      "total_gflops": float(total_macs * 2) / 1e9,
-      "macs_by_op": {k: int(v) for k, v in by_op.items()},
-      "flops_by_op": {k: int(v * 2) for k, v in by_op.items()},
-      "mops_by_op": {k: float(v) / 1e6 for k, v in by_op.items()},
-      "conv2d_layers": conv_layers,
-      "conv2d_macs": int(by_op.get("conv2d", 0)),
-      "conv2d_mops": float(by_op.get("conv2d", 0)) / 1e6,
-      "conv2d_flops": int(by_op.get("conv2d", 0) * 2),
-      "operation_specs": specs,
-    }
+    out = super().summary()
+    conv_layers = [r for r in self.records if r["op"] == "conv2d"]
+    conv = int(sum(r["macs"] for r in conv_layers))
+    out.update(
+      {
+        "conv2d_layers": conv_layers,
+        "conv2d_macs": conv,
+        "conv2d_mops": conv / 1e6,
+        "conv2d_flops": conv * 2,
+        "operation_specs": build_operation_specs(self.records, total_macs=int(out["total_macs"])),
+      }
+    )
+    return out
 
 
 def _sync(device: torch.device):
@@ -857,51 +532,24 @@ def measure_latency(
   device: torch.device,
   extra: dict | None = None,
   radar2: torch.Tensor | None = None,
-) -> dict[str, float]:
+  precision: str = "fp32",
+  min_seconds: float = 0.0,
+) -> dict[str, Any]:
   model.eval()
   extra = dict(extra or {})
   if radar2 is not None:
     extra.setdefault("radar2", radar2)
-  with torch.no_grad():
-    for _ in range(warmup):
-      _model_forward(model, radar, camera, radar_present, camera_present, extra)
-    _sync(device)
-
-    times_ms: list[float] = []
-    for _ in range(runs):
-      _sync(device)
-      t0 = time.perf_counter()
-      _model_forward(model, radar, camera, radar_present, camera_present, extra)
-      _sync(device)
-      times_ms.append((time.perf_counter() - t0) * 1000.0)
-
-  arr = np.asarray(times_ms, dtype=np.float64)
-  return {
-    "runs": float(runs),
-    "warmup": float(warmup),
-    "latency_ms_mean": float(arr.mean()),
-    "latency_ms_std": float(arr.std()),
-    "latency_ms_min": float(arr.min()),
-    "latency_ms_max": float(arr.max()),
-    "latency_ms_p50": float(np.percentile(arr, 50)),
-    "latency_ms_p95": float(np.percentile(arr, 95)),
-    "latency_ms_p99": float(np.percentile(arr, 99)),
-    "throughput_fps": float(1000.0 / max(arr.mean(), 1e-9)),
-  }
+  return bc.measure_callable(
+    lambda: _model_forward(model, radar, camera, radar_present, camera_present, extra),
+    device=device,
+    warmup=warmup,
+    runs=runs,
+    precision=precision,
+    min_seconds=min_seconds,
+  )
 
 
-def _summarize_timing_series(values_ms: list[float]) -> dict[str, float]:
-  arr = np.asarray(values_ms, dtype=np.float64)
-  return {
-    "count": float(arr.size),
-    "mean_ms": float(arr.mean()),
-    "std_ms": float(arr.std()),
-    "min_ms": float(arr.min()),
-    "max_ms": float(arr.max()),
-    "p50_ms": float(np.percentile(arr, 50)),
-    "p95_ms": float(np.percentile(arr, 95)),
-    "p99_ms": float(np.percentile(arr, 99)),
-  }
+_summarize_timing_series = bc.series_stats
 
 
 def make_inputs(
@@ -918,6 +566,38 @@ def make_inputs(
   return radar, radar2, camera
 
 
+def mode_inputs(
+  model: nn.Module,
+  *,
+  mode: str,
+  batch: int,
+  window: int,
+  image_size: int,
+  device: torch.device,
+) -> dict[str, Any]:
+  radar, radar2, camera = make_inputs(batch=batch, window=window, image_size=image_size, device=device)
+  enable_audio = _enable_audio(model)
+  radar_on, camera_on, audio_on = modality_present(mode, enable_audio=enable_audio)
+  extra = synth_audio_kwargs(model, device, batch=batch, window=window, present=audio_on)
+  extra["radar2"] = radar2
+  return {
+    "radar": radar,
+    "radar2": radar2,
+    "camera": camera,
+    "radar_present": torch.full((batch,), radar_on, dtype=torch.bool, device=device),
+    "camera_present": torch.full((batch,), camera_on, dtype=torch.bool, device=device),
+    "extra": extra,
+    "flags": (radar_on, camera_on, audio_on),
+    "enable_audio": enable_audio,
+  }
+
+
+def _forward_fn(model: nn.Module, inp: dict[str, Any]):
+  return lambda: _model_forward(
+    model, inp["radar"], inp["camera"], inp["radar_present"], inp["camera_present"], inp["extra"]
+  )
+
+
 def profile_mode(
   model: nn.Module,
   *,
@@ -929,19 +609,17 @@ def profile_mode(
   warmup: int,
   runs: int,
   count_flops: bool = True,
+  precision: str = "fp32",
+  min_seconds: float = 0.0,
 ) -> dict[str, Any]:
-  radar, radar2, camera = make_inputs(batch=batch, window=window, image_size=image_size, device=device)
-  enable_audio = _enable_audio(model)
-  radar_on, camera_on, audio_on = modality_present(mode, enable_audio=enable_audio)
-  radar_present = torch.full((batch,), radar_on, dtype=torch.bool, device=device)
-  camera_present = torch.full((batch,), camera_on, dtype=torch.bool, device=device)
-  extra = synth_audio_kwargs(model, device, batch=batch, window=window, present=audio_on)
-  extra["radar2"] = radar2
+  inp = mode_inputs(model, mode=mode, batch=batch, window=window, image_size=image_size, device=device)
+  radar_on, camera_on, audio_on = inp["flags"]
+  forward = _forward_fn(model, inp)
 
   if count_flops:
     with FlopCounter(model) as counter:
       with torch.no_grad():
-        _model_forward(model, radar, camera, radar_present, camera_present, extra)
+        forward()
     compute = counter.summary()
   else:
     compute = {
@@ -957,49 +635,113 @@ def profile_mode(
       "macs_by_op": {},
     }
 
-  latency = measure_latency(
-    model,
-    radar,
-    camera,
-    radar_present,
-    camera_present,
-    warmup=warmup,
-    runs=runs,
-    device=device,
-    extra=extra,
+  latency = bc.measure_callable(
+    forward, device=device, warmup=warmup, runs=runs, precision=precision, min_seconds=min_seconds
   )
 
   mean_s = latency["latency_ms_mean"] / 1000.0
-  achieved_mops = compute["total_mops"] / max(mean_s, 1e-12)
-  achieved_gflops = compute["total_gflops"] / max(mean_s, 1e-12)
-  conv_mops_s = compute["conv2d_mops"] / max(mean_s, 1e-12)
   specs = compute.get("operation_specs", {})
   temporal_mops = float(specs.get("temporal_transformer", {}).get("mops", 0.0))
-  temporal_mops_s = temporal_mops / max(mean_s, 1e-12)
 
   return {
     "mode": mode,
     "input": {
       "batch": batch,
       "window": window,
-      "radar_shape": list(radar.shape),
-      "radar2_shape": list(radar2.shape),
-      "camera_shape": list(camera.shape),
+      "radar_shape": list(inp["radar"].shape),
+      "radar2_shape": list(inp["radar2"].shape),
+      "camera_shape": list(inp["camera"].shape),
       "radar_present": radar_on,
       "camera_present": camera_on,
       "audio_present": audio_on,
-      "enable_audio": enable_audio,
+      "enable_audio": inp["enable_audio"],
     },
     "compute": compute,
     "latency": latency,
+    "cuda_memory": latency.get("cuda_memory"),
     "performance": {
-      "achieved_mops_per_s": float(achieved_mops),
-      "achieved_gflops_per_s": float(achieved_gflops),
-      "conv2d_mops_per_s": float(conv_mops_s),
-      "temporal_transformer_mops_per_s": float(temporal_mops_s),
+      "achieved_mops_per_s": float(compute["total_mops"] / max(mean_s, 1e-12)),
+      "achieved_gflops_per_s": float(compute["total_gflops"] / max(mean_s, 1e-12)),
+      "conv2d_mops_per_s": float(compute["conv2d_mops"] / max(mean_s, 1e-12)),
+      "temporal_transformer_mops_per_s": float(temporal_mops / max(mean_s, 1e-12)),
       "note": "achieved_* = theoretical ops / measured mean latency (single forward)",
     },
   }
+
+
+def pipeline_stages(
+  model: nn.Module,
+  *,
+  args,
+  window: int,
+  image_size: int,
+  device: torch.device,
+  model_ms: float | None,
+) -> dict[str, Any]:
+  """Per new frame: radar DSP x n_radars, camera preprocess x n_cameras, audio mel, window H2D, softmax."""
+  runs = int(getattr(args, "pipeline_runs", 30))
+  n_radars = int(getattr(args, "n_radars", 2))
+  n_cameras = int(getattr(args, "n_cameras", 1))
+  num_rx = int(getattr(args, "num_rx", 3))
+  frame_rate = float(getattr(args, "frame_rate", 5.0))
+  stages: dict[str, dict[str, float]] = {}
+  errors: dict[str, str] = {}
+  try:
+    dsp = bc.radar_dsp_stage(num_rx, int(getattr(args, "dsp_chirps", 32)), int(getattr(args, "dsp_samples", 64)))
+    stages["radar_dsp_ms"] = bc.time_stage(dsp, runs=runs)
+  except Exception as exc:
+    errors["radar_dsp_ms"] = str(exc)
+  frame = np.random.default_rng(0).integers(
+    0, 255, (int(getattr(args, "camera_height", 480)), int(getattr(args, "camera_width", 640)), 3), dtype=np.uint8
+  )
+  try:
+    stages["camera_preprocess_ms"] = bc.time_stage(lambda: preprocess_camera_frame(frame, image_size), runs=runs)
+  except Exception as exc:
+    errors["camera_preprocess_ms"] = str(exc)
+  if _enable_audio(model):
+    sr = int(getattr(model, "audio_sample_rate", 16000) or 16000)
+    wave = np.random.default_rng(1).standard_normal(int((window / frame_rate + 0.35) * sr)).astype(np.float32) * 0.1
+    try:
+      stages["audio_mel_ms"] = bc.time_stage(
+        lambda: live_audio_kwargs_from_wave(model, device, wave, window=window, frame_rate=frame_rate, present=True),
+        runs=max(5, runs // 3),
+        device=device,
+      )
+    except Exception as exc:
+      errors["audio_mel_ms"] = str(exc)
+  rbuf = [torch.rand(3, 32, 32) for _ in range(window)]
+  cbuf = [torch.rand(3, image_size, image_size) for _ in range(window)]
+
+  def _assemble():
+    return (
+      torch.stack(rbuf, 0).unsqueeze(0).to(device),
+      torch.stack(rbuf, 0).unsqueeze(0).to(device),
+      torch.stack(cbuf, 0).unsqueeze(0).to(device),
+    )
+
+  stages["window_assemble_ms"] = bc.time_stage(_assemble, runs=runs, device=device)
+  logits = torch.randn(1, int(getattr(model, "num_activity_classes", 4)), device=device)
+  stages["postprocess_ms"] = bc.time_stage(
+    lambda: torch.softmax(logits[0].float(), -1).cpu().numpy().argmax(), runs=runs, device=device
+  )
+  counts = {
+    "radar_dsp_ms": n_radars,
+    "camera_preprocess_ms": n_cameras,
+    "audio_mel_ms": 1,
+    "window_assemble_ms": 1,
+    "postprocess_ms": 1,
+  }
+  out = bc.pipeline_totals(stages, counts, model_ms)
+  out["dsp_config"] = {
+    "num_rx": num_rx,
+    "chirps": int(getattr(args, "dsp_chirps", 32)),
+    "samples": int(getattr(args, "dsp_samples", 64)),
+    "camera_hw": list(frame.shape[:2]),
+    "radar_frame_rate_hz": frame_rate,
+  }
+  if errors:
+    out["errors"] = errors
+  return out
 
 
 def profile_live_mode(
@@ -1259,6 +1001,8 @@ def profile_live_mode(
 
 def run_benchmark(args) -> dict[str, Any]:
   device = torch.device(args.device)
+  runtime = bc.apply_runtime(args, device)
+  precision = runtime["precision"]
   model, labels, config = load_checkpoint(args.checkpoint, str(device))
   model.eval()
   window = resolve_window_len(config, args.window)
@@ -1285,11 +1029,16 @@ def run_benchmark(args) -> dict[str, Any]:
   need_load = do_compute or do_resource or bool(args.live)
   warmup = int(args.warmup if need_load else 1)
   runs = int(args.runs if need_load else 1)
+  min_seconds = float(getattr(args, "min_seconds", 0.0) or 0.0)
+  sustain_s = float(getattr(args, "sustain_s", 0.0) or 0.0) if (need_load and not args.live) else 0.0
   monitor = SystemMonitor(
-    enabled=bool(args.system_monitor) and do_resource,
+    enabled=(bool(args.system_monitor) and do_resource) or sustain_s > 0,
     interval_ms=args.system_monitor_interval_ms,
+    device=device,
   )
   monitor.start()
+  monitor.phase("latency")
+  sustained = None
 
   try:
     if args.live:
@@ -1341,17 +1090,74 @@ def run_benchmark(args) -> dict[str, Any]:
           warmup=warmup,
           runs=runs,
           count_flops=do_compute,
+          precision=precision,
+          min_seconds=min_seconds,
         )
         for mode in modes
       ]
+      if sustain_s > 0:
+        inp = mode_inputs(
+          model,
+          mode=modes[0],
+          batch=args.batch_size,
+          window=window,
+          image_size=int(config["image_size"]),
+          device=device,
+        )
+        sustained = bc.sustained_run(
+          _forward_fn(model, inp),
+          device=device,
+          seconds=sustain_s,
+          idle_seconds=float(getattr(args, "idle_s", 3.0) or 0.0),
+          monitor=monitor,
+          precision=precision,
+        )
+        sustained["mode"] = modes[0]
   finally:
     monitor.stop()
+  mon = monitor.summary()
+  bc.attach_energy(sustained, mon)
 
   # Primary KPI profile: multimodal both, or live_camera_only when that is the run
   primary = next(
     (p for p in profiles if p["mode"] in ("both", "live_both", "live_camera_only", "camera_only")),
     profiles[0],
   )
+  pipeline = None
+  if bool(getattr(args, "pipeline", True)) and not args.live:
+    pipeline = pipeline_stages(
+      model,
+      args=args,
+      window=window,
+      image_size=int(config["image_size"]),
+      device=device,
+      model_ms=primary["latency"].get("latency_ms_mean"),
+    )
+  training = bc.training_summary(args.checkpoint)
+  impl = getattr(args, "impl_name", None) or IMPLEMENTATION
+  streams = f"cam x{args.n_cameras} {config['image_size']}^2 + radar x2 3x32x32" + (" + audio mel" if enable_audio else "")
+  summary_by_mode = {
+    p["mode"]: bc.build_summary(
+      implementation=impl,
+      model_family="multimodal_crossattention",
+      arch=f"cnn+{config.get('temporal_mode', 'transformer')}+xattn x{config.get('num_layers')}",
+      mode=p["mode"],
+      checkpoint=args.checkpoint,
+      device=device,
+      runtime=runtime,
+      platform=platform_info,
+      input_desc={"batch": args.batch_size, "window": window, "streams": streams},
+      params=params,
+      weights=weight_mem,
+      compute=p["compute"],
+      latency=p["latency"],
+      sustained=sustained if (sustained and sustained.get("mode") == p["mode"]) else None,
+      pipeline=pipeline if p is primary else None,
+      monitor=mon,
+      training=training,
+    )
+    for p in profiles
+  }
   kpi = None
   if not no_kpi and do_compute:
     kpi = build_kpi_report(
@@ -1375,10 +1181,15 @@ def run_benchmark(args) -> dict[str, Any]:
     deploy_note = "Live USB cam + dual radar + mic (streams follow --mode)."
 
   report = {
+    "schema_version": bc.SCHEMA_VERSION,
     "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+    "implementation": impl,
     "benchmark_source": "live" if args.live else "synthetic",
     "checkpoint": str(args.checkpoint),
+    "checkpoint_mb": bc.file_mb(args.checkpoint),
     "device": str(device),
+    "runtime": runtime,
+    "window": window,
     "platform": platform_info,
     "deployment": {
       "profile": deploy_profile,
@@ -1404,7 +1215,12 @@ def run_benchmark(args) -> dict[str, Any]:
       "compute": do_compute,
       "kpi": bool(kpi),
     },
-    "system_monitor": monitor.summary(),
+    "system_monitor": mon,
+    "sustained": sustained,
+    "pipeline": pipeline,
+    "training": training,
+    "summary": summary_by_mode[primary["mode"]],
+    "summary_by_mode": summary_by_mode,
     "notes": [
       "FLOPs = 2 * MACs (mul-add counted as 2).",
       "MOPS / MMACs = MACs / 1e6.",
@@ -1414,16 +1230,18 @@ def run_benchmark(args) -> dict[str, Any]:
       "operation_specs.conv includes radar, camera, and audio ConvFrameEncoder when present.",
       "operation_specs.temporal_transformer includes per-modality TemporalEncoder "
       "(TransformerEncoderLayer self-attn + FFN).",
+      "TransformerEncoderLayer counted analytically (fast-path safe); MHA uses real Tq/Tk; LSTM/GRU counted.",
       "Linear layers nested under MultiheadAttention are not double-counted.",
       "both = camera + dual radar + audio (if ckpt enable_audio). "
       "Ablations set modality_present=False (encoders still run until early-skip exists).",
+      "window = checkpoint config.seq_len when present, else --window.",
     ],
     "profiles": profiles,
   }
 
   if args.out is not None:
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(report, indent=2), encoding="utf-8")
+    args.out.write_text(json.dumps(report, indent=2, default=str), encoding="utf-8")
 
   return report
 
@@ -1507,7 +1325,9 @@ def format_profile_report(report: dict[str, Any]) -> str:
       )
       lines.append(
         f"    latency  mean={lat.get('latency_ms_mean', 0):.2f} ms  "
-        f"p95={lat.get('latency_ms_p95', 0):.2f} ms  "
+        f"p50={lat.get('latency_ms_p50', 0):.2f}  "
+        f"p95={lat.get('latency_ms_p95', 0):.2f}  "
+        f"p99={lat.get('latency_ms_p99', 0):.2f} ms  "
         f"fps={lat.get('throughput_fps', 0):.2f}"
       )
       if c.get("total_macs"):
@@ -1516,10 +1336,12 @@ def format_profile_report(report: dict[str, Any]) -> str:
           f"{c.get('total_mops', 0):.2f} MMACs/inf  "
           f"achieved={perf.get('achieved_gflops_per_s', 0):.2f} GFLOP/s"
         )
+  lines.extend(bc.format_extras(report))
   return "\n".join(lines)
 
 
 def _print_summary(report: dict[str, Any]):
+  print(f"impl:       {report.get('implementation')}  window={report.get('window')}")
   print(f"checkpoint: {report['checkpoint']}")
   print(f"device:     {report['device']}")
   plat = report.get("platform", {})
@@ -1712,6 +1534,11 @@ def _print_summary(report: dict[str, Any]):
       f"conv={perf['conv2d_mops_per_s']:.1f} MOPS/s  "
       f"temporal={perf.get('temporal_transformer_mops_per_s', 0.0):.1f} MOPS/s"
     )
+  extras = bc.format_extras(report)
+  if extras:
+    print()
+    for line in extras:
+      print(line)
 
 
 def parse_args():
@@ -1729,8 +1556,8 @@ def parse_args():
     default=30,
     help="Temporal window (frames). Overridden by checkpoint config.seq_len when set.",
   )
-  parser.add_argument("--warmup", type=int, default=5 if is_jetson() else 10)
-  parser.add_argument("--runs", type=int, default=30 if is_jetson() else 50)
+  parser.add_argument("--warmup", type=int, default=20)
+  parser.add_argument("--runs", type=int, default=100 if is_jetson() else 200)
   parser.add_argument(
     "--mode",
     choices=BENCH_MODES,
@@ -1765,7 +1592,7 @@ def parse_args():
   parser.add_argument("--system-monitor", action="store_true", help="Sample CPU/RAM and tegrastats during benchmark")
   parser.add_argument("--no-system-monitor", action="store_false", dest="system_monitor", help="Disable CPU/RAM/GPU resource sampling")
   parser.set_defaults(system_monitor=True)
-  parser.add_argument("--system-monitor-interval-ms", type=int, default=1000, help="Sampling interval for system monitor")
+  parser.add_argument("--system-monitor-interval-ms", type=int, default=250, help="Sampling interval for system monitor")
   parser.add_argument("--no-kpi", action="store_true", help="Skip AI-DISCO KPI pass/fail (GUI default)")
   parser.add_argument("--profile-memory", action="store_true", dest="profile_memory")
   parser.add_argument("--no-profile-memory", action="store_false", dest="profile_memory")
@@ -1780,6 +1607,7 @@ def parse_args():
     else Path("artifacts/benchmark_cam1_radar2_kpi.json")
   )
   parser.add_argument("--out", type=Path, default=default_out)
+  bc.add_common_args(parser)
   return parser.parse_args()
 
 
@@ -1795,8 +1623,9 @@ def main():
       if is_jetson()
       else Path("artifacts/benchmark_live_camera_only_kpi.json")
     )
-  tweaks = apply_jetson_runtime_tweaks()
-  print(f"runtime: {tweaks}")
+  if is_jetson():
+    tweaks = apply_jetson_runtime_tweaks()
+    print(f"runtime: {tweaks}")
   report = run_benchmark(args)
   _print_summary(report)
   if args.out is not None:

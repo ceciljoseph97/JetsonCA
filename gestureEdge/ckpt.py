@@ -15,6 +15,17 @@ from .preprocess import normalize_label_list
 _MISSING = object()
 
 
+def bin_pcen_kwargs(cfg: dict) -> dict:
+  """GestureEdgeNet BinPCEN kwargs from a ckpt config; old ckpts have none -> off."""
+  return {
+    "bin_pcen": str(cfg.get("bin_pcen", "off")),
+    "bin_pcen_tau_frames": float(cfg.get("bin_pcen_tau_frames", 20.0)),
+    "bin_pcen_alpha": float(cfg.get("bin_pcen_alpha", 1.0)),
+    "bin_pcen_eps": float(cfg.get("bin_pcen_eps", 1e-4)),
+    "bin_pcen_init": str(cfg.get("bin_pcen_init", "min")),
+  }
+
+
 @contextmanager
 def _unpickle_aliases():
   import gestureEdge.fmcw_upstream as up
@@ -80,6 +91,7 @@ def load_ckpt(path: Path, device: str):
     cnn_features=int(cfg.get("cnn_features", 256)),
     lstm_hidden=int(cfg.get("lstm_hidden", 256)),
     modality_dropout=0.0,
+    **bin_pcen_kwargs(cfg),
   ).to(device)
   model.load_state_dict(obj["model_state"], strict=True)
   model.eval()

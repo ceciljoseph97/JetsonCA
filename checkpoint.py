@@ -9,7 +9,7 @@ import torch
 import torch.nn.functional as F
 
 from label_hierarchy import is_background_label
-from model import MultiModalCrossAttentionNet
+from model import MultiModalCrossAttentionNet, frontend_kwargs_from_config
 
 
 WALKING_BG_AUDIO_V1 = Path("artifacts/walking_bg_audio_v1/best_multimodal_crossattention.pt")
@@ -85,7 +85,12 @@ def load_checkpoint(path: Path | str, device: str):
     enable_audio=bool(config.get("enable_audio", False)),
     audio_n_mels=_cfg_int(config, "audio_n_mels", 32),
     audio_mel_width=_cfg_int(config, "audio_mel_width", 32),
+    **frontend_kwargs_from_config(config),
   ).to(device)
+  if str(config.get("audio_frontend", "log")) != "log":
+    print(f"WARNING: checkpoint audio_frontend={config['audio_frontend']}; JetsonCA audio features are log-mel only")
+  if str(config.get("radar_input", "minmax")) != "minmax":
+    print(f"WARNING: checkpoint trained on radar_input={config['radar_input']}; JetsonCA feeds min-max maps")
 
   state = dict(checkpoint["model_state"])
   remapped = {}

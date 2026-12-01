@@ -4,6 +4,8 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
+from pcen import BIN_PCEN_MODES, RADAR_PCEN_MODES, BinPCEN, TemporalPCEN, smoothing_from_tau
+
 
 class ConvFrameEncoder(nn.Module):
   def __init__(self, in_channels: int, hidden_dim: int):
@@ -172,8 +174,26 @@ class MultiModalCrossAttentionNet(nn.Module):
     enable_audio: bool = False,
     audio_n_mels: int = 32,
     audio_mel_width: int = 32,
+    radar_pcen: str = "off",
+    radar_pcen_tau_frames: float = 4.0,
+    radar_pcen_alpha: float = 0.98,
+    radar_pcen_delta: float = 2.0,
+    radar_pcen_r: float = 0.5,
+    radar_range_bins: int = 32,
+    radar_binpcen_tau_frames: float = 15.0,
+    radar_binpcen_alpha: float = 1.0,
+    radar_binpcen_delta: float = 1.0,
+    radar_binpcen_r: float = 0.25,
+    radar_binpcen_eps: float = 1e-4,
+    radar_binpcen_init: str = "min",
+    radar_binpcen_fast_tau_frames: float = 0.0,
   ):
     super().__init__()
+    if radar_pcen not in RADAR_PCEN_MODES:
+      raise ValueError(f"radar_pcen must be one of {RADAR_PCEN_MODES}, got {radar_pcen!r}")
+    self.radar_pcen_mode = radar_pcen
+    multirate = radar_pcen in BIN_PCEN_MODES and float(radar_binpcen_fast_tau_frames) > 0
+    radar_in_channels = radar_channels * 2 if multirate else radar_channels
     self.modality_dropout = modality_dropout
     self.enable_human_head = enable_human_head
     self.enable_detect_head = enable_detect_head
@@ -185,8 +205,8 @@ class MultiModalCrossAttentionNet(nn.Module):
     self.num_subaction_classes = num_subaction_classes or self.num_activity_classes
     self.enable_reliability_gates = enable_reliability_gates
 
-    self.radar_encoder = ConvFrameEncoder(radar_channels, model_dim)
-    self.radar2_encoder = ConvFrameEncoder(radar_channels, model_dim)
+    self.radar_encoder = ConvFrameEncoder(radar_in_channels, model_dim)
+    self.radar2_encoder = ConvFrameEncoder(radar_in_channels, model_dim)
     self.camera_encoder = ConvFrameEncoder(camera_channels, model_dim)
     self.radar_temporal = TemporalEncoder(model_dim, mode=temporal_mode, dropout=dropout, num_heads=num_heads)
     self.radar2_temporal = TemporalEncoder(model_dim, mode=temporal_mode, dropout=dropout, num_heads=num_heads)
@@ -266,6 +286,38 @@ class MultiModalCrossAttentionNet(nn.Module):
         nn.Dropout(dropout),
         nn.Linear(model_dim, 2),
       )
+
+    # Built last so the default (off) model draws the same init RNG as before.
+    self.radar_pcen = None
+    self.radar2_pcen = None
+    self.radar_pcen_fast = None
+    self.radar2_pcen_fast = None
+    if radar_pcen in BIN_PCEN_MODES:
+      bin_kwargs = dict(
+        mode="learned" if radar_pcen == "bin_learned" else "fixed",
+        tau_frames=radar_binpcen_tau_frames,
+        alpha=radar_binpcen_alpha,
+        delta=radar_binpcen_delta,
+        r=radar_binpcen_r,
+        eps=radar_binpcen_eps,
+        init=radar_binpcen_init,
+      )
+      self.radar_pcen = BinPCEN(radar_range_bins, **bin_kwargs)
+      self.radar2_pcen = BinPCEN(radar_range_bins, **bin_kwargs)
+      if multirate:
+        fast_kwargs = {**bin_kwargs, "tau_frames": radar_binpcen_fast_tau_frames}
+        self.radar_pcen_fast = BinPCEN(radar_range_bins, **fast_kwargs)
+        self.radar2_pcen_fast = BinPCEN(radar_range_bins, **fast_kwargs)
+    elif radar_pcen != "off":
+      pcen_kwargs = dict(
+        mode=radar_pcen,
+        s=smoothing_from_tau(radar_pcen_tau_frames, 1.0),
+        alpha=radar_pcen_alpha,
+        delta=radar_pcen_delta,
+        r=radar_pcen_r,
+      )
+      self.radar_pcen = TemporalPCEN(radar_channels, **pcen_kwargs)
+      self.radar2_pcen = TemporalPCEN(radar_channels, **pcen_kwargs)
 
   def _encode_sequence(self, encoder: nn.Module, x: torch.Tensor) -> torch.Tensor:
     batch, time_steps = x.shape[:2]
@@ -347,6 +399,13 @@ class MultiModalCrossAttentionNet(nn.Module):
 
     if radar2 is None:
       radar2 = radar
+
+    if self.radar_pcen_fast is not None:
+      radar = torch.cat([self.radar_pcen(radar), self.radar_pcen_fast(radar)], dim=2)
+      radar2 = torch.cat([self.radar2_pcen(radar2), self.radar2_pcen_fast(radar2)], dim=2)
+    elif self.radar_pcen is not None:
+      radar = self.radar_pcen(radar)
+      radar2 = self.radar2_pcen(radar2)
 
     radar_tokens = self._encode_sequence(self.radar_encoder, radar)
     radar2_tokens = self._encode_sequence(self.radar2_encoder, radar2)
@@ -487,3 +546,21 @@ class MultiModalCrossAttentionNet(nn.Module):
       "camera_present": camera_present,
       "audio_present": audio_present,
     }
+
+
+def frontend_kwargs_from_config(config: dict) -> dict:
+  """Radar PCEN kwargs from a (Crossattention) checkpoint config. Old checkpoints -> off."""
+  return {
+    "radar_pcen": str(config.get("radar_pcen", "off")),
+    "radar_pcen_tau_frames": float(config.get("radar_pcen_tau_frames", 4.0)),
+    "radar_pcen_alpha": float(config.get("radar_pcen_alpha", 0.98)),
+    "radar_pcen_delta": float(config.get("radar_pcen_delta", 2.0)),
+    "radar_pcen_r": float(config.get("radar_pcen_r", 0.5)),
+    "radar_binpcen_tau_frames": float(config.get("radar_binpcen_tau_frames", 15.0)),
+    "radar_binpcen_alpha": float(config.get("radar_binpcen_alpha", 1.0)),
+    "radar_binpcen_delta": float(config.get("radar_binpcen_delta", 1.0)),
+    "radar_binpcen_r": float(config.get("radar_binpcen_r", 0.25)),
+    "radar_binpcen_eps": float(config.get("radar_binpcen_eps", 1e-4)),
+    "radar_binpcen_init": str(config.get("radar_binpcen_init", "min")),
+    "radar_binpcen_fast_tau_frames": float(config.get("radar_binpcen_fast_tau_frames", 0.0)),
+  }

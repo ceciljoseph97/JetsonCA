@@ -37,6 +37,7 @@ from gestureEdge.dataset import (
   split_bgt_files,
   split_by_session,
 )
+from gestureEdge.ckpt import bin_pcen_kwargs
 from gestureEdge.model import GestureEdgeNet
 from gestureEdge.preprocess import (
   BGT_LABELS,
@@ -148,7 +149,30 @@ def parse_args():
     help="Freeze FrameCNN (recommended for small BGT sets)",
   )
   p.add_argument("--no-freeze-cnn", action="store_true")
+  p.add_argument(
+    "--bin-pcen",
+    choices=("off", "fixed", "learned"),
+    default="off",
+    help="BinPCEN per RD bin over time before the CNN. off = old behaviour; finetune inherits the source ckpt unless given",
+  )
+  p.add_argument("--bin-pcen-tau-frames", type=float, default=20.0)
+  p.add_argument("--bin-pcen-alpha", type=float, default=1.0)
+  p.add_argument("--bin-pcen-eps", type=float, default=1e-4)
+  p.add_argument("--bin-pcen-init", choices=("min", "first", "mean"), default="min")
   return p.parse_args()
+
+
+def _bin_pcen_cfg(args, src_cfg: dict | None = None) -> dict:
+  """BinPCEN ckpt keys from the CLI, or from the finetune source when no --bin-pcen* flag is given."""
+  if src_cfg is not None and not any(a.startswith("--bin-pcen") for a in sys.argv):
+    return bin_pcen_kwargs(src_cfg)
+  return {
+    "bin_pcen": str(args.bin_pcen),
+    "bin_pcen_tau_frames": float(args.bin_pcen_tau_frames),
+    "bin_pcen_alpha": float(args.bin_pcen_alpha),
+    "bin_pcen_eps": float(args.bin_pcen_eps),
+    "bin_pcen_init": str(args.bin_pcen_init),
+  }
 
 
 def _save_ckpt(path: Path, model, labels, cfg, val_acc, epoch):
@@ -249,11 +273,13 @@ def run_finetune(args):
     val_ds, batch_size=min(args.batch_size, len(val_ds)), shuffle=False, num_workers=args.num_workers
   )
 
+  bin_cfg = _bin_pcen_cfg(args, src_cfg)
   model = GestureEdgeNet(
     num_classes=len(labels),
     cnn_features=int(src_cfg.get("cnn_features", args.cnn_features)),
     lstm_hidden=int(src_cfg.get("lstm_hidden", args.lstm_hidden)),
     modality_dropout=args.modality_dropout,
+    **bin_cfg,
   ).to(args.device)
   _load_finetune_state(model, blob["model_state"], src_classes=len(src_labels))
   freeze = not bool(args.no_freeze_cnn)
@@ -284,6 +310,7 @@ def run_finetune(args):
     "use_dsp_gate": False,
     "finetune_from": str(ckpt_path),
     "freeze_cnn": freeze,
+    **bin_cfg,
   }
   best_path = args.out / "best_gesture_edge.pt"
   print(
@@ -360,11 +387,13 @@ def main():
   train_loader = DataLoader(train_ds, batch_size=args.batch_size, shuffle=True, num_workers=args.num_workers)
   val_loader = DataLoader(val_ds, batch_size=args.batch_size, shuffle=False, num_workers=args.num_workers)
 
+  bin_cfg = _bin_pcen_cfg(args)
   model = GestureEdgeNet(
     num_classes=len(labels),
     cnn_features=args.cnn_features,
     lstm_hidden=args.lstm_hidden,
     modality_dropout=args.modality_dropout,
+    **bin_cfg,
   ).to(args.device)
   optim = torch.optim.Adam(model.parameters(), lr=args.lr)
   sched = torch.optim.lr_scheduler.StepLR(optim, step_size=10, gamma=0.5)
@@ -392,6 +421,7 @@ def main():
     "arch": "cnn_lstm_cross_dual",
     "backend": "gesture_edge",
     "use_dsp_gate": True,
+    **bin_cfg,
   }
   best, history = _loop(model, train_loader, val_loader, optim, sched, args, labels, cfg, best_path)
 

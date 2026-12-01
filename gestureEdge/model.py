@@ -53,6 +53,11 @@ class GestureEdgeNet(nn.Module):
     cnn_features: int = 256,
     lstm_hidden: int = 256,
     modality_dropout: float = 0.0,
+    bin_pcen: str = "off",
+    bin_pcen_tau_frames: float = 20.0,
+    bin_pcen_alpha: float = 1.0,
+    bin_pcen_eps: float = 1e-4,
+    bin_pcen_init: str = "min",
   ):
     super().__init__()
     self.num_classes = int(num_classes)
@@ -70,6 +75,21 @@ class GestureEdgeNet(nn.Module):
       nn.Dropout(0.3),
       nn.Linear(lstm_hidden // 2, self.num_classes),
     )
+    # Built last so the default (off) model draws the same init RNG as before.
+    self.bin_pcen = None
+    if bin_pcen not in ("off", "fixed", "learned"):
+      raise ValueError(f"bin_pcen must be off, fixed or learned, got {bin_pcen!r}")
+    if bin_pcen != "off":
+      from pcen import BinPCEN
+
+      self.bin_pcen = BinPCEN(
+        32,
+        mode=bin_pcen,
+        tau_frames=bin_pcen_tau_frames,
+        alpha=bin_pcen_alpha,
+        eps=bin_pcen_eps,
+        init=bin_pcen_init,
+      )
 
   def _drop(self, p1: torch.Tensor, p2: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
     if (not self.training) or self.modality_dropout <= 0:
@@ -110,6 +130,9 @@ class GestureEdgeNet(nn.Module):
       radar2_present = torch.ones(b, dtype=torch.bool, device=device)
     radar1_present, radar2_present = self._drop(radar1_present, radar2_present)
 
+    if self.bin_pcen is not None:
+      radar1 = self.bin_pcen(radar1)
+      radar2 = self.bin_pcen(radar2)
     f1 = self.encode_frames(radar1)
     f2 = self.encode_frames(radar2)
 
