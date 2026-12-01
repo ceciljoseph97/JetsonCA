@@ -1,0 +1,2 @@
+roots {'repo': '/home/cj/AIDisco/JetsonCA/simbench/src/multimodalhar/dist/multimodalhar-simbench-linux-arm64/sim_bench/_internal', 'discosim': '/home/cj/AIDisco/JetsonCA/simbench/src/multimodalhar/dist/multimodalhar-simbench-linux-arm64/sim_bench/_internal'}
+== preset

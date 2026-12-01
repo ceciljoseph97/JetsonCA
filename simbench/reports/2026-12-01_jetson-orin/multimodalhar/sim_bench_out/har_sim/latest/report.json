@@ -1,7 +1,7 @@
 {
  "status": "fail",
  "stage": "detect",
- "run_id": "har_sim_20261201_190600",
+ "run_id": "har_sim_20261201_205104",
  "device": "cuda",
  "people": [
   "rb_female_adult_07",
@@ -28,21 +28,21 @@
  "stages": [
   {
    "name": "simulate",
-   "wall_s": 772.22,
-   "cpu_s": 2245.14,
-   "cpu_pct_of_one_core": 291.0,
-   "rss_peak_mb": 1429.6,
-   "t_start_s": 0.5,
-   "t_end_s": 772.22,
-   "gpu_peak_mb": 21.6,
+   "wall_s": 735.21,
+   "cpu_s": 2222.94,
+   "cpu_pct_of_one_core": 302.0,
+   "rss_peak_mb": 2294.6,
+   "t_start_s": 0.51,
+   "t_end_s": 735.21,
+   "gpu_peak_mb": 32.8,
    "by_package": {
     "builtin": {
-     "s": 593.31,
-     "pct": 76.8
+     "s": 563.24,
+     "pct": 76.6
     },
     "other": {
-     "s": 178.87,
-     "pct": 23.2
+     "s": 171.94,
+     "pct": 23.4
     },
     "numpy/scipy": {
      "s": 0.0,
@@ -53,37 +53,37 @@
      "pct": 0.0
     }
    },
-   "per_item": "55.2 s / take"
+   "per_item": "52.5 s / take"
   }
  ],
- "error": "RuntimeError: operator torchvision::nms does not exist",
+ "error": "RuntimeError: NVML_SUCCESS == r INTERNAL ASSERT FAILED at \"/opt/pytorch/c10/cuda/CUDACachingAllocator.cpp\":1154, please report a bug to PyTorch. ",
  "sim": {
   "takes": 14,
-  "s_per_take": 55.16,
+  "s_per_take": 52.52,
   "take_s": 12.0
  },
  "sheet": null,
  "resources_png": "resources.png",
  "resources": {
   "rss_mb": {
-   "mean": 1353.9,
-   "max": 1429.6
+   "mean": 2262.2,
+   "max": 3802.0
   },
   "cpu_proc_pct": {
-   "mean": 293.7,
-   "max": 600.3
+   "mean": 301.8,
+   "max": 600.1
   },
   "cpu_sys_pct": {
-   "mean": 49.8,
+   "mean": 51.1,
    "max": 100.0
   },
   "gpu_alloc_mb": {
-   "mean": 7.7,
-   "max": 14.3
+   "mean": 24.5,
+   "max": 1630.8
   },
   "gpu_peak_mb": {
-   "mean": 20.0,
-   "max": 21.6
+   "mean": 38.3,
+   "max": 1630.8
   }
  }
 }

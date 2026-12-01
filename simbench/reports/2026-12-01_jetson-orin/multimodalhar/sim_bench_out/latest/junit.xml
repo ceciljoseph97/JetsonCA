@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="multimodalhar-discosim-bench" tests="1" failures="1" skipped="0" time="7.8">
+<testsuite name="multimodalhar-discosim-bench" tests="1" failures="0" skipped="0" time="1927.7">
   <testcase classname="sim_bench" name="run">
-    <failure message="Failed to load dynlib/dll '/home/cj/AIDisco/JetsonCA/simbench/src/multimodalhar/dist/multimodalhar-simbench-linux-arm64/sim_bench/_internal/ifxradarsdk/lib/libsdk_base.so'. Most likely this dynlib/dll was not found when the application was frozen.">Failed to load dynlib/dll '/home/cj/AIDisco/JetsonCA/simbench/src/multimodalhar/dist/multimodalhar-simbench-linux-arm64/sim_bench/_internal/ifxradarsdk/lib/libsdk_base.so'. Most likely this dynlib/dll was not found when the application was frozen.</failure>
   </testcase>
 </testsuite>

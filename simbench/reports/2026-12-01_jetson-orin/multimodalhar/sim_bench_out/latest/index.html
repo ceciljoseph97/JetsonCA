@@ -1,52 +1,167 @@
-<!DOCTYPE html><html><head><meta charset='utf-8'><title>HAR sim bench bench_20261201_190545</title><style>body{font-family:system-ui,sans-serif;margin:24px;max-width:1500px;color:#222}table{border-collapse:collapse}td{padding:3px 12px;border-bottom:1px solid #eee}.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:10px}.g figure{margin:0}.g img{width:100%;border:1px solid #ddd}.g figcaption{font-size:12px;color:#555}.ok{color:#1a7f37}.bad{color:#cf222e}pre{background:#f6f8fa;padding:12px;overflow:auto;font-size:12px}</style></head><body>
-<h1>Multimodal HAR × DiscoSim <span style='color:#cf222e'>FAIL</span></h1>
-<p>bench_20261201_190545 · commit None · checkpoint None · None</p>
-<table><tr><td>status</td><td><b>fail</b></td></tr><tr><td>activity accuracy (steady / all)</td><td><b>None / None</b></td></tr><tr><td>presence accuracy (steady / all)</td><td><b>None / None</b></td></tr><tr><td>per class (activity, presence)</td><td><b></b></td></tr><tr><td>camera</td><td><b>not rendered (None)</b></td></tr><tr><td>inference in loop p50 / p95 ms</td><td><b>-</b></td></tr><tr><td>sim frame p50 / p95 ms</td><td><b>-</b></td></tr><tr><td>real-time factor (sim / end-to-end)</td><td><b>None / None</b></td></tr><tr><td>simulated / wall s</td><td><b>None / None</b></td></tr></table>
+<!DOCTYPE html><html><head><meta charset='utf-8'><title>HAR sim bench bench_20261201_201855</title><style>body{font-family:system-ui,sans-serif;margin:24px;max-width:1500px;color:#222}table{border-collapse:collapse}td{padding:3px 12px;border-bottom:1px solid #eee}.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:10px}.g figure{margin:0}.g img{width:100%;border:1px solid #ddd}.g figcaption{font-size:12px;color:#555}.ok{color:#1a7f37}.bad{color:#cf222e}pre{background:#f6f8fa;padding:12px;overflow:auto;font-size:12px}</style></head><body>
+<h1>Multimodal HAR × DiscoSim <span style='color:#1a7f37'>PASS</span></h1>
+<p>bench_20261201_201855 · commit None · checkpoint /home/cj/AIDisco/JetsonCA/simbench/src/multimodalhar/dist/multimodalhar-simbench-linux-arm64/sim_bench/_internal/artifacts/walking_bg_audio_v1/best_multimodal_crossattention.pt · {&#x27;walking&#x27;: 104.5, &#x27;still&#x27;: 38.6, &#x27;empty&#x27;: 36.9}</p>
+<table><tr><td>status</td><td><b>pass</b></td></tr><tr><td>activity accuracy (steady / all)</td><td><b>0.93 / 0.79</b></td></tr><tr><td>presence accuracy (steady / all)</td><td><b>1.0 / 0.871</b></td></tr><tr><td>per class (activity, presence)</td><td><b>walking: 0.951, 1.0, still: 0.778, 1.0, empty: 1.0, 1.0</b></td></tr><tr><td>camera</td><td><b>rendered</b></td></tr><tr><td>inference in loop p50 / p95 ms</td><td><b>53.783 / 55.402</b></td></tr><tr><td>sim frame p50 / p95 ms</td><td><b>1854.471 / 1918.615</b></td></tr><tr><td>real-time factor (sim / end-to-end)</td><td><b>0.108 / 0.102</b></td></tr><tr><td>simulated / wall s</td><td><b>180.0 / 1763.51</b></td></tr></table>
+<h2>Memory &amp; performance: simulator vs model</h2><table><tr><td></td><td><b>simulator</b></td><td><b>model</b></td></tr><tr><td>RSS added when loaded (MB)</td><td>18.0</td><td>130.3</td></tr><tr><td>RSS added by the first frames (MB)</td><td>668.9</td><td>-</td></tr><tr><td>data held (MB)</td><td>12.47</td><td>10.99 params + 0.01 buffers</td></tr><tr><td>working memory per step (MB)</td><td>heap peak 8.79</td><td>RSS +0.0, GPU act. 92.15</td></tr><tr><td>wall ms p50 / p95</td><td>1854.471 / 1918.615</td><td>53.783 / 55.402</td></tr><tr><td>CPU ms p50 / p95</td><td>10104.33 / 10306.317</td><td>52.193 / 54.18</td></tr><tr><td>camera render ms p50 / p95</td><td>1731.068 / 1777.96</td><td>-</td></tr><tr><td>CPU cores busy</td><td>5.41</td><td>1.0</td></tr></table><p>process RSS peak 1995.3 MB</p>
+<h2>Run (sped up)</h2><img src='run.gif' style='max-width:100%'>
+<h2>Ground truth vs GUI output, presence, gates</h2><img src='timeline.png' style='max-width:100%'>
 <h2>Memory and CPU over the run</h2><img src='memory.png' style='max-width:100%'>
-<h2>Report</h2><pre># Multimodal HAR x DiscoSim benchmark bench_20261201_190545: **FAIL**
+<h2>Latency</h2><img src='latency.png' style='max-width:100%'>
+<h2>Screenshots</h2><div class='g'>
+<figure><a href='screenshots/shot_0000.png'><img src='screenshots/shot_0000.png' loading='lazy'></a><figcaption class=''>t=0.0 s · GT walking · GUI -</figcaption></figure>
+<figure><a href='screenshots/shot_0001.png'><img src='screenshots/shot_0001.png' loading='lazy'></a><figcaption class=''>t=2.0 s · GT walking · GUI -</figcaption></figure>
+<figure><a href='screenshots/shot_0002.png'><img src='screenshots/shot_0002.png' loading='lazy'></a><figcaption class=''>t=4.0 s · GT walking · GUI -</figcaption></figure>
+<figure><a href='screenshots/shot_0003.png'><img src='screenshots/shot_0003.png' loading='lazy'></a><figcaption class='ok'>t=6.0 s · GT walking · GUI walking</figcaption></figure>
+<figure><a href='screenshots/shot_0004.png'><img src='screenshots/shot_0004.png' loading='lazy'></a><figcaption class='ok'>t=8.0 s · GT walking · GUI walking</figcaption></figure>
+<figure><a href='screenshots/shot_0005.png'><img src='screenshots/shot_0005.png' loading='lazy'></a><figcaption class='ok'>t=10.0 s · GT walking · GUI walking</figcaption></figure>
+<figure><a href='screenshots/shot_0006.png'><img src='screenshots/shot_0006.png' loading='lazy'></a><figcaption class='bad'>t=12.0 s · GT still · GUI walking</figcaption></figure>
+<figure><a href='screenshots/shot_0007.png'><img src='screenshots/shot_0007.png' loading='lazy'></a><figcaption class='ok'>t=14.0 s · GT still · GUI none</figcaption></figure>
+<figure><a href='screenshots/shot_0008.png'><img src='screenshots/shot_0008.png' loading='lazy'></a><figcaption class='ok'>t=16.0 s · GT still · GUI none</figcaption></figure>
+<figure><a href='screenshots/shot_0009.png'><img src='screenshots/shot_0009.png' loading='lazy'></a><figcaption class='ok'>t=18.0 s · GT still · GUI none</figcaption></figure>
+<figure><a href='screenshots/shot_0010.png'><img src='screenshots/shot_0010.png' loading='lazy'></a><figcaption class='ok'>t=20.0 s · GT walking · GUI walking</figcaption></figure>
+<figure><a href='screenshots/shot_0011.png'><img src='screenshots/shot_0011.png' loading='lazy'></a><figcaption class='ok'>t=22.0 s · GT walking · GUI walking</figcaption></figure>
+<figure><a href='screenshots/shot_0012.png'><img src='screenshots/shot_0012.png' loading='lazy'></a><figcaption class='ok'>t=24.0 s · GT walking · GUI walking</figcaption></figure>
+<figure><a href='screenshots/shot_0013.png'><img src='screenshots/shot_0013.png' loading='lazy'></a><figcaption class='ok'>t=26.0 s · GT walking · GUI walking</figcaption></figure>
+<figure><a href='screenshots/shot_0014.png'><img src='screenshots/shot_0014.png' loading='lazy'></a><figcaption class='ok'>t=28.0 s · GT walking · GUI walking</figcaption></figure>
+<figure><a href='screenshots/shot_0015.png'><img src='screenshots/shot_0015.png' loading='lazy'></a><figcaption class='ok'>t=30.0 s · GT walking · GUI walking</figcaption></figure>
+<figure><a href='screenshots/shot_0016.png'><img src='screenshots/shot_0016.png' loading='lazy'></a><figcaption class='ok'>t=32.0 s · GT walking · GUI walking</figcaption></figure>
+<figure><a href='screenshots/shot_0017.png'><img src='screenshots/shot_0017.png' loading='lazy'></a><figcaption class='bad'>t=34.0 s · GT empty · GUI walking</figcaption></figure>
+<figure><a href='screenshots/shot_0018.png'><img src='screenshots/shot_0018.png' loading='lazy'></a><figcaption class='bad'>t=36.0 s · GT empty · GUI walking</figcaption></figure>
+<figure><a href='screenshots/shot_0019.png'><img src='screenshots/shot_0019.png' loading='lazy'></a><figcaption class='ok'>t=38.0 s · GT empty · GUI none</figcaption></figure>
+<figure><a href='screenshots/shot_0020.png'><img src='screenshots/shot_0020.png' loading='lazy'></a><figcaption class='ok'>t=40.0 s · GT empty · GUI none</figcaption></figure>
+<figure><a href='screenshots/shot_0021.png'><img src='screenshots/shot_0021.png' loading='lazy'></a><figcaption class='ok'>t=42.0 s · GT empty · GUI none</figcaption></figure>
+<figure><a href='screenshots/shot_0022.png'><img src='screenshots/shot_0022.png' loading='lazy'></a><figcaption class='ok'>t=44.0 s · GT empty · GUI none</figcaption></figure>
+<figure><a href='screenshots/shot_0023.png'><img src='screenshots/shot_0023.png' loading='lazy'></a><figcaption class='bad'>t=46.0 s · GT walking · GUI none</figcaption></figure>
+<figure><a href='screenshots/shot_0024.png'><img src='screenshots/shot_0024.png' loading='lazy'></a><figcaption class='ok'>t=48.0 s · GT walking · GUI walking</figcaption></figure>
+<figure><a href='screenshots/shot_0025.png'><img src='screenshots/shot_0025.png' loading='lazy'></a><figcaption class='bad'>t=50.0 s · GT walking · GUI none</figcaption></figure>
+<figure><a href='screenshots/shot_0026.png'><img src='screenshots/shot_0026.png' loading='lazy'></a><figcaption class='ok'>t=52.0 s · GT walking · GUI walking</figcaption></figure>
+<figure><a href='screenshots/shot_0027.png'><img src='screenshots/shot_0027.png' loading='lazy'></a><figcaption class='ok'>t=54.0 s · GT walking · GUI walking</figcaption></figure>
+<figure><a href='screenshots/shot_0028.png'><img src='screenshots/shot_0028.png' loading='lazy'></a><figcaption class='bad'>t=56.0 s · GT still · GUI walking</figcaption></figure>
+<figure><a href='screenshots/shot_0029.png'><img src='screenshots/shot_0029.png' loading='lazy'></a><figcaption class='ok'>t=58.0 s · GT still · GUI none</figcaption></figure>
+<figure><a href='screenshots/shot_0030.png'><img src='screenshots/shot_0030.png' loading='lazy'></a><figcaption class='ok'>t=60.0 s · GT still · GUI none</figcaption></figure>
+<figure><a href='screenshots/shot_0031.png'><img src='screenshots/shot_0031.png' loading='lazy'></a><figcaption class='ok'>t=62.0 s · GT still · GUI none</figcaption></figure>
+<figure><a href='screenshots/shot_0032.png'><img src='screenshots/shot_0032.png' loading='lazy'></a><figcaption class='ok'>t=64.0 s · GT still · GUI none</figcaption></figure>
+<figure><a href='screenshots/shot_0033.png'><img src='screenshots/shot_0033.png' loading='lazy'></a><figcaption class='ok'>t=66.0 s · GT still · GUI none</figcaption></figure>
+<figure><a href='screenshots/shot_0034.png'><img src='screenshots/shot_0034.png' loading='lazy'></a><figcaption class='bad'>t=68.0 s · GT walking · GUI none</figcaption></figure>
+<figure><a href='screenshots/shot_0035.png'><img src='screenshots/shot_0035.png' loading='lazy'></a><figcaption class='ok'>t=70.0 s · GT walking · GUI walking</figcaption></figure>
+<figure><a href='screenshots/shot_0036.png'><img src='screenshots/shot_0036.png' loading='lazy'></a><figcaption class='bad'>t=72.0 s · GT walking · GUI none</figcaption></figure>
+<figure><a href='screenshots/shot_0037.png'><img src='screenshots/shot_0037.png' loading='lazy'></a><figcaption class='ok'>t=74.0 s · GT walking · GUI walking</figcaption></figure>
+<figure><a href='screenshots/shot_0038.png'><img src='screenshots/shot_0038.png' loading='lazy'></a><figcaption class='ok'>t=76.0 s · GT walking · GUI walking</figcaption></figure>
+<figure><a href='screenshots/shot_0039.png'><img src='screenshots/shot_0039.png' loading='lazy'></a><figcaption class='ok'>t=78.0 s · GT walking · GUI walking</figcaption></figure>
+<figure><a href='screenshots/shot_0040.png'><img src='screenshots/shot_0040.png' loading='lazy'></a><figcaption class='bad'>t=80.0 s · GT empty · GUI walking</figcaption></figure>
+<figure><a href='screenshots/shot_0041.png'><img src='screenshots/shot_0041.png' loading='lazy'></a><figcaption class='bad'>t=82.0 s · GT empty · GUI walking</figcaption></figure>
+<figure><a href='screenshots/shot_0042.png'><img src='screenshots/shot_0042.png' loading='lazy'></a><figcaption class='ok'>t=84.0 s · GT empty · GUI none</figcaption></figure>
+<figure><a href='screenshots/shot_0043.png'><img src='screenshots/shot_0043.png' loading='lazy'></a><figcaption class='ok'>t=86.0 s · GT empty · GUI none</figcaption></figure>
+<figure><a href='screenshots/shot_0044.png'><img src='screenshots/shot_0044.png' loading='lazy'></a><figcaption class='ok'>t=88.0 s · GT empty · GUI none</figcaption></figure>
+<figure><a href='screenshots/shot_0045.png'><img src='screenshots/shot_0045.png' loading='lazy'></a><figcaption class='ok'>t=90.0 s · GT empty · GUI none</figcaption></figure>
+<figure><a href='screenshots/shot_0046.png'><img src='screenshots/shot_0046.png' loading='lazy'></a><figcaption class='bad'>t=92.0 s · GT walking · GUI none</figcaption></figure>
+<figure><a href='screenshots/shot_0047.png'><img src='screenshots/shot_0047.png' loading='lazy'></a><figcaption class='ok'>t=94.0 s · GT walking · GUI walking</figcaption></figure>
+<figure><a href='screenshots/shot_0048.png'><img src='screenshots/shot_0048.png' loading='lazy'></a><figcaption class='ok'>t=96.0 s · GT walking · GUI walking</figcaption></figure>
+<figure><a href='screenshots/shot_0049.png'><img src='screenshots/shot_0049.png' loading='lazy'></a><figcaption class='ok'>t=98.0 s · GT walking · GUI walking</figcaption></figure>
+<figure><a href='screenshots/shot_0050.png'><img src='screenshots/shot_0050.png' loading='lazy'></a><figcaption class='ok'>t=100.0 s · GT walking · GUI walking</figcaption></figure>
+<figure><a href='screenshots/shot_0051.png'><img src='screenshots/shot_0051.png' loading='lazy'></a><figcaption class='ok'>t=102.0 s · GT walking · GUI walking</figcaption></figure>
+<figure><a href='screenshots/shot_0052.png'><img src='screenshots/shot_0052.png' loading='lazy'></a><figcaption class='bad'>t=104.0 s · GT still · GUI walking</figcaption></figure>
+<figure><a href='screenshots/shot_0053.png'><img src='screenshots/shot_0053.png' loading='lazy'></a><figcaption class='ok'>t=106.0 s · GT still · GUI none</figcaption></figure>
+<figure><a href='screenshots/shot_0054.png'><img src='screenshots/shot_0054.png' loading='lazy'></a><figcaption class='bad'>t=108.0 s · GT still · GUI walking</figcaption></figure>
+<figure><a href='screenshots/shot_0055.png'><img src='screenshots/shot_0055.png' loading='lazy'></a><figcaption class='ok'>t=110.0 s · GT still · GUI none</figcaption></figure>
+<figure><a href='screenshots/shot_0056.png'><img src='screenshots/shot_0056.png' loading='lazy'></a><figcaption class='ok'>t=112.0 s · GT still · GUI none</figcaption></figure>
+<figure><a href='screenshots/shot_0057.png'><img src='screenshots/shot_0057.png' loading='lazy'></a><figcaption class='ok'>t=114.0 s · GT still · GUI none</figcaption></figure>
+<figure><a href='screenshots/shot_0058.png'><img src='screenshots/shot_0058.png' loading='lazy'></a><figcaption class='ok'>t=116.0 s · GT walking · GUI walking</figcaption></figure>
+<figure><a href='screenshots/shot_0059.png'><img src='screenshots/shot_0059.png' loading='lazy'></a><figcaption class='ok'>t=118.0 s · GT walking · GUI walking</figcaption></figure>
+<figure><a href='screenshots/shot_0060.png'><img src='screenshots/shot_0060.png' loading='lazy'></a><figcaption class='ok'>t=120.0 s · GT walking · GUI walking</figcaption></figure>
+<figure><a href='screenshots/shot_0061.png'><img src='screenshots/shot_0061.png' loading='lazy'></a><figcaption class='ok'>t=122.0 s · GT walking · GUI walking</figcaption></figure>
+<figure><a href='screenshots/shot_0062.png'><img src='screenshots/shot_0062.png' loading='lazy'></a><figcaption class='ok'>t=124.0 s · GT walking · GUI walking</figcaption></figure>
+<figure><a href='screenshots/shot_0063.png'><img src='screenshots/shot_0063.png' loading='lazy'></a><figcaption class='ok'>t=126.0 s · GT walking · GUI walking</figcaption></figure>
+<figure><a href='screenshots/shot_0064.png'><img src='screenshots/shot_0064.png' loading='lazy'></a><figcaption class='ok'>t=128.0 s · GT walking · GUI walking</figcaption></figure>
+<figure><a href='screenshots/shot_0065.png'><img src='screenshots/shot_0065.png' loading='lazy'></a><figcaption class='bad'>t=130.0 s · GT empty · GUI walking</figcaption></figure>
+<figure><a href='screenshots/shot_0066.png'><img src='screenshots/shot_0066.png' loading='lazy'></a><figcaption class='bad'>t=132.0 s · GT empty · GUI walking</figcaption></figure>
+<figure><a href='screenshots/shot_0067.png'><img src='screenshots/shot_0067.png' loading='lazy'></a><figcaption class='ok'>t=134.0 s · GT empty · GUI none</figcaption></figure>
+<figure><a href='screenshots/shot_0068.png'><img src='screenshots/shot_0068.png' loading='lazy'></a><figcaption class='ok'>t=136.0 s · GT empty · GUI none</figcaption></figure>
+<figure><a href='screenshots/shot_0069.png'><img src='screenshots/shot_0069.png' loading='lazy'></a><figcaption class='ok'>t=138.0 s · GT empty · GUI none</figcaption></figure>
+<figure><a href='screenshots/shot_0070.png'><img src='screenshots/shot_0070.png' loading='lazy'></a><figcaption class='ok'>t=140.0 s · GT walking · GUI walking</figcaption></figure>
+<figure><a href='screenshots/shot_0071.png'><img src='screenshots/shot_0071.png' loading='lazy'></a><figcaption class='ok'>t=142.0 s · GT walking · GUI walking</figcaption></figure>
+<figure><a href='screenshots/shot_0072.png'><img src='screenshots/shot_0072.png' loading='lazy'></a><figcaption class='ok'>t=144.0 s · GT walking · GUI walking</figcaption></figure>
+<figure><a href='screenshots/shot_0073.png'><img src='screenshots/shot_0073.png' loading='lazy'></a><figcaption class='ok'>t=146.0 s · GT walking · GUI walking</figcaption></figure>
+<figure><a href='screenshots/shot_0074.png'><img src='screenshots/shot_0074.png' loading='lazy'></a><figcaption class='bad'>t=148.0 s · GT walking · GUI none</figcaption></figure>
+<figure><a href='screenshots/shot_0075.png'><img src='screenshots/shot_0075.png' loading='lazy'></a><figcaption class='ok'>t=150.0 s · GT walking · GUI walking</figcaption></figure>
+<figure><a href='screenshots/shot_0076.png'><img src='screenshots/shot_0076.png' loading='lazy'></a><figcaption class='ok'>t=152.0 s · GT walking · GUI walking</figcaption></figure>
+<figure><a href='screenshots/shot_0077.png'><img src='screenshots/shot_0077.png' loading='lazy'></a><figcaption class='ok'>t=154.0 s · GT still · GUI none</figcaption></figure>
+<figure><a href='screenshots/shot_0078.png'><img src='screenshots/shot_0078.png' loading='lazy'></a><figcaption class='ok'>t=156.0 s · GT still · GUI none</figcaption></figure>
+<figure><a href='screenshots/shot_0079.png'><img src='screenshots/shot_0079.png' loading='lazy'></a><figcaption class='ok'>t=158.0 s · GT still · GUI none</figcaption></figure>
+<figure><a href='screenshots/shot_0080.png'><img src='screenshots/shot_0080.png' loading='lazy'></a><figcaption class='bad'>t=160.0 s · GT still · GUI walking</figcaption></figure>
+<figure><a href='screenshots/shot_0081.png'><img src='screenshots/shot_0081.png' loading='lazy'></a><figcaption class='ok'>t=162.0 s · GT walking · GUI walking</figcaption></figure>
+<figure><a href='screenshots/shot_0082.png'><img src='screenshots/shot_0082.png' loading='lazy'></a><figcaption class='ok'>t=164.0 s · GT walking · GUI walking</figcaption></figure>
+<figure><a href='screenshots/shot_0083.png'><img src='screenshots/shot_0083.png' loading='lazy'></a><figcaption class='bad'>t=166.0 s · GT walking · GUI none</figcaption></figure>
+<figure><a href='screenshots/shot_0084.png'><img src='screenshots/shot_0084.png' loading='lazy'></a><figcaption class='ok'>t=168.0 s · GT walking · GUI walking</figcaption></figure>
+<figure><a href='screenshots/shot_0085.png'><img src='screenshots/shot_0085.png' loading='lazy'></a><figcaption class='ok'>t=170.0 s · GT walking · GUI walking</figcaption></figure>
+<figure><a href='screenshots/shot_0086.png'><img src='screenshots/shot_0086.png' loading='lazy'></a><figcaption class='ok'>t=172.0 s · GT walking · GUI walking</figcaption></figure>
+<figure><a href='screenshots/shot_0087.png'><img src='screenshots/shot_0087.png' loading='lazy'></a><figcaption class='ok'>t=174.0 s · GT walking · GUI walking</figcaption></figure>
+<figure><a href='screenshots/shot_0088.png'><img src='screenshots/shot_0088.png' loading='lazy'></a><figcaption class='bad'>t=176.0 s · GT empty · GUI walking</figcaption></figure>
+<figure><a href='screenshots/shot_0089.png'><img src='screenshots/shot_0089.png' loading='lazy'></a><figcaption class='bad'>t=178.0 s · GT empty · GUI walking</figcaption></figure>
+</div>
+<h2>Report</h2><pre># Multimodal HAR x DiscoSim benchmark bench_20261201_201855: **PASS**
 
-Scene `None`, radars `None` @ None Hz, camera None (NOT rendered: None), seed None; None s simulated (None) in None s wall.
+Scene `configs/presets/241randomwalk.yaml`, radars `bgt60tr13c_safe` @ 5.0 Hz, camera [640, 480] (rendered), seed 0; 180.0 s simulated ({&#x27;walking&#x27;: 104.5, &#x27;still&#x27;: 38.6, &#x27;empty&#x27;: 36.9}) in 1763.51 s wall.
 
-**PyInstallerImportError at stage `boot`**: Failed to load dynlib/dll &#x27;/home/cj/AIDisco/JetsonCA/simbench/src/multimodalhar/dist/multimodalhar-simbench-linux-arm64/sim_bench/_internal/ifxradarsdk/lib/libsdk_base.so&#x27;. Most likely this dynlib/dll was not found when the application was frozen.
+## HAR (vs simulator ground truth)
 
-```
-Traceback (most recent call last):
-  File &quot;pyimod03_ctypes.py&quot;, line 53, in __init__
-  File &quot;ctypes/__init__.py&quot;, line 374, in __init__
-OSError: /home/cj/AIDisco/JetsonCA/simbench/src/multimodalhar/dist/multimodalhar-simbench-linux-arm64/sim_bench/_internal/ifxradarsdk/lib/libsdk_base.so: cannot open shared object file: No such file or directory
+Expected GUI output: walking -&gt; `walking`; standing still / empty room -&gt; no activity. Presence = detect prob &gt;= 0.55 for walking / still, below it for empty. The first 30 frames (6.0 s, the model window filling = calibration) are not scored.
 
-The above exception was the direct cause of the following exception:
+| | activity (GUI output) | presence (detect head) | frames |
+|---|---|---|---|
+| steady state (window = one class) | 0.93 | 1.0 | 430 |
+| all frames | 0.79 | 0.871 | 870 |
+| walking | 0.951 | 1.0 (detect mean 0.927) | 284 |
+| still | 0.778 | 1.0 (detect mean 0.847) | 72 |
+| empty | 1.0 | 1.0 (detect mean 0.001) | 74 |
 
-Traceback (most recent call last):
-  File &quot;sim_bench.py&quot;, line 571, in main_crossattention
-  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1027, in _find_and_load
-  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1006, in _find_and_load_unlocked
-  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 688, in _load_unlocked
-  File &quot;pyimod02_importers.py&quot;, line 457, in exec_module
-  File &quot;gui_app.py&quot;, line 52, in &lt;module&gt;
-    from radar_utils import (
-  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1027, in _find_and_load
-  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1006, in _find_and_load_unlocked
-  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 688, in _load_unlocked
-  File &quot;pyimod02_importers.py&quot;, line 457, in exec_module
-  File &quot;radar_utils.py&quot;, line 22, in &lt;module&gt;
-    from ifxradarsdk.common.exceptions import ErrorFrameAcquisitionFailed
-  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1027, in _find_and_load
-  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1006, in _find_and_load_unlocked
-  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 688, in _load_unlocked
-  File &quot;pyimod02_importers.py&quot;, line 457, in exec_module
-  File &quot;ifxradarsdk/__init__.py&quot;, line 8, in &lt;module&gt;
-  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1027, in _find_and_load
-  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1006, in _find_and_load_unlocked
-  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 688, in _load_unlocked
-  File &quot;pyimod02_importers.py&quot;, line 457, in exec_module
-  File &quot;ifxradarsdk/common/sdk_base.py&quot;, line 97, in &lt;module&gt;
-  File &quot;ifxradarsdk/common/sdk_base.py&quot;, line 69, in __load_cdll
-  File &quot;ifxradarsdk/common/cdll_helper.py&quot;, line 60, in load_library
-  File &quot;pyimod03_ctypes.py&quot;, line 55, in __init__
-pyimod03_ctypes.install.&lt;locals&gt;.PyInstallerImportError: Failed to load dynlib/dll &#x27;/home/cj/AIDisco/JetsonCA/simbench/src/multimodalhar/dist/multimodalhar-simbench-linux-arm64/sim_bench/_internal/ifxradarsdk/lib/libsdk_base.so&#x27;. Most likely this dynlib/dll was not found when the application was frozen.
+Reaction time after a change (s): walking p50 0.23 max 2.17 (7/7), still p50 0.57 max 0.91 (4/4), empty p50 4.79 max 4.94 (3/4)
 
-```
+Confusion (steady state, ground truth -&gt; GUI output): {&#x27;empty -&gt; none&#x27;: 74, &#x27;still -&gt; none&#x27;: 56, &#x27;still -&gt; walking&#x27;: 16, &#x27;walking -&gt; none&#x27;: 14, &#x27;walking -&gt; walking&#x27;: 270}
+
+## Model
+
+`/home/cj/AIDisco/JetsonCA/simbench/src/multimodalhar/dist/multimodalhar-simbench-linux-arm64/sim_bench/_internal/artifacts/walking_bg_audio_v1/best_multimodal_crossattention.pt` labels [&#x27;walking&#x27;] (all [&#x27;background&#x27;, &#x27;walking&#x27;]), window 30 frames, image 112, 2881485 params on cuda; GUI gates: detect 0.55, motion True, range [0.3, 2.5] m, smoothing 5, audio absent: no microphone signal (audio_present=False, branch masked)
+
+| | n | p50 ms | p95 ms | max ms |
+|---|---|---|---|---|
+| in the GUI loop | 871 | 53.783 | 55.402 | 2151.628 |
+| isolated (batch 1) | 30 | 38.45 | 38.653 | 39.573 |
+
+Compute per forward: 4779.2 MMAC (9.558 GFLOP), achieved 248.6 GFLOP/s at the isolated p50 on cuda; by block (MMAC): {&#x27;camera_encoder&#x27;: 3793.31, &#x27;radar_encoder&#x27;: 309.66, &#x27;radar2_encoder&#x27;: 309.66, &#x27;audio_encoder&#x27;: 291.96, &#x27;layers&#x27;: 49.95, &#x27;radar_temporal&#x27;: 6.13, &#x27;radar2_temporal&#x27;: 6.13, &#x27;camera_temporal&#x27;: 6.13, &#x27;audio_temporal&#x27;: 6.13, &#x27;shared_proj&#x27;: 0.11, &#x27;coarse_classifier&#x27;: 0.02, &#x27;subaction_classifier&#x27;: 0.02, &#x27;human_classifier&#x27;: 0.02, &#x27;detect_classifier&#x27;: 0.02, &#x27;activity_classifier&#x27;: 0.02, &#x27;radar1_quality&#x27;: 0.0, &#x27;radar2_quality&#x27;: 0.0, &#x27;camera_quality&#x27;: 0.0, &#x27;audio_quality&#x27;: 0.0}
+
+Reliance (mean): {&#x27;camera&#x27;: 0.058, &#x27;radar&#x27;: 0.942, &#x27;audio&#x27;: 0.0}
+
+## Memory &amp; performance: simulator vs model
+
+| | simulator instance | model | GUI worker (per frame) |
+|---|---|---|---|
+| RSS added when loaded (MB) | 18.0 | 130.3 | - |
+| RSS added by the first frames (MB) | 668.9 (after 6 frames, incl. renderer) | - | - |
+| data held (MB) | 12.47 (radars {&#x27;radar1&#x27;: 4.76, &#x27;radar2&#x27;: 4.76}, avatar 1.61, env 1.34) | params 10.99 + buffers 0.01 (checkpoint 11.11) | - |
+| working memory per step (MB) | heap peak 8.79 | input 5.01; RSS growth 0.0; GPU activations 92.15 | - |
+| wall ms p50 / p95 | 1854.471 / 1918.615 per frame (budget 200.0) | 53.783 / 55.402 (isolated 38.45 / 38.653) | 86.101 / 111.195 |
+| CPU ms p50 / p95 | 10104.33 / 10306.317 | 52.193 / 54.18 | 94.076 / 207.469 |
+| CPU cores busy | 5.41 | 1.0 (6 torch threads) | - |
+
+Simulator per frame (p50 / p95 ms): body 34.252 / 39.886, camera render 1731.068 / 1777.96, radar synth radar1 47.09 / 59.624, radar synth radar2 46.75 / 59.294; GUI radar DSP radar1 4.608 / 4.789, radar2 3.562 / 3.694
+
+Real-time factor: simulator 0.108, end to end 0.102. Process: RSS peak 1995.3 MB, growth during the run 1290.0 MB, CPU 487.9 %.
+
+RSS by phase: start (python + numpy) 47.0 MB -&gt; torch + GUI code imported 499.6 MB -&gt; simulator built 517.6 MB -&gt; model loaded 647.9 MB -&gt; sim frame 0 rendered 1282.4 MB -&gt; sim frame 5 rendered 1316.8 MB -&gt; run end 1937.9 MB
+
+![memory](memory.png)
+
+cProfile own time by package: builtin 93.0 %, other 7.0 %
+
+## Screenshots
+
+90 in `screenshots/`; open `index.html`.
+
+![run](run.gif)
+
+![timeline](timeline.png)
+
 
 Environment: {&#x27;python&#x27;: &#x27;3.10.20&#x27;, &#x27;os&#x27;: &#x27;Linux-5.15.148-tegra-aarch64-with-glibc2.35&#x27;, &#x27;cpu_count&#x27;: 6, &#x27;ci&#x27;: False, &#x27;commit&#x27;: None, &#x27;pipeline&#x27;: None, &#x27;torch&#x27;: &#x27;2.10.0&#x27;, &#x27;cuda&#x27;: True, &#x27;gpu&#x27;: &#x27;Orin&#x27;, &#x27;tk&#x27;: &#x27;tkinter&#x27;}
 Roots: {&#x27;repo&#x27;: &#x27;/home/cj/AIDisco/JetsonCA/simbench/src/multimodalhar/dist/multimodalhar-simbench-linux-arm64/sim_bench/_internal&#x27;, &#x27;discosim&#x27;: &#x27;/home/cj/AIDisco/JetsonCA/simbench/src/multimodalhar/dist/multimodalhar-simbench-linux-arm64/sim_bench/_internal&#x27;}

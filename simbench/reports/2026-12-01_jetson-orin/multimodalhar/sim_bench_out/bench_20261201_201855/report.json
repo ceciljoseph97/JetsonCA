@@ -1,0 +1,719 @@
+{
+ "status": "pass",
+ "stage": "done",
+ "run_id": "bench_20261201_201855",
+ "kind": "multimodal_har",
+ "args": {
+  "minutes": 3.0,
+  "repo_root": null,
+  "discosim_root": null,
+  "checkpoint": "artifacts/walking_bg_audio_v1/best_multimodal_crossattention.pt",
+  "device": "cuda",
+  "frame_rate": 5.0,
+  "camera": "auto",
+  "camera_size": "640x480",
+  "warmup_frames": null,
+  "audio": "absent",
+  "walk_range": "1.3,2.4",
+  "radars": "both",
+  "preset": "configs/presets/241randomwalk.yaml",
+  "profile": "bgt60tr13c_safe",
+  "character": null,
+  "seed": 0,
+  "walk_s": "10,16",
+  "still_s": "8,12",
+  "empty_s": "8,12",
+  "gui_args": "",
+  "sim_only": false,
+  "require": false,
+  "no_cprofile": false,
+  "torch_profile": true,
+  "micro_iters": 30,
+  "screenshots_every": 2.0,
+  "gif_speed": 4.0,
+  "min_activity_acc": null,
+  "min_presence_acc": null,
+  "max_infer_p95_ms": null,
+  "min_rtf": null,
+  "baseline": null,
+  "tolerance": 0.25,
+  "timeout_min": 90.0,
+  "out": "/home/cj/AIDisco/JetsonCA/simbench/reports/2026-12-01_jetson-orin/multimodalhar/sim_bench_out"
+ },
+ "gates": [],
+ "regressions": [],
+ "error": null,
+ "env": {
+  "python": "3.10.20",
+  "os": "Linux-5.15.148-tegra-aarch64-with-glibc2.35",
+  "cpu_count": 6,
+  "ci": false,
+  "commit": null,
+  "pipeline": null,
+  "torch": "2.10.0",
+  "cuda": true,
+  "gpu": "Orin",
+  "tk": "tkinter"
+ },
+ "roots": {
+  "repo": "/home/cj/AIDisco/JetsonCA/simbench/src/multimodalhar/dist/multimodalhar-simbench-linux-arm64/sim_bench/_internal",
+  "discosim": "/home/cj/AIDisco/JetsonCA/simbench/src/multimodalhar/dist/multimodalhar-simbench-linux-arm64/sim_bench/_internal"
+ },
+ "import_gui_s": 1.35,
+ "sim": {
+  "preset": "configs/presets/241randomwalk.yaml",
+  "profile": "bgt60tr13c_safe",
+  "fps": 5.0,
+  "chirps": 32,
+  "samples": 64,
+  "radars": {
+   "radar1": [
+    2.7,
+    5.95,
+    0.82
+   ],
+   "radar2": [
+    3.3,
+    5.95,
+    0.82
+   ]
+  },
+  "camera": {
+   "size": [
+    640,
+    480
+   ],
+   "position": [
+    3.0,
+    5.97,
+    0.9
+   ],
+   "hfov_deg": 64.0
+  },
+  "character": "assets/dad_bod/dad_bod.glb",
+  "seed": 0,
+  "scenario_s": 187.8,
+  "bench_s": 180.0,
+  "walk_range_m": [
+   1.3,
+   2.4
+  ],
+  "frames": 900,
+  "build_s": 86.23,
+  "segments": {
+   "walking": 104.5,
+   "still": 38.6,
+   "empty": 36.9
+  },
+  "discosim": "0.16.0"
+ },
+ "model": {
+  "checkpoint": "/home/cj/AIDisco/JetsonCA/simbench/src/multimodalhar/dist/multimodalhar-simbench-linux-arm64/sim_bench/_internal/artifacts/walking_bg_audio_v1/best_multimodal_crossattention.pt",
+  "labels": [
+   "walking"
+  ],
+  "display_labels": [
+   "background",
+   "walking"
+  ],
+  "all_labels": [
+   "background",
+   "walking"
+  ],
+  "window": 30,
+  "image_size": 112,
+  "device": "cuda",
+  "load_s": 0.64,
+  "size_mb": 11.11,
+  "detect_head": true,
+  "detect_threshold": 0.55,
+  "human_threshold": 0.55,
+  "motion_gate": true,
+  "range_gate_m": [
+   0.3,
+   2.5
+  ],
+  "smooth_n": 5,
+  "audio": "absent: no microphone signal (audio_present=False, branch masked)",
+  "config": {
+   "model_dim": 128,
+   "num_heads": 4,
+   "num_layers": 2,
+   "temporal_mode": "transformer",
+   "dropout": 0.1,
+   "modality_dropout": 0.25,
+   "image_size": 112,
+   "num_activity_classes": 1,
+   "num_coarse_classes": 2,
+   "num_subaction_classes": 2,
+   "enable_human_head": true,
+   "enable_detect_head": true,
+   "enable_reliability_gates": true,
+   "min_range_m": 0.0,
+   "dual_radar_fuse": "none",
+   "detector_preprocess": false,
+   "detector_cam_crop": true,
+   "detector_min_snr_db": 6.0,
+   "enable_audio": true,
+   "audio_cross_attention": true,
+   "audio_n_mels": 32,
+   "audio_mel_width": 32,
+   "audio_sample_rate": 16000,
+   "use_hierarchical_fusion": true,
+   "has_detect_head": true
+  }
+ },
+ "camera": {
+  "mode": "auto",
+  "rendered": true,
+  "note": null,
+  "gui_camera_modality": true
+ },
+ "sim_profile": {
+  "frames": 900,
+  "wall_s": 1763.51,
+  "sim_s": 180.0,
+  "rtf_end_to_end": 0.102,
+  "rtf_sim_only": 0.108,
+  "frame_ms": {
+   "n": 900,
+   "mean": 1860.023,
+   "p50": 1854.471,
+   "p95": 1918.615,
+   "max": 17870.797
+  },
+  "body_ms": {
+   "n": 900,
+   "mean": 32.436,
+   "p50": 34.252,
+   "p95": 39.886,
+   "max": 51.499
+  },
+  "camera_render_ms": {
+   "n": 900,
+   "mean": 1742.165,
+   "p50": 1731.068,
+   "p95": 1777.96,
+   "max": 17335.189
+  },
+  "radar_synth_ms": {
+   "radar1": {
+    "n": 900,
+    "mean": 42.989,
+    "p50": 47.09,
+    "p95": 59.624,
+    "max": 420.891
+   },
+   "radar2": {
+    "n": 900,
+    "mean": 42.433,
+    "p50": 46.75,
+    "p95": 59.294,
+    "max": 89.786
+   }
+  },
+  "budget_ms_per_frame": 200.0,
+  "gui_radar_dsp_ms": {
+   "radar1": {
+    "n": 900,
+    "mean": 4.672,
+    "p50": 4.608,
+    "p95": 4.789,
+    "max": 30.472
+   },
+   "radar2": {
+    "n": 900,
+    "mean": 3.585,
+    "p50": 3.562,
+    "p95": 3.694,
+    "max": 5.499
+   }
+  },
+  "worker_ms_between_frames": {
+   "n": 900,
+   "mean": 89.393,
+   "p50": 86.101,
+   "p95": 111.195,
+   "max": 2210.355
+  }
+ },
+ "model_loop": {
+  "inferences": 871,
+  "latency_ms": {
+   "n": 871,
+   "mean": 56.211,
+   "p50": 53.783,
+   "p95": 55.402,
+   "max": 2151.628
+  },
+  "cpu_ms": {
+   "n": 871,
+   "mean": 53.146,
+   "p50": 52.193,
+   "p95": 54.18,
+   "max": 741.581
+  },
+  "reliance_mean": {
+   "camera": 0.058,
+   "radar": 0.942,
+   "audio": 0.0
+  }
+ },
+ "model_micro": {
+  "device": "cuda",
+  "window": 30,
+  "image_size": 112,
+  "iters": 30,
+  "latency_ms": {
+   "n": 30,
+   "mean": 38.485,
+   "p50": 38.45,
+   "p95": 38.653,
+   "max": 39.573
+  },
+  "cpu_ms": {
+   "n": 30,
+   "mean": 38.363,
+   "p50": 38.297,
+   "p95": 38.492,
+   "max": 40.26
+  },
+  "cpu_cores_busy": 1.0,
+  "torch": "2.10.0",
+  "threads": 6,
+  "params": 2881485,
+  "params_mb": 10.99,
+  "buffers_mb": 0.01,
+  "input_mb": 5.01,
+  "rss_growth_during_inference_mb": 0.0,
+  "compute": {
+   "mmacs": 4779.2,
+   "gflops": 9.558,
+   "achieved_gflops_per_s": 248.6,
+   "mmacs_by_block": {
+    "camera_encoder": 3793.31,
+    "radar_encoder": 309.66,
+    "radar2_encoder": 309.66,
+    "audio_encoder": 291.96,
+    "layers": 49.95,
+    "radar_temporal": 6.13,
+    "radar2_temporal": 6.13,
+    "camera_temporal": 6.13,
+    "audio_temporal": 6.13,
+    "shared_proj": 0.11,
+    "coarse_classifier": 0.02,
+    "subaction_classifier": 0.02,
+    "human_classifier": 0.02,
+    "detect_classifier": 0.02,
+    "activity_classifier": 0.02,
+    "radar1_quality": 0.0,
+    "radar2_quality": 0.0,
+    "camera_quality": 0.0,
+    "audio_quality": 0.0
+   },
+   "mmacs_by_op": {
+    "conv2d": 4704.58,
+    "multihead_attention": 35.14,
+    "linear": 39.52
+   },
+   "counted": "conv1d/2d/3d, linear, multihead_attention (Tq,Tk), transformer_encoder_layer, lstm/gru/rnn",
+   "excluded": "norm, activation, pooling, softmax, elementwise"
+  },
+  "gpu_peak_activation_mb": 92.15,
+  "gpu_allocated_mb": 25.16
+ },
+ "har": {
+  "frames": 870,
+  "warmup_frames": 30,
+  "warmup_s": 6.0,
+  "window_s": 6.0,
+  "presence_threshold": 0.55,
+  "per_class": {
+   "walking": {
+    "frames": 284,
+    "activity_acc": 0.951,
+    "presence_acc": 1.0,
+    "detect_mean": 0.927,
+    "outputs": {
+     "walking": 270,
+     "none": 14
+    }
+   },
+   "still": {
+    "frames": 72,
+    "activity_acc": 0.778,
+    "presence_acc": 1.0,
+    "detect_mean": 0.847,
+    "outputs": {
+     "none": 56,
+     "walking": 16
+    }
+   },
+   "empty": {
+    "frames": 74,
+    "activity_acc": 1.0,
+    "presence_acc": 1.0,
+    "detect_mean": 0.001,
+    "outputs": {
+     "none": 74
+    }
+   }
+  },
+  "activity_acc_all": 0.79,
+  "presence_acc_all": 0.871,
+  "frames_all": 870,
+  "activity_acc_steady": 0.93,
+  "presence_acc_steady": 1.0,
+  "frames_steady": 430,
+  "confusion_steady": {
+   "empty -> none": 74,
+   "still -> none": 56,
+   "still -> walking": 16,
+   "walking -> none": 14,
+   "walking -> walking": 270
+  },
+  "reaction_s": {
+   "walking": {
+    "segments": 7,
+    "reacted": 7,
+    "p50": 0.23,
+    "max": 2.17
+   },
+   "still": {
+    "segments": 4,
+    "reacted": 4,
+    "p50": 0.57,
+    "max": 0.91
+   },
+   "empty": {
+    "segments": 4,
+    "reacted": 3,
+    "p50": 4.79,
+    "max": 4.94
+   }
+  },
+  "segments": [
+   {
+    "kind": "still",
+    "t0": 10.29,
+    "t1": 19.73,
+    "reaction_s": 0.91
+   },
+   {
+    "kind": "walking",
+    "t0": 19.73,
+    "t1": 32.9,
+    "reaction_s": 0.07
+   },
+   {
+    "kind": "empty",
+    "t0": 32.9,
+    "t1": 44.63,
+    "reaction_s": 4.3
+   },
+   {
+    "kind": "walking",
+    "t0": 44.63,
+    "t1": 55.92,
+    "reaction_s": 2.17
+   },
+   {
+    "kind": "still",
+    "t0": 55.92,
+    "t1": 66.07,
+    "reaction_s": 0.28
+   },
+   {
+    "kind": "walking",
+    "t0": 66.07,
+    "t1": 79.06,
+    "reaction_s": 0.13
+   },
+   {
+    "kind": "empty",
+    "t0": 79.06,
+    "t1": 90.35,
+    "reaction_s": 4.94
+   },
+   {
+    "kind": "walking",
+    "t0": 90.35,
+    "t1": 103.84,
+    "reaction_s": 1.85
+   },
+   {
+    "kind": "still",
+    "t0": 103.84,
+    "t1": 114.52,
+    "reaction_s": 0.56
+   },
+   {
+    "kind": "walking",
+    "t0": 114.52,
+    "t1": 128.61,
+    "reaction_s": 0.08
+   },
+   {
+    "kind": "empty",
+    "t0": 128.61,
+    "t1": 138.5,
+    "reaction_s": 4.79
+   },
+   {
+    "kind": "walking",
+    "t0": 138.5,
+    "t1": 153.42,
+    "reaction_s": 1.1
+   },
+   {
+    "kind": "still",
+    "t0": 153.42,
+    "t1": 161.77,
+    "reaction_s": 0.58
+   },
+   {
+    "kind": "walking",
+    "t0": 161.77,
+    "t1": 175.99,
+    "reaction_s": 0.23
+   },
+   {
+    "kind": "empty",
+    "t0": 175.99,
+    "t1": 180.0,
+    "reaction_s": null
+   }
+  ]
+ },
+ "memory_perf": {
+  "phases": [
+   {
+    "phase": "start (python + numpy)",
+    "t_s": 0.0,
+    "rss_mb": 47.0
+   },
+   {
+    "phase": "torch + GUI code imported",
+    "t_s": 6.29,
+    "rss_mb": 499.6
+   },
+   {
+    "phase": "simulator built",
+    "t_s": 92.56,
+    "rss_mb": 517.6
+   },
+   {
+    "phase": "model loaded",
+    "t_s": 93.53,
+    "rss_mb": 647.9
+   },
+   {
+    "phase": "sim frame 0 rendered",
+    "t_s": 111.4,
+    "rss_mb": 1282.4
+   },
+   {
+    "phase": "sim frame 5 rendered",
+    "t_s": 121.77,
+    "rss_mb": 1316.8
+   },
+   {
+    "phase": "run end",
+    "t_s": 1909.42,
+    "rss_mb": 1937.9
+   }
+  ],
+  "simulator": {
+   "rss_build_mb": 18.0,
+   "rss_working_set_mb": 668.9,
+   "data_footprint": {
+    "radars_mb": {
+     "radar1": 4.76,
+     "radar2": 4.76
+    },
+    "avatar_mb": 1.61,
+    "environment_mb": 1.34,
+    "total_mb": 12.47
+   },
+   "frame_memory": {
+    "frame_peak_heap_mb": 8.79,
+    "frame_retained_heap_mb": 1.44,
+    "note": "tracemalloc: Python + numpy allocations (torch / VTK not included)"
+   },
+   "frame_wall_ms": {
+    "n": 900,
+    "mean": 1860.023,
+    "p50": 1854.471,
+    "p95": 1918.615,
+    "max": 17870.797
+   },
+   "frame_cpu_ms": {
+    "n": 900,
+    "mean": 10071.686,
+    "p50": 10104.33,
+    "p95": 10306.317,
+    "max": 31074.204
+   },
+   "body_ms": {
+    "n": 900,
+    "mean": 32.436,
+    "p50": 34.252,
+    "p95": 39.886,
+    "max": 51.499
+   },
+   "radar_synth_ms": {
+    "radar1": {
+     "n": 900,
+     "mean": 42.989,
+     "p50": 47.09,
+     "p95": 59.624,
+     "max": 420.891
+    },
+    "radar2": {
+     "n": 900,
+     "mean": 42.433,
+     "p50": 46.75,
+     "p95": 59.294,
+     "max": 89.786
+    }
+   },
+   "camera_render_ms": {
+    "n": 900,
+    "mean": 1742.165,
+    "p50": 1731.068,
+    "p95": 1777.96,
+    "max": 17335.189
+   },
+   "cpu_cores_busy": 5.41,
+   "rtf": 0.108,
+   "budget_ms": 200.0
+  },
+  "model": {
+   "rss_load_mb": 130.3,
+   "checkpoint_mb": 11.11,
+   "params": 2881485,
+   "params_mb": 10.99,
+   "buffers_mb": 0.01,
+   "input_mb": 5.01,
+   "rss_growth_during_inference_mb": 0.0,
+   "gpu_peak_activation_mb": 92.15,
+   "gpu_allocated_mb": 25.16,
+   "infer_wall_ms_loop": {
+    "n": 871,
+    "mean": 56.211,
+    "p50": 53.783,
+    "p95": 55.402,
+    "max": 2151.628
+   },
+   "infer_cpu_ms_loop": {
+    "n": 871,
+    "mean": 53.146,
+    "p50": 52.193,
+    "p95": 54.18,
+    "max": 741.581
+   },
+   "infer_wall_ms_isolated": {
+    "n": 30,
+    "mean": 38.485,
+    "p50": 38.45,
+    "p95": 38.653,
+    "max": 39.573
+   },
+   "cpu_cores_busy": 1.0,
+   "device": "cuda",
+   "threads": 6
+  },
+  "gui_worker": {
+   "wall_ms_per_frame": {
+    "n": 900,
+    "mean": 89.393,
+    "p50": 86.101,
+    "p95": 111.195,
+    "max": 2210.355
+   },
+   "cpu_ms_per_frame": {
+    "n": 900,
+    "mean": 104.592,
+    "p50": 94.076,
+    "p95": 207.469,
+    "max": 896.669
+   },
+   "radar_dsp_ms": {
+    "radar1": {
+     "n": 900,
+     "mean": 4.672,
+     "p50": 4.608,
+     "p95": 4.789,
+     "max": 30.472
+    },
+    "radar2": {
+     "n": 900,
+     "mean": 3.585,
+     "p50": 3.562,
+     "p95": 3.694,
+     "max": 5.499
+    }
+   },
+   "note": "GUI loop per frame: camera preprocessing, radar panels, gates, the network, smoothing, its 10 ms sleep"
+  },
+  "process": {
+   "rss_peak_mb": 1995.3,
+   "rss_mean_mb": 1834.1,
+   "cpu_proc_pct_mean": 487.9,
+   "gpu_peak_mb": 117.3,
+   "rss_growth_during_run_mb": 1290.0
+  },
+  "summary": {
+   "sim_rss_mb": 18.0,
+   "sim_working_set_mb": 668.9,
+   "sim_frame_ms": 1854.471,
+   "camera_render_ms": 1731.068,
+   "model_rss_mb": 130.3,
+   "model_params_mb": 10.99,
+   "model_infer_ms": 53.783,
+   "model_infer_cpu_ms": 52.193,
+   "process_rss_peak_mb": 1995.3
+  }
+ },
+ "cprofile_buckets_main": {
+  "builtin": {
+   "s": 1638.66,
+   "pct": 93.0
+  },
+  "other": {
+   "s": 123.34,
+   "pct": 7.0
+  }
+ },
+ "screenshots": {
+  "count": 90,
+  "every_frames": 10,
+  "render_ms": 589.2,
+  "gif": "run.gif",
+  "contact_sheet": "contact_sheet.png",
+  "index": "index.html"
+ },
+ "resources": {
+  "rss_mb": {
+   "mean": 1835.4,
+   "max": 2108.2
+  },
+  "cpu_proc_pct": {
+   "mean": 485.9,
+   "max": 595.8
+  },
+  "cpu_sys_pct": {
+   "mean": 82.0,
+   "max": 100.0
+  },
+  "gpu_alloc_mb": {
+   "mean": 19.4,
+   "max": 117.3
+  },
+  "gpu_peak_mb": {
+   "mean": 108.6,
+   "max": 117.3
+  }
+ },
+ "total_wall_s": 1927.7
+}

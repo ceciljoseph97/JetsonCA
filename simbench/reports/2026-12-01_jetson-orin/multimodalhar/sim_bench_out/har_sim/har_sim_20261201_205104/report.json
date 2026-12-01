@@ -1,0 +1,89 @@
+{
+ "status": "fail",
+ "stage": "detect",
+ "run_id": "har_sim_20261201_205104",
+ "device": "cuda",
+ "people": [
+  "rb_female_adult_07",
+  "rb_male_adult_02"
+ ],
+ "scene": "lab_room",
+ "clocks": "sync",
+ "torch": "2.10.0",
+ "cuda": true,
+ "args": {
+  "checkpoint": "artifacts/har_sim_v3_Cdet_s2/best_har_sim.pt",
+  "device": "cuda",
+  "people": 2,
+  "clocks": "sync",
+  "scene": "lab_room",
+  "activities": "walk_slow,walk_fast,sit_floor,stand_up,wave,exercise,stand_idle",
+  "data": null,
+  "keep_data": false,
+  "micro_iters": 20,
+  "torch_profile": true,
+  "no_cprofile": false,
+  "out": "/home/cj/AIDisco/JetsonCA/simbench/reports/2026-12-01_jetson-orin/multimodalhar/sim_bench_out"
+ },
+ "stages": [
+  {
+   "name": "simulate",
+   "wall_s": 735.21,
+   "cpu_s": 2222.94,
+   "cpu_pct_of_one_core": 302.0,
+   "rss_peak_mb": 2294.6,
+   "t_start_s": 0.51,
+   "t_end_s": 735.21,
+   "gpu_peak_mb": 32.8,
+   "by_package": {
+    "builtin": {
+     "s": 563.24,
+     "pct": 76.6
+    },
+    "other": {
+     "s": 171.94,
+     "pct": 23.4
+    },
+    "numpy/scipy": {
+     "s": 0.0,
+     "pct": 0.0
+    },
+    "har_sim": {
+     "s": 0.0,
+     "pct": 0.0
+    }
+   },
+   "per_item": "52.5 s / take"
+  }
+ ],
+ "error": "RuntimeError: NVML_SUCCESS == r INTERNAL ASSERT FAILED at \"/opt/pytorch/c10/cuda/CUDACachingAllocator.cpp\":1154, please report a bug to PyTorch. ",
+ "sim": {
+  "takes": 14,
+  "s_per_take": 52.52,
+  "take_s": 12.0
+ },
+ "sheet": null,
+ "resources_png": "resources.png",
+ "resources": {
+  "rss_mb": {
+   "mean": 2262.2,
+   "max": 3802.0
+  },
+  "cpu_proc_pct": {
+   "mean": 301.8,
+   "max": 600.1
+  },
+  "cpu_sys_pct": {
+   "mean": 51.1,
+   "max": 100.0
+  },
+  "gpu_alloc_mb": {
+   "mean": 24.5,
+   "max": 1630.8
+  },
+  "gpu_peak_mb": {
+   "mean": 38.3,
+   "max": 1630.8
+  }
+ }
+}
