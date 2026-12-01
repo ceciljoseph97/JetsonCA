@@ -1,0 +1,112 @@
+{
+ "scope": "multimodal",
+ "description": "Raum 241 / lab: BGT safe / balanced + IWR6843 people radar, RGB / depth / thermal; no model attachment",
+ "features": [
+  "render",
+  "optical"
+ ],
+ "window_default": false,
+ "content": {
+  "scenes": [
+   "raum241_sample",
+   "lab_room"
+  ],
+  "presets": [
+   "241randomwalk",
+   "241randomwalk_iwr6843",
+   "raum241"
+  ],
+  "sensors": [
+   "bgt60tr13c_safe",
+   "bgt60tr13c_balanced",
+   "bgt60tr13c_live_20hz",
+   "iwr6843isk_people_8m",
+   "rgb_webcam_224",
+   "depth_rgbd_224",
+   "thermal_lwir_160"
+  ],
+  "characters": [
+   "dad_bod",
+   "rb_business_female_01",
+   "rb_business_male_01",
+   "rb_female_adult_01",
+   "rb_female_adult_02",
+   "rb_female_adult_03",
+   "rb_female_adult_04",
+   "rb_female_adult_05",
+   "rb_female_adult_06",
+   "rb_female_adult_07",
+   "rb_female_adult_08",
+   "rb_female_adult_09",
+   "rb_female_adult_10",
+   "rb_female_adult_11",
+   "rb_female_adult_12",
+   "rb_female_adult_13",
+   "rb_female_adult_14",
+   "rb_female_adult_15",
+   "rb_female_adult_16",
+   "rb_female_adult_17",
+   "rb_female_party_01",
+   "rb_female_party_02",
+   "rb_male_adult_01",
+   "rb_male_adult_02",
+   "rb_male_adult_03",
+   "rb_male_adult_04",
+   "rb_male_adult_05",
+   "rb_male_adult_06",
+   "rb_male_adult_07",
+   "rb_male_adult_08",
+   "rb_male_adult_09",
+   "rb_male_adult_10",
+   "rb_male_adult_11",
+   "rb_male_adult_12",
+   "rb_male_adult_13",
+   "rb_male_adult_14",
+   "rb_male_adult_15",
+   "rb_male_adult_16",
+   "rb_male_adult_17",
+   "rb_male_adult_18",
+   "rb_male_adult_19",
+   "rb_male_adult_20",
+   "rb_male_adult_21"
+  ]
+ },
+ "exclude": {
+  "always": [
+   "sionna",
+   "mitsuba",
+   "drjit",
+   "tensorflow",
+   "tensorboard",
+   "IPython",
+   "jupyter",
+   "notebook",
+   "pytest",
+   "onnxruntime",
+   "onnx"
+  ],
+  "headless": [
+   "PySide6",
+   "shiboken6",
+   "pyvistaqt",
+   "pyqtgraph",
+   "mediapipe"
+  ]
+ },
+ "verify": {
+  "preset": "configs/presets/241randomwalk.yaml",
+  "seconds": 4
+ },
+ "default_config": "configs/simulation_config.yaml",
+ "size_budget_mb": {
+  "note": "CPU archive limit = measured 2026-11-18 + 15 %; CUDA builds are not limited",
+  "gui": {
+   "linux": 760,
+   "windows": 540
+  },
+  "headless": {
+   "linux": 640,
+   "windows": 440
+  }
+ }
+}

@@ -1,0 +1,164 @@
+# Multimodal HAR x DiscoSim benchmark - included from the repo's .gitlab-ci.yml (stages: build, test, bench).
+#
+# CI/CD variables:
+#   DISCOSIM_VERSION    DiscoSim release whose runtime image the jobs run in (also in ci/sim_bench/discosim.env)
+#   DISCOSIM_SCOPE        DiscoSim build scope of that image (multimodal; tag <version>-<scope>[-cuda])
+#   DISCOSIM_IMAGE      runtime image repository (default: this project's registry, $CI_REGISTRY_IMAGE/discosim-runtime)
+#   SIM_BENCH_MINUTES   simulated minutes (default 3)
+#   SIM_BENCH_GATES     extra gate flags for the v1 job, e.g. "--max-infer-p95-ms 300" (a repeated flag overrides GATES_V1)
+
+variables:
+  DISCOSIM_VERSION: "0.16.0"                 # keep equal to ci/sim_bench/discosim.env (checked by the check job)
+  DISCOSIM_SCOPE: multimodal                  # runtime image <version>-<scope>: only what this benchmark needs (also checked)
+  DISCOSIM_IMAGE: "$CI_REGISTRY_IMAGE/discosim-runtime"   # this project's container registry (images built on a PC)
+  SIM_BENCH_MINUTES: "3"
+  SIM_BENCH_GATES: ""
+
+# ------------------------------------------------------------------ DiscoSim runtime image
+# The jobs run inside the DiscoSim runtime image (Python, torch, DiscoSim, scene assets, headless OpenGL) of this repo's
+# scope, pinned by version: $DISCOSIM_IMAGE:$DISCOSIM_VERSION-$DISCOSIM_SCOPE. It lives in THIS project's container registry
+# and is built on a PC from a DiscoSim commit, no GitHub involved (DiscoSim: scripts/release/build_runtime_image.py
+# --scope <scope> --registry $CI_REGISTRY_IMAGE --push; see ci/sim_bench/README.md). Nothing about DiscoSim is installed here.
+# Alternative: discosim:mirror copies the image DiscoSim's GitHub Actions published on ghcr.io into this registry.
+discosim:mirror:
+  stage: build
+  image:
+    name: gcr.io/go-containerregistry/crane:debug
+    entrypoint: [""]
+  variables:
+    GHCR_IMAGE: ghcr.io/ceciljoseph97/discosim-runtime
+  script:
+    - crane auth login "$CI_REGISTRY" -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD"
+    - if [ -n "$GHCR_TOKEN" ]; then crane auth login ghcr.io -u "$GHCR_USER" -p "$GHCR_TOKEN"; fi
+    - crane copy "$GHCR_IMAGE:$DISCOSIM_VERSION-$DISCOSIM_SCOPE" "$CI_REGISTRY_IMAGE/discosim-runtime:$DISCOSIM_VERSION-$DISCOSIM_SCOPE"
+    - if [ "$MIRROR_CUDA" = "1" ]; then crane copy "$GHCR_IMAGE:$DISCOSIM_VERSION-$DISCOSIM_SCOPE-cuda" "$CI_REGISTRY_IMAGE/discosim-runtime:$DISCOSIM_VERSION-$DISCOSIM_SCOPE-cuda"; fi
+  rules:
+    - when: manual
+  allow_failure: true
+
+.sim_bench:
+  stage: bench
+  image:
+    name: "$DISCOSIM_IMAGE:$DISCOSIM_VERSION-$DISCOSIM_SCOPE"
+    entrypoint: [""]
+  timeout: 2h
+  variables:
+    SIM_BENCH_OUT: sim_bench_out/$MODEL
+    SIM_BENCH_REQUIRE: "1"
+    SIM_BENCH_CAMERA: require          # the image renders the camera (Xvfb + Mesa); a missing render is a failure
+  before_script:
+    - python -c "import torch, discosim, pyvista; print('torch', torch.__version__, '| DiscoSim', discosim.__version__, '| pyvista', pyvista.__version__)"
+    - echo "DiscoSim runtime $(cat /opt/DiscoSim/VERSION) (pinned $DISCOSIM_VERSION-$DISCOSIM_SCOPE)" && python -m discosim features
+    - mkdir -p baseline
+    - curl -fsSL -G --header "JOB-TOKEN: $CI_JOB_TOKEN" --data-urlencode "job=$CI_JOB_NAME" -o baseline/report.json
+        "$CI_API_V4_URL/projects/$CI_PROJECT_ID/jobs/artifacts/$CI_DEFAULT_BRANCH/raw/sim_bench_out/$MODEL/latest/report.json"
+        || rm -f baseline/report.json
+  artifacts:
+    when: always
+    expire_in: 30 days
+    expose_as: "HAR sim bench report"
+    paths: [sim_bench_out/]
+    reports:
+      junit: sim_bench_out/*/latest/junit.xml
+      metrics: sim_bench_out/*/latest/metrics.txt
+
+# walking_bg_audio_v1: the reference model, gated. Thresholds from the first local run (2 min, audio absent:
+# activity 0.94, presence 1.00 steady state) with margin; SIM_BENCH_GATES adds or overrides gates.
+sim_bench:
+  extends: .sim_bench
+  variables:
+    MODEL: walking_bg_audio_v1
+    GATES_V1: "--min-activity-acc 0.85 --min-presence-acc 0.9"
+  script:
+    - BASE=""; [ -f baseline/report.json ] && BASE="--baseline baseline/report.json"
+    - sh ci/sim_bench/display.sh python ci/sim_bench/sim_bench.py --bench crossattention --minutes "$SIM_BENCH_MINUTES" --audio absent
+        --checkpoint "artifacts/$MODEL/best_multimodal_crossattention.pt" $GATES_V1 $BASE $SIM_BENCH_GATES
+    - cat "sim_bench_out/$MODEL/latest/report.md"
+  rules: &bench_rules
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+    - if: $CI_PIPELINE_SOURCE == "web"
+
+# walking_bg_audio_v1_A (epoch-1 checkpoint): informational, no gates, never blocks the pipeline
+# (first local run: activity 0.43, presence 0.20; leans 90 % on the camera, detect ~0.1 while walking)
+sim_bench:v1_A:
+  extends: .sim_bench
+  variables:
+    MODEL: walking_bg_audio_v1_A
+  script:
+    - BASE=""; [ -f baseline/report.json ] && BASE="--baseline baseline/report.json"
+    - sh ci/sim_bench/display.sh python ci/sim_bench/sim_bench.py --bench crossattention --minutes "$SIM_BENCH_MINUTES" --audio absent
+        --checkpoint "artifacts/$MODEL/best_multimodal_crossattention.pt" $BASE
+    - cat "sim_bench_out/$MODEL/latest/report.md"
+  rules: *bench_rules
+  allow_failure: true
+
+# radar-only (camera modality off): how much the camera contributes
+sim_bench:radar-only:
+  extends: .sim_bench
+  variables:
+    MODEL: walking_bg_audio_v1
+    SIM_BENCH_CAMERA: "off"
+  script:
+    - python ci/sim_bench/sim_bench.py --bench crossattention --minutes "$SIM_BENCH_MINUTES" --camera off --audio absent --checkpoint "artifacts/$MODEL/best_multimodal_crossattention.pt"
+  rules:
+    - when: manual
+  allow_failure: true
+
+sim_bench:gpu:
+  extends: .sim_bench
+  image:
+    name: "$DISCOSIM_IMAGE:$DISCOSIM_VERSION-$DISCOSIM_SCOPE-cuda"
+    entrypoint: [""]
+  tags: [gpu]
+  variables:
+    MODEL: walking_bg_audio_v1
+  script:
+    - sh ci/sim_bench/display.sh python ci/sim_bench/sim_bench.py --bench crossattention --minutes "$SIM_BENCH_MINUTES" --device cuda --audio absent --torch-profile
+        --checkpoint "artifacts/$MODEL/best_multimodal_crossattention.pt"
+  rules:
+    - when: manual
+  allow_failure: true
+
+# ------------------------------------------------------------------ install-free bundles (PyInstaller, one per OS)
+# Linux: built in the runtime image (Debian 12, glibc 2.36 -> runs on Ubuntu 22.04+, Debian 12+, RHEL 9+), then the
+# frozen binary runs a short benchmark as a smoke test. On release tags, or by hand.
+sim_bench:bundle-linux:
+  stage: bench
+  image:
+    name: "$DISCOSIM_IMAGE:$DISCOSIM_VERSION-$DISCOSIM_SCOPE"
+    entrypoint: [""]
+  timeout: 1h
+  script:
+    - pip install --quiet "pyinstaller>=6.6"
+    - python ci/sim_bench/build_bundle.py --discosim-root /opt/DiscoSim
+    - B=$(ls -d dist/*-linux-*/sim_bench | head -1)
+    - timeout 900 sh ci/sim_bench/display.sh "$B/sim_bench" --bench crossattention --minutes 0.5 --micro-iters 3 --screenshots-every 0 --out "$B/sim_bench_out"
+    - rm -rf "$B/sim_bench_out" && tar -czf dist/$(basename $(dirname "$B")).tar.gz -C "$(dirname "$B")" sim_bench   # repack without the smoke output
+    # on a tag: attach the bundle to the GitLab release (package registry + release link; job token, no extra secret)
+    - if [ -n "$CI_COMMIT_TAG" ]; then python ci/sim_bench/gitlab_release.py --tag "$CI_COMMIT_TAG" dist/*.tar.gz; fi
+  artifacts:
+    expire_in: 90 days
+    paths: [dist/*.tar.gz]
+  rules:
+    - if: $CI_COMMIT_TAG
+    - when: manual
+      allow_failure: true
+
+# Windows: needs a GitLab runner tagged 'windows' (shell executor, git available); uv and the environment are set up by
+# the launcher. Without such a runner, build it on any Windows PC:  ci\sim_bench\sim_bench.cmd --bundle
+sim_bench:bundle-windows:
+  stage: bench
+  tags: [windows]
+  timeout: 1h
+  script:
+    - cmd /c "ci\sim_bench\sim_bench.cmd --bundle"
+  artifacts:
+    expire_in: 90 days
+    paths: [dist/*.zip]
+  rules:
+    - if: $CI_COMMIT_TAG
+      allow_failure: true
+    - when: manual
+      allow_failure: true

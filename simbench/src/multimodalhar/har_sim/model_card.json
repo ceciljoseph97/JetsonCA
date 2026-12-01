@@ -1,0 +1,112 @@
+{
+ "name": "har_sim_v3_Cdet_s2",
+ "description": "Multimodal cross-attention HAR (2 x BGT60TR13C rd32 + RGB + depth + thermal, no audio), trained on DiscoSim's simulated HAR set har_sim_v3 only. Configuration C + detector crop (person-centred camera input), seed 2.",
+ "classes": [
+  "exercise",
+  "sit_floor",
+  "stand_idle",
+  "stand_up",
+  "walk_fast",
+  "walk_slow",
+  "wave"
+ ],
+ "trained_on": {
+  "data": "har_sim_v3 (DiscoSim har_clips, seed0 0, scenes raum241,lab_room, reps 2)",
+  "scenes": [
+   "raum241"
+  ],
+  "clocks": [
+   "sync",
+   "async"
+  ],
+  "split_seed": 2,
+  "held_out_people": [
+   "rb_female_adult_07",
+   "rb_female_adult_12",
+   "rb_female_adult_15",
+   "rb_female_party_02",
+   "rb_male_adult_02",
+   "rb_male_adult_17",
+   "rb_male_adult_18",
+   "rb_male_adult_20"
+  ],
+  "command": "python train_har_sim.py --data <har_sim_v3> --train-clocks sync,async --train-scenes raum241 --test-scenes lab_room --radar-dropout each --crop detector --seed 2 --out artifacts/har_v3_room_Cdet_s2"
+ },
+ "files": {
+  "best_har_sim.pt": {
+   "sha256": "11ba82dd24f3b0d365c719cc9dd7826914e2f58103c28d7f2f1e87224941e420",
+   "what": "simulation-only model (state_dict + config incl. the person split)",
+   "source": "Crossattention/artifacts/har_v3_room_Cdet_s2/best_har_sim.pt"
+  },
+  "real_finetuned.pt": {
+   "sha256": "ad385b89285602ede99359291f45ddafd061ee2b1461db70a85efd3ff1755029",
+   "what": "the same model fine-tuned on 4 real walking + 4 real waving clips (state_dict only; use the config of best_har_sim.pt)",
+   "source": "Crossattention/artifacts/har_real_test2/real_finetuned.pt"
+  },
+  "report.json": {
+   "what": "training-time test report (held-out people, lab_room = room not trained on)"
+  },
+  "real_test_report.json": {
+   "what": "real-recording test of har_real_test2 (see note)"
+  }
+ },
+ "eval_set": {
+  "people": [
+   "rb_female_adult_07",
+   "rb_female_adult_12",
+   "rb_female_adult_15",
+   "rb_female_party_02",
+   "rb_male_adult_02",
+   "rb_male_adult_17",
+   "rb_male_adult_18",
+   "rb_male_adult_20"
+  ],
+  "scenes": [
+   "lab_room"
+  ],
+  "clocks": [
+   "sync",
+   "async"
+  ],
+  "note": "the reference cell: held-out people in the room the model never trained on (8 people x 7 activities = 56 clips per clock)"
+ },
+ "reference": {
+  "sim": {
+   "lab_room|sync": {
+    "macro_f1": 0.9641,
+    "acc": 0.9643,
+    "n": 56,
+    "radar_only": 0.9458,
+    "without_radar1": 0.8557
+   },
+   "lab_room|async": {
+    "macro_f1": 0.9628,
+    "acc": 0.9643,
+    "n": 56,
+    "radar_only": 0.9821,
+    "without_radar1": 0.9086
+   }
+  },
+  "real": {
+   "data": "Crossattention/data walking (61) + waving (61), one session each, ONE radar (radar2 mirrored -> marked absent), no depth / thermal (marked absent)",
+   "map": "walking=walk_slow,waving=wave",
+   "ft_seed": 0,
+   "ft_n_per_class": 4,
+   "test_clips": 114,
+   "zero_shot_acc": 0.5088,
+   "fine_tuned_acc": 0.9035,
+   "fine_tuned_radar_only_acc": 0.9386,
+   "fine_tuned_rgb_only_acc": 0.7544
+  }
+ },
+ "gates": {
+  "sim_min_macro_f1": 0.9,
+  "sim_min_radar_only": 0.85,
+  "sim_max_drop_vs_reference": 0.03,
+  "real_min_fine_tuned_acc": 0.85
+ },
+ "notes": [
+  "har_real_test2/best_har_sim.pt has exactly the weights of har_v3_room_Cdet_s2 (all 299 tensors identical): it was re-saved by an evaluate-only run (--init, --epochs 0) that used --seed 0, so its stored split (test people dad_bod, rb_business_female_01, ...) is NOT the split these weights were trained with. The simulated numbers in real_test_report.json (0.964 sync / 0.982 async) were measured on that seed-0 split and may include people the model trained on (the room was unseen). The real-recording numbers are unaffected.",
+  "Real fine-tuning clips: real_eval() with seed 0 shuffles each class's clips sorted by (dir, stem) and takes the first 4; eval_har_sim.py excludes exactly those from the fine-tuned model's real score."
+ ]
+}

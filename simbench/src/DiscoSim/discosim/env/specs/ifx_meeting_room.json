@@ -1,0 +1,198 @@
+{
+ "name": "ifx_meeting_room",
+ "description": "Infineon gesture data set, room e1 (closed meeting room): 6 x 5 x 2.8 m, table and chairs at the back, radar on a tripod at x = 0 looking +x; the person stands 0.6-1.0 m in front of it (within +-30 deg).",
+ "room": {
+  "origin": [
+   -1.5,
+   -2.5
+  ],
+  "size": [
+   6.0,
+   5.0,
+   2.8
+  ],
+  "thickness": {
+   "front": 0.15,
+   "back": 0.15,
+   "left": 0.15,
+   "right": 0.15
+  },
+  "floor_thickness": 0.2,
+  "floor": {
+   "radio": "concrete",
+   "visual": {
+    "texture": "large_grey_tiles",
+    "tile_m": 2.4,
+    "roughness": 0.6,
+    "tint": [
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  "ceiling": {
+   "radio": "ceiling_board",
+   "hide_in_3d": true,
+   "visual": {
+    "color": [
+     0.93,
+     0.93,
+     0.92
+    ],
+    "roughness": 0.95
+   }
+  },
+  "walls": {
+   "front": {
+    "radio": "plasterboard",
+    "hide_in_3d": true,
+    "visual": {
+     "texture": "painted_plaster_wall",
+     "tile_m": 2.5,
+     "roughness": 0.9,
+     "tint": [
+      0.97,
+      0.97,
+      0.96
+     ]
+    }
+   },
+   "back": {
+    "radio": "plasterboard",
+    "visual": {
+     "texture": "painted_plaster_wall",
+     "tile_m": 2.5,
+     "roughness": 0.9,
+     "tint": [
+      0.97,
+      0.97,
+      0.96
+     ]
+    }
+   },
+   "left": {
+    "radio": "plasterboard",
+    "visual": {
+     "texture": "painted_plaster_wall",
+     "tile_m": 2.5,
+     "roughness": 0.9,
+     "tint": [
+      0.97,
+      0.97,
+      0.96
+     ]
+    }
+   },
+   "right": {
+    "radio": "plasterboard",
+    "hide_in_3d": true,
+    "visual": {
+     "texture": "painted_plaster_wall",
+     "tile_m": 2.5,
+     "roughness": 0.9,
+     "tint": [
+      0.97,
+      0.97,
+      0.96
+     ]
+    }
+   }
+  }
+ },
+ "objects": [
+  {
+   "name": "meeting_table",
+   "type": "box",
+   "lo": [
+    2.6,
+    -1.0,
+    0.71
+   ],
+   "hi": [
+    3.8,
+    1.0,
+    0.75
+   ],
+   "radio": "wood",
+   "visual": {
+    "color": [
+     0.72,
+     0.6,
+     0.46
+    ],
+    "roughness": 0.6
+   }
+  },
+  {
+   "name": "meeting_table_base",
+   "type": "box",
+   "lo": [
+    3.1,
+    -0.3,
+    0.0
+   ],
+   "hi": [
+    3.3,
+    0.3,
+    0.71
+   ],
+   "radio": "metal",
+   "visual": {
+    "color": [
+     0.3,
+     0.3,
+     0.32
+    ],
+    "roughness": 0.4
+   }
+  },
+  {
+   "name": "cabinet",
+   "type": "box",
+   "lo": [
+    4.1,
+    -2.3,
+    0.0
+   ],
+   "hi": [
+    4.5,
+    -0.9,
+    1.1
+   ],
+   "radio": "wood",
+   "visual": {
+    "color": [
+     0.85,
+     0.85,
+     0.82
+    ],
+    "roughness": 0.7
+   }
+  },
+  {
+   "name": "radar_tripod",
+   "type": "box",
+   "lo": [
+    -0.12,
+    -0.03,
+    0.0
+   ],
+   "hi": [
+    -0.06,
+    0.03,
+    0.9
+   ],
+   "radio": "metal",
+   "occlude": false,
+   "visual": {
+    "color": [
+     0.15,
+     0.15,
+     0.15
+    ],
+    "roughness": 0.4
+   }
+  }
+ ]
+}

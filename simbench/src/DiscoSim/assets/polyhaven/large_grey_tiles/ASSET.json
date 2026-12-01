@@ -1,0 +1,20 @@
+{
+ "id": "large_grey_tiles",
+ "type": "texture",
+ "name": "Large Grey Tiles",
+ "license": "CC0 1.0 (public domain)",
+ "source": "https://polyhaven.com/a/large_grey_tiles",
+ "authors": {
+  "Rob Tuytel": "All"
+ },
+ "dimensions_mm": [
+  3000,
+  3000
+ ],
+ "files": {
+  "diff": "large_grey_tiles_diff_1k.jpg",
+  "nor_gl": "large_grey_tiles_nor_gl_1k.jpg",
+  "rough": "large_grey_tiles_rough_1k.jpg",
+  "arm": "large_grey_tiles_arm_1k.jpg"
+ }
+}

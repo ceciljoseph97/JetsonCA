@@ -1,0 +1,11 @@
+* text=auto
+*.bat text eol=crlf
+*.glb binary
+*.bvh text
+*.npz binary
+*.png binary
+*.jpg binary
+
+# runtime image: shell scripts must keep LF
+docker/runtime/with-display text eol=lf
+*.sh text eol=lf

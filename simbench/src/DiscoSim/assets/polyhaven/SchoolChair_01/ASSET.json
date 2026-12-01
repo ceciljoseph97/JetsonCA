@@ -1,0 +1,13 @@
+{
+ "id": "SchoolChair_01",
+ "type": "model",
+ "name": "School Chair 01",
+ "license": "CC0 1.0 (public domain)",
+ "source": "https://polyhaven.com/a/SchoolChair_01",
+ "authors": {
+  "Ethan Place": "All"
+ },
+ "files": {
+  "gltf": "SchoolChair_01_1k.gltf"
+ }
+}

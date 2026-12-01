@@ -1,0 +1,98 @@
+# DiscoSim - modular radar / camera / depth / thermal simulator (AI-DISCO).
+# Install (editable: configs/ and assets/ stay in the repository root, see docs/BUILD_PROFILES.md):
+#   uv sync --extra gui --extra har --extra cpu          # or --extra cu124 for CUDA torch; scripts/dev/bootstrap.* does this
+#   pip install -e ".[gui,har]" torch --index-url ...    # pip: install torch from the PyTorch index yourself
+# Extras = build options (CMake-like): render, gui, har, sionna, webcam, dev, release; torch flavour: cpu | cu124.
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "discosim"
+dynamic = ["version"]
+description = "Modular radar / camera / depth / thermal simulator for human activity and gesture recognition (AI-DISCO)"
+readme = "README.md"
+requires-python = ">=3.10,<3.14"
+license = { text = "Proprietary (AI-DISCO); third-party assets: see CREDITS.md" }
+# core: headless engine, fast radar (torch = accelerated synthesis; required, see BUILD_PROFILES.md), DSP, recording, streaming
+dependencies = [
+    "numpy>=2.0",
+    "scipy>=1.13",
+    "opencv-python-headless>=4.10",
+    "pyyaml>=6",
+    "pillow>=10",
+    "matplotlib>=3.9",
+    "h5py>=3.11",
+    "pyzmq>=26",
+    "psutil>=5.9",
+    "torch>=2.6",
+]
+
+[project.optional-dependencies]
+render = ["pyvista>=0.44", "vtk>=9.3"]                                    # optical sensors: RGB / depth / thermal (offscreen OpenGL)
+gui = ["discosim[render]", "PySide6-Essentials>=6.8", "pyvistaqt>=0.11", "pyqtgraph>=0.13.7"]
+har = ["onnxruntime>=1.18", "onnx>=1.17"]                                 # model sessions / ONNX export (full builds only)
+sionna = ["sionna-rt==2.2.0"]                                             # ray-traced radar (CUDA; never bundled)
+webcam = ["mediapipe>=0.10"]                                              # webcam hand-gesture control in the GUI
+dev = ["pytest>=8", "import-linter>=2.1"]
+release = ["pyinstaller>=6.10"]
+# torch flavour (uv): exactly one of these; pip users pick the index themselves
+cpu = ["torch>=2.6"]
+cu124 = ["torch>=2.6"]
+
+[project.scripts]
+discosim = "discosim.cli:main"            # headless CLI: verify, seed, smoke, gesture-clips, assets, gui, ...
+discosim-gui = "discosim.cli:gui_main"    # the simulator GUI (needs the gui extra)
+
+[project.urls]
+Repository = "https://github.com/ceciljoseph97/DiscoSim"
+
+[tool.setuptools.dynamic]
+version = { attr = "discosim.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["discosim*"]
+
+[tool.setuptools.package-data]
+discosim = ["sensors/registry.json", "env/specs/*.json", "_build_info.json", "_profile.json"]
+
+# ---------------------------------------------------------------- uv: torch flavours
+[tool.uv]
+conflicts = [[{ extra = "cpu" }, { extra = "cu124" }]]
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cpu", extra = "cpu" },
+    { index = "pytorch-cu124", extra = "cu124" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cu124"
+url = "https://download.pytorch.org/whl/cu124"
+explicit = true
+
+# ---------------------------------------------------------------- compartments (docs/BUILD_PROFILES.md)
+# Imports may only go downwards. Phase 0: reported in CI (lint-imports, not blocking); Phase 1: enforced.
+[tool.importlinter]
+root_package = "discosim"
+
+[[tool.importlinter.contracts]]
+name = "compartments import only downwards"
+type = "layers"
+layers = [
+    "discosim.gui",
+    "discosim.tools | discosim.ci",
+    "discosim.har | discosim.scenarios | discosim.ifx | discosim.control",
+    "discosim.engine_process",   # sensor server process: owns an engine copy
+    "discosim.engine",
+    "discosim.io | discosim.sionna",
+    "discosim.sensors",
+    "discosim.avatar",
+    "discosim.env",          # numpy-only glTF/BVH loaders used by avatar
+    "discosim.core",
+]

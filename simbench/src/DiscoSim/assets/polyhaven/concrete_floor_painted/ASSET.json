@@ -1,0 +1,20 @@
+{
+ "id": "concrete_floor_painted",
+ "type": "texture",
+ "name": "Concrete Floor Painted",
+ "license": "CC0 1.0 (public domain)",
+ "source": "https://polyhaven.com/a/concrete_floor_painted",
+ "authors": {
+  "Rob Tuytel": "All"
+ },
+ "dimensions_mm": [
+  2000,
+  2000
+ ],
+ "files": {
+  "diff": "concrete_floor_painted_diff_1k.jpg",
+  "nor_gl": "concrete_floor_painted_nor_gl_1k.jpg",
+  "rough": "concrete_floor_painted_rough_1k.jpg",
+  "arm": "concrete_floor_painted_arm_1k.jpg"
+ }
+}

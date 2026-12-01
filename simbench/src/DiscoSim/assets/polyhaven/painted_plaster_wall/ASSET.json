@@ -1,0 +1,20 @@
+{
+ "id": "painted_plaster_wall",
+ "type": "texture",
+ "name": "Painted Plaster Wall",
+ "license": "CC0 1.0 (public domain)",
+ "source": "https://polyhaven.com/a/painted_plaster_wall",
+ "authors": {
+  "Amal Kumar": "All"
+ },
+ "dimensions_mm": [
+  2000,
+  2000
+ ],
+ "files": {
+  "diff": "painted_plaster_wall_diff_1k.jpg",
+  "nor_gl": "painted_plaster_wall_nor_gl_1k.jpg",
+  "rough": "painted_plaster_wall_rough_1k.jpg",
+  "arm": "painted_plaster_wall_arm_1k.jpg"
+ }
+}

@@ -1,0 +1,88 @@
+# DiscoSim preset (Presets tab): Gesture table (camera at the radars)
+preset:
+  title: Gesture table (camera at the radars)
+  description: 'Near-field gesture scene (gestureEdge): simple 4 x 4 m room, table (top 75 cm), two BGT60TR13C on a 12 cm stand at the table edge,
+    18 cm apart, both looking the same direction, micro-Doppler profile gesture_33hz (58-63.5 GHz, 64 chirps, 33 Hz; derived, not SDK-read); camera
+    between the two radars (radar perspective). Operator seated at the table edge (x = 0.72 m), right hand gestures 17-45 cm in front of the radars. Clocks unsynchronized
+    by default (Record tab: global capture sync). Hand gestures: 7 classes x 2 takes, seeded (Push, Pull, Swipe L/R, Circle CW/CCW, Hold); the right hand rests on the table between takes, labels per take.'
+environment: gesture_table
+character:
+  glb: assets/dad_bod/dad_bod.glb
+  height_m: 1.75
+  foot_ik: true
+out_root: ../Crossattention/data/gesture_sim
+model_config: configs/model_config.yaml
+scenario:
+  start:
+    pos:
+    - 0.72
+    - 0.0
+    heading_deg: 180.0
+  steps:
+  - action: sit_stand_143_18
+    loco: walk
+    x: 0.72
+    y: 0.0
+    face_radar: false
+    face_deg: 180.0
+    from_s: 2.067
+    play_s: 0.05
+  - action: gestures
+    loco: walk
+    x: 0.72
+    y: 0.0
+    face_radar: false
+    gestures:
+      classes: [Push, Pull, Swipe_Left, Swipe_Right, Circle_CW, Circle_CCW, Hold]
+      reps: 2
+      seed: 0
+      rest_s: [1.0, 2.0]
+gui:
+  monitor: rgb
+  loop: true
+  zmq_port: 5556
+  overlay: false
+  skeleton: false
+  view_hz: 12
+sensors:
+  radars:
+  - sensor: bgt60tr13c_gesture_33hz
+    snr_cap_db: 30.0      # near-field noise, calibrated against the real BGT gesture clips (simreal/compare.py, 2026-11-06)
+    nf_db: 32.0
+    name: radar1
+    position:
+    - 0.05
+    - 0.09
+    - 0.87
+    look_at:
+    - 1.0
+    - 0.09
+    - 0.92
+  - sensor: bgt60tr13c_gesture_33hz
+    snr_cap_db: 30.0      # near-field noise, calibrated against the real BGT gesture clips (simreal/compare.py, 2026-11-06)
+    nf_db: 32.0
+    name: radar2
+    position:
+    - 0.05
+    - -0.09
+    - 0.87
+    look_at:
+    - 1.0
+    - -0.09
+    - 0.92
+  camera:
+    sensor: rgb_webcam_224
+    position:
+    - 0.05
+    - 0.0
+    - 0.93
+    look_at:
+    - 1.0
+    - 0.0
+    - 0.93
+  depth:
+    sensor: depth_rgbd_224
+    enabled: true
+  thermal:
+    sensor: thermal_lwir_160
+    enabled: true

@@ -1,0 +1,11 @@
+Model Information:
+* title:	Dad-bod Animation Producer
+* source:	https://sketchfab.com/3d-models/dad-bod-animation-producer-2629b5d2a57147d88b734190ef8990e1
+* author:	trever.stewart (https://sketchfab.com/trever.stewart)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Dad-bod Animation Producer" (https://sketchfab.com/3d-models/dad-bod-animation-producer-2629b5d2a57147d88b734190ef8990e1) by trever.stewart (https://sketchfab.com/trever.stewart) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

@@ -1,0 +1,26 @@
+__pycache__/
+*.py[cod]
+sim_bench_out*/
+build/
+dist/
+*.spec
+# data / runs stay outside git; only the checkpoint the CI bench uses is tracked
+artifacts/*
+!artifacts/gesture_edge_bgt/
+artifacts/gesture_edge_bgt/*
+!artifacts/gesture_edge_bgt/best_gesture_edge.pt
+!artifacts/gesture_edge_bgt/infer_calibrate.pt
+!artifacts/gesture_edge_bgt/labels.json
+!artifacts/gesture_edge_bgt/history.json
+!artifacts/gesture_edge_tokens_idle/
+artifacts/gesture_edge_tokens_idle/*
+!artifacts/gesture_edge_tokens_idle/best_token_hybrid.pt
+!artifacts/gesture_edge_tokens_idle/comparison.md
+!artifacts/gesture_edge_tokens_idle/comparison.json
+!artifacts/ifx_poc/
+data/
+recordings/
+.vscode/
+.idea/
+.cache/
+.venv/

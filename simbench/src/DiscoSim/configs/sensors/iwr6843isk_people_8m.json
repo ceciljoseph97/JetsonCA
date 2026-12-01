@@ -1,0 +1,89 @@
+{
+ "schema": 1,
+ "sensors": [
+  {
+   "id": "iwr6843isk_people_8m",
+   "type": "radar",
+   "manufacturer": "Texas Instruments",
+   "model": "IWR6843ISK",
+   "preset": "people_8m",
+   "description": "60 GHz FMCW, 3 TX / 4 RX TDM MIMO (12 virtual), complex IF. TI 3D people counting chirp: 96 samples @ 2.95 Msps, 1.78 GHz sampled band (8.4 cm), Rmax 8.1 m, 96 loops x 3 TX, 55 ms frames (18.2 Hz). Indoor people / UGV.",
+   "source": "TI TIDUE71 (3D people counting design guide) Table 2, 6-m column: https://ti.com/document-viewer/lit/html/TIDUE71D/use-case-geometry-and-sensor-considerations-id-77756c08-381f-4f2b-b175-f6615b7047e0.html",
+   "params": {
+    "f0_hz": 62117750000.0,
+    "f1_hz": 63898143220.33898,
+    "num_chirps": 96,
+    "chirp_rep_s": 9.2e-05,
+    "num_samples": 96,
+    "sample_rate_hz": 2950000.0,
+    "frame_rate_hz": 18.181818181818183,
+    "num_tx": 3,
+    "rx_layout": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.002467,
+      0.0
+     ],
+     [
+      0.004935,
+      0.0
+     ],
+     [
+      0.007402,
+      0.0
+     ]
+    ],
+    "tx_layout": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.004935,
+      0.002467
+     ],
+     [
+      0.00987,
+      0.0
+     ]
+    ],
+    "if_mode": "complex1x",
+    "output_32x32": false,
+    "tx_power_dbm": 12.0,
+    "nf_db": 15.0,
+    "snr_cap_db": 10.0,
+    "leak_db": -40.0,
+    "fov_deg": 120.0,
+    "beam_exponent": 1.5
+   },
+   "published": {
+    "range_resolution_cm": 8.4,
+    "max_range_m": 8.1,
+    "max_range_kind": "if_limit",
+    "max_velocity_ms": 4.5,
+    "doppler_resolution_ms": 0.09,
+    "bandwidth_ghz": 1.78,
+    "frame_rate_hz": 18.2
+   },
+   "notes": "slope 54.71 MHz/us (TI people-counting cfg; reproduces the published 1780 MHz valid band and Rmax 8.1 m - the table's '57' does not); idle 30 + ramp end 62 us = 92 us per chirp, 3 TX TDM -> 276 us same-TX period. TI quotes vmax at the start frequency (4.5 m/s); DiscoSim uses the sampled band centre (~63 GHz) -> 4.3 m/s. ISK antenna geometry approximate (TX2 elevated lambda/2). Noise figure / TX power from the IWR6843 datasheet class (12 dBm, ~12 dB NF + 3 dB losses), not fitted to recordings.",
+   "specs": {
+    "fc_ghz": 63.007947,
+    "bandwidth_ghz": 1.780393,
+    "range_resolution_cm": 8.419277,
+    "max_range_m": 8.082505,
+    "max_velocity_ms": 4.309792,
+    "doppler_resolution_ms": 0.089787,
+    "chirps_per_frame": 96,
+    "samples_per_chirp": 96,
+    "adc_rate_mhz": 2.95,
+    "frame_rate_hz": 18.181818,
+    "tx_power_dbm": 12.0,
+    "eff_noise_figure_db": 15.0,
+    "fov_deg": 120.0
+   }
+  }
+ ]
+}

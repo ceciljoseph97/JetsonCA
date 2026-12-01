@@ -1,0 +1,9 @@
+.git
+sim_bench_out
+build
+dist
+**/__pycache__
+recordings
+data
+third_party
+*.deb

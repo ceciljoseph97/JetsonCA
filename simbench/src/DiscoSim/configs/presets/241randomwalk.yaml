@@ -1,0 +1,411 @@
+# DiscoSim preset (Presets tab)
+preset:
+  title: 241RandomWalk
+  description: 241 Random walks , captured by 2 radars and Cam combinations
+radars:
+- name: radar1
+  sensor_id: bgt60tr13c_safe
+  model: BGT60TR13C
+  profile: safe
+  f0_hz: 60250346000.0
+  f1_hz: 61249654000.0
+  num_chirps: 32
+  chirp_rep_s: 0.0005035566
+  num_samples: 64
+  sample_rate_hz: 1000000.0
+  frame_rate_hz: 3.0
+  num_tx: 1
+  rx_layout:
+  - - 0.0
+    - 0.0
+  - - 0.002467
+    - 0.0
+  - - 0.0
+    - 0.002467
+  tx_power_dbm: 5.0
+  nf_db: 28.0
+  snr_cap_db: 10.0
+  leak_db: -45.0
+  fov_deg: 80.0
+  beam_exponent: 2.0
+  position:
+  - 2.7
+  - 5.95
+  - 0.82
+  look_at:
+  - 2.7
+  - 9.0
+  - 1.0
+  output_32x32: true
+  multipath: false
+  multipath_gamma: 0.35
+  multipath_planes:
+  - floor
+  - wall_back
+  - wall_left
+  - wall_right
+  clutter_scale: 1.0
+  clutter_flicker: 0.0
+- name: radar2
+  sensor_id: bgt60tr13c_safe
+  model: BGT60TR13C
+  profile: safe
+  f0_hz: 60250346000.0
+  f1_hz: 61249654000.0
+  num_chirps: 32
+  chirp_rep_s: 0.0005035566
+  num_samples: 64
+  sample_rate_hz: 1000000.0
+  frame_rate_hz: 3.0
+  num_tx: 1
+  rx_layout:
+  - - 0.0
+    - 0.0
+  - - 0.002467
+    - 0.0
+  - - 0.0
+    - 0.002467
+  tx_power_dbm: 5.0
+  nf_db: 28.0
+  snr_cap_db: 10.0
+  leak_db: -45.0
+  fov_deg: 80.0
+  beam_exponent: 2.0
+  position:
+  - 3.3
+  - 5.95
+  - 0.82
+  look_at:
+  - 3.3
+  - 9.0
+  - 1.0
+  output_32x32: true
+  multipath: false
+  multipath_gamma: 0.35
+  multipath_planes:
+  - floor
+  - wall_back
+  - wall_left
+  - wall_right
+  clutter_scale: 1.0
+  clutter_flicker: 0.0
+camera:
+  name: camera_rgb
+  sensor_id: rgb_webcam_224
+  width: 224
+  height: 224
+  hfov_deg: 64.0
+  fps: 7.4
+  position:
+  - 3.0
+  - 5.97
+  - 0.9
+  look_at:
+  - 3.0
+  - 9.0
+  - 1.25
+depth:
+  name: depth
+  sensor_id: depth_rgbd_224
+  enabled: true
+  width: 224
+  height: 224
+  hfov_deg: 64.0
+  max_range_m: 8.0
+  noise_k: 0.0015
+  position: null
+  look_at: null
+thermal:
+  name: thermal
+  sensor_id: thermal_lwir_160
+  enabled: true
+  width: 160
+  height: 120
+  hfov_deg: 57.0
+  netd_k: 0.05
+  blur_px: 0.8
+  t_min_c: 15.0
+  t_max_c: 40.0
+  ambient_c: 21.0
+  position: null
+  look_at: null
+environment: raum241_sample
+scene_dir: ''
+character_glb: assets/dad_bod/dad_bod.glb
+character_height_m: 1.75
+out_root: ../Crossattention/data/har_sim
+foot_ik: true
+model_config: configs/model_config.yaml
+models: []
+devices:
+  radar: auto
+  sionna: auto
+scenario:
+  start:
+    pos:
+    - 3.832
+    - 15.888
+    heading_deg: -47.6
+  steps:
+  - action: walk_slow
+    loco: walk
+    x: 5.1
+    y: 14.5
+    face_radar: false
+  - action: walk_slow
+    loco: walk
+    x: 6.9
+    y: 14.5
+    face_radar: false
+  - action: walk_slow
+    loco: walk
+    x: 6.9
+    y: 8.5
+    face_radar: false
+  - action: walk_slow
+    loco: walk
+    x: 5.1
+    y: 8.5
+    face_radar: false
+  - action: walk_slow
+    loco: walk
+    x: 4.55
+    y: 8.55
+    face_radar: false
+  - action: walk_slow
+    loco: walk
+    x: 2.452
+    y: 7.243
+    face_radar: false
+  - action: walk_slow
+    loco: walk
+    x: 4.55
+    y: 8.55
+    face_radar: false
+  - action: walk_slow
+    loco: walk
+    x: 5.1
+    y: 8.5
+    face_radar: false
+  - action: walk_slow
+    loco: walk
+    x: 6.9
+    y: 8.5
+    face_radar: false
+  - action: walk_slow
+    loco: walk
+    x: 6.9
+    y: 2.5
+    face_radar: false
+  - action: walk_slow
+    loco: walk
+    x: 5.1
+    y: 2.5
+    face_radar: false
+  - action: walk_slow
+    loco: walk
+    x: 4.55
+    y: 2.55
+    face_radar: false
+  - action: walk_slow
+    loco: walk
+    x: 4.092
+    y: 0.752
+    face_radar: false
+  - action: walk_slow
+    loco: walk
+    x: 4.55
+    y: 2.55
+    face_radar: false
+  - action: walk_slow
+    loco: walk
+    x: 5.1
+    y: 2.5
+    face_radar: false
+  - action: walk_slow
+    loco: walk
+    x: 6.9
+    y: 2.5
+    face_radar: false
+  - action: walk_slow
+    loco: walk
+    x: 6.9
+    y: 8.5
+    face_radar: false
+  - action: walk_slow
+    loco: walk
+    x: 5.1
+    y: 8.5
+    face_radar: false
+  - action: walk_slow
+    loco: walk
+    x: 5.499
+    y: 9.126
+    face_radar: false
+  - action: walk_slow
+    loco: walk
+    x: 5.1
+    y: 8.5
+    face_radar: false
+  - action: walk_slow
+    loco: walk
+    x: 6.9
+    y: 8.5
+    face_radar: false
+  - action: walk_slow
+    loco: walk
+    x: 6.9
+    y: 14.5
+    face_radar: false
+  - action: walk_slow
+    loco: walk
+    x: 5.1
+    y: 14.5
+    face_radar: false
+  - action: walk_slow
+    loco: walk
+    x: 4.55
+    y: 14.55
+    face_radar: false
+  - action: walk_slow
+    loco: walk
+    x: 2.575
+    y: 13.23
+    face_radar: false
+  planned:
+    start:
+      pos:
+      - 3.832
+      - 15.888
+      heading_deg: -47.6
+    steps:
+    - action: walk_slow
+      target:
+      - 5.1
+      - 14.5
+    - action: walk_slow
+      target:
+      - 6.9
+      - 14.5
+    - action: walk_slow
+      target:
+      - 6.9
+      - 8.5
+    - action: walk_slow
+      target:
+      - 5.1
+      - 8.5
+    - action: walk_slow
+      target:
+      - 4.55
+      - 8.55
+    - action: walk_slow
+      target:
+      - 2.452
+      - 7.243
+    - action: walk_slow
+      target:
+      - 4.55
+      - 8.55
+    - action: walk_slow
+      target:
+      - 5.1
+      - 8.5
+    - action: walk_slow
+      target:
+      - 6.9
+      - 8.5
+    - action: walk_slow
+      target:
+      - 6.9
+      - 2.5
+    - action: walk_slow
+      target:
+      - 5.1
+      - 2.5
+    - action: walk_slow
+      target:
+      - 4.55
+      - 2.55
+    - action: walk_slow
+      target:
+      - 4.092
+      - 0.752
+    - action: walk_slow
+      target:
+      - 4.55
+      - 2.55
+    - action: walk_slow
+      target:
+      - 5.1
+      - 2.5
+    - action: walk_slow
+      target:
+      - 6.9
+      - 2.5
+    - action: walk_slow
+      target:
+      - 6.9
+      - 8.5
+    - action: walk_slow
+      target:
+      - 5.1
+      - 8.5
+    - action: walk_slow
+      target:
+      - 5.499
+      - 9.126
+    - action: walk_slow
+      target:
+      - 5.1
+      - 8.5
+    - action: walk_slow
+      target:
+      - 6.9
+      - 8.5
+    - action: walk_slow
+      target:
+      - 6.9
+      - 14.5
+    - action: walk_slow
+      target:
+      - 5.1
+      - 14.5
+    - action: walk_slow
+      target:
+      - 4.55
+      - 14.55
+    - action: walk_slow
+      target:
+      - 2.575
+      - 13.23
+    note: derived from steps + environment by the path planner; not read on load
+gui:
+  view_camera:
+  - - -12.370879121085338
+    - 10.458723300832062
+    - 11.495694736529877
+  - - 2.0171296816219275
+    - 10.44616739132412
+    - 0.6141249999999999
+  - - 0.0
+    - 0.0
+    - 1.0
+  monitor: rgb
+  loop: true
+  monitor_radars: null
+  monitors_detached: false
+  view_hz: 12
+  zmq_port: 5556
+  overlay: false
+  skeleton: false
+  log_visibility: false
+  record:
+    label: scenario
+    modalities:
+    - rgb
+    - depth
+    - thermal
+    hdf5: true
+    out_dir: C:\CecilPersonal\Work\NextCloud\Gemeinsame Dateien\forschung\AI-DISCO\4_code\Crossattention\data\har_sim\scenario
+timing: {}

@@ -1,0 +1,74 @@
+{
+ "schema": 1,
+ "sensors": [
+  {
+   "id": "bgt60tr13c_ifx_gesture",
+   "type": "radar",
+   "manufacturer": "Infineon",
+   "model": "BGT60TR13C",
+   "preset": "ifx_gesture",
+   "description": "Chirp of the Infineon 60 GHz FMCW radar gesture data set: 58.5-62.5 GHz, 64 samples @ 2 MHz, 32 chirps @ 300 us, 33.3 Hz. Noise floor, chirp jitter (Doppler skirt / near-range residue) and leakage calibrated by tools/ifx_calibrate against the real training people u1 u3-u6 (score 2.49, reference 1.57, holdout 3.41).",
+   "source": "Seifi, Sukianto, Carbonelli, 60 GHz FMCW Radar Gesture Dataset, IEEE DataPort 2024 (doi:10.21227/s12w-cc46); Strobel et al. 2024 (arXiv:2310.08876)",
+   "params": {
+    "f0_hz": 58500000000.0,
+    "f1_hz": 62500000000.0,
+    "num_samples": 64,
+    "sample_rate_hz": 2000000.0,
+    "num_chirps": 32,
+    "chirp_rep_s": 0.0003,
+    "frame_rate_hz": 33.33,
+    "output_32x32": true,
+    "snr_cap_db": 39.0282,
+    "nf_db": 19.4457,
+    "chirp_jitter": 0.0006,
+    "chirp_jitter_rho": 0.98,
+    "leak_db": -35.0511,
+    "noise_frame_rho": 0.1524,
+    "hand_gain": 4.8514,
+    "rx_layout": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      -0.002467
+     ],
+     [
+      -0.002467,
+      0.0
+     ]
+    ],
+    "clutter_scale": 1.0,
+    "rx_phase_rad": [
+     0.0,
+     -0.6497,
+     1.1091
+    ]
+   },
+   "specs": {
+    "fc_ghz": 60.5,
+    "bandwidth_ghz": 4.0,
+    "range_resolution_cm": 3.7474057249999997,
+    "max_range_m": 1.199169832,
+    "max_velocity_ms": 4.129372699724518,
+    "doppler_resolution_ms": 0.2580857937327824,
+    "chirps_per_frame": 32,
+    "samples_per_chirp": 64,
+    "adc_rate_mhz": 2.0,
+    "frame_rate_hz": 33.33,
+    "tx_power_dbm": 5.0,
+    "eff_noise_figure_db": 19.4457,
+    "fov_deg": 80.0
+   },
+   "published": {
+    "range_resolution_cm": 3.75,
+    "max_range_m": 1.2,
+    "max_velocity_ms": 4.17,
+    "velocity_resolution_ms": 0.26,
+    "frame_rate_hz": 33.3
+   },
+   "notes": "Real IF, 1 TX / 3 RX (L-shape); rd32 = the gestureEdge 3 x 32 x 32 input. rx_layout (2026-11-25): RX1 corner, RX2 vertical below, RX3 horizontal to the left, so that horizontal swipes show on RX3-RX1 and vertical swipes on RX2-RX1 with the same phase signs as the real data set (measured with tools/ifx_traj, see docs)."
+  }
+ ]
+}

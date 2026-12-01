@@ -1,0 +1,269 @@
+{
+ "name": "lab_room",
+ "description": "AI-DISCO lab digital twin: radar table at the front wall, white cupboards on the right, desk + chair and shelves at the back. Same footprint as scenes/lab_walk (x = radar1 boresight).",
+ "walk_area": {
+  "x": [
+   -0.3,
+   6.3
+  ],
+  "y": [
+   -2.3,
+   2.8
+  ]
+ },
+ "room": {
+  "origin": [
+   -0.45,
+   -2.95
+  ],
+  "size": [
+   6.95,
+   5.9,
+   3.0
+  ],
+  "thickness": {
+   "front": 0.15,
+   "back": 0.2,
+   "left": 0.15,
+   "right": 0.15
+  },
+  "floor_thickness": 0.2,
+  "floor": {
+   "radio": "concrete",
+   "visual": {
+    "texture": "large_grey_tiles",
+    "tile_m": 2.4,
+    "roughness": 0.6,
+    "tint": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "ceiling": {
+   "radio": "ceiling_board",
+   "hide_in_3d": true,
+   "visual": {
+    "color": [
+     0.93,
+     0.93,
+     0.92
+    ],
+    "roughness": 0.95
+   }
+  },
+  "walls": {
+   "front": {
+    "radio": "plasterboard",
+    "hide_in_3d": true,
+    "visual": {
+     "texture": "painted_plaster_wall",
+     "tile_m": 2.5,
+     "roughness": 0.9,
+     "tint": [
+      0.97,
+      0.97,
+      0.96
+     ]
+    }
+   },
+   "back": {
+    "radio": "concrete",
+    "visual": {
+     "texture": "painted_plaster_wall",
+     "tile_m": 2.5,
+     "roughness": 0.9,
+     "tint": [
+      0.97,
+      0.97,
+      0.96
+     ]
+    }
+   },
+   "left": {
+    "radio": "plasterboard",
+    "hide_in_3d": true,
+    "visual": {
+     "texture": "painted_plaster_wall",
+     "tile_m": 2.5,
+     "roughness": 0.9,
+     "tint": [
+      0.97,
+      0.97,
+      0.96
+     ]
+    }
+   },
+   "right": {
+    "radio": "concrete",
+    "hide_in_3d": true,
+    "visual": {
+     "texture": "painted_plaster_wall",
+     "tile_m": 2.5,
+     "roughness": 0.9,
+     "tint": [
+      0.97,
+      0.97,
+      0.96
+     ]
+    }
+   }
+  }
+ },
+ "objects": [
+  {
+   "name": "cupboards",
+   "type": "cabinet_row",
+   "lo": [
+    1.2,
+    -2.95,
+    0.0
+   ],
+   "hi": [
+    6.0,
+    -2.35,
+    2.1
+   ],
+   "radio": "metal",
+   "front": "+y",
+   "door_w": 0.6,
+   "gap": 0.008,
+   "visual": {
+    "color": [
+     0.94,
+     0.94,
+     0.93
+    ],
+    "roughness": 0.35,
+    "metallic": 0.05,
+    "handle_color": [
+     0.6,
+     0.6,
+     0.62
+    ]
+   }
+  },
+  {
+   "name": "desk",
+   "type": "model",
+   "asset": "metal_office_desk",
+   "position": [
+    4.4,
+    1.95
+   ],
+   "yaw_deg": 0,
+   "radio": "metal"
+  },
+  {
+   "name": "desk_chair",
+   "type": "model",
+   "asset": "SchoolChair_01",
+   "position": [
+    4.3,
+    1.15
+   ],
+   "yaw_deg": 90,
+   "radio": "wood"
+  },
+  {
+   "name": "shelves",
+   "type": "model",
+   "asset": "steel_frame_shelves_01",
+   "position": [
+    6.2,
+    -0.9
+   ],
+   "yaw_deg": 90,
+   "radio": "metal",
+   "target_height_m": 1.9
+  },
+  {
+   "name": "sensor_table",
+   "type": "model",
+   "asset": "small_wooden_table_01",
+   "position": [
+    -0.15,
+    0.0
+   ],
+   "yaw_deg": 90,
+   "target_height_m": 0.72,
+   "radio": "wood",
+   "note": "turned 90 deg and moved back: inside the room (was through wall_front) and its top no longer fills the bottom of the camera / depth view (sensors sit at the front edge, as in the recording rig)"
+  },
+  {
+   "name": "ceiling_lights",
+   "type": "light_panels",
+   "size": [
+    1.2,
+    0.6
+   ],
+   "z": 2.995,
+   "radio": null,
+   "positions": [
+    [
+     1.5,
+     0.0
+    ],
+    [
+     3.5,
+     0.0
+    ],
+    [
+     5.5,
+     0.0
+    ],
+    [
+     3.5,
+     -2.0
+    ],
+    [
+     3.5,
+     2.0
+    ]
+   ],
+   "hide_in_3d": true
+  }
+ ],
+ "props": {
+  "chair": {
+   "asset": "SchoolChair_01",
+   "radio": "wood",
+   "role": "sit",
+   "note": "placed under sit_stand / sit_stretch / stand_up, facing the body"
+  }
+ },
+ "lights": [
+  [
+   1.5,
+   0.0,
+   2.9
+  ],
+  [
+   3.5,
+   0.0,
+   2.9
+  ],
+  [
+   5.5,
+   0.0,
+   2.9
+  ],
+  [
+   3.5,
+   -2.0,
+   2.9
+  ],
+  [
+   3.5,
+   2.0,
+   2.9
+  ]
+ ],
+ "ambient": {
+  "top": 1.0,
+  "horizon": 0.82,
+  "bottom": 0.45,
+  "strength": 1.0
+ }
+}

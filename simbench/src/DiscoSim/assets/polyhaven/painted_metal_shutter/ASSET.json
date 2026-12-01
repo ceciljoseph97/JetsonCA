@@ -1,0 +1,22 @@
+{
+ "id": "painted_metal_shutter",
+ "type": "texture",
+ "name": "Painted Metal Shutter",
+ "license": "CC0 1.0 (public domain)",
+ "source": "https://polyhaven.com/a/painted_metal_shutter",
+ "authors": {
+  "Dario Barresi": "Baking",
+  "Rico Cilliers": "Processing ",
+  "Charlotte Baglioni": "Photography"
+ },
+ "dimensions_mm": [
+  2000,
+  2000
+ ],
+ "files": {
+  "diff": "painted_metal_shutter_diff_1k.jpg",
+  "nor_gl": "painted_metal_shutter_nor_gl_1k.jpg",
+  "rough": "painted_metal_shutter_rough_1k.jpg",
+  "arm": "painted_metal_shutter_arm_1k.jpg"
+ }
+}

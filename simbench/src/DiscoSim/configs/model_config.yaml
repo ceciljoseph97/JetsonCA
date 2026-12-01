@@ -1,0 +1,28 @@
+# External model session - runs outside the simulator:  python model_session.py --config configs/model_config.yaml
+# (or run_model_session.bat, or the GUI button 'Launch model session'). Attach any model without touching simulator code;
+# the session asks the simulator for exactly the inputs listed below (model link, discosim/io/model_link.py).
+# Paths are relative to the DiscoSim repository root.
+name: crossattention_multimodal_real          # trained on real BGT60TR13C + webcam data (AI-DISCO walking set)
+framework: crossattention                     # crossattention | torchscript | onnx
+model_path: ../Crossattention/artifacts/best_multimodal_crossattention.pt
+code_path: ../Crossattention                  # framework=crossattention only: realtime_multimodal.py (model class + loader)
+device: cuda                                  # cuda | cpu (falls back to cpu without CUDA)
+window: null                                  # frames per decision; null = from the checkpoint (seq_len 30 = 10 s at 3 Hz)
+inference_every: 1                            # run the model every N trigger frames
+loop_refill: false                            # simulator loops back to 0 s: true = clear + refill the window, false = keep it (GUI checkbox / --loop-refill override)
+trigger: radar1                               # time steps = frames of this radar
+output_classes: null                          # null = from the checkpoint; required for torchscript / onnx
+inputs:                                       # order = argument order for torchscript, input order for onnx
+  - {name: radar, kind: rd32, source: radar1}                                   # [T, 3, 32, 32] min-max BGT maps
+  - {name: camera, kind: rgb, source: camera_rgb, normalize: minus1_1}          # [T, 3, 112, 112]; size from checkpoint
+  # - {name: thermal, kind: thermal, source: thermal, size: 112, t_range: [15, 40]}   # [T, 1, S, S]
+  # - {name: depth, kind: depth, source: depth, size: 112, max_range_m: 8.0}          # [T, 1, S, S]
+label_map:                                    # simulator action -> model class (running accuracy in the GUI)
+  walk: walking
+  walk_slow: walking
+  walk_turn_back: walking
+  walk_turn90: walking
+  stumble_walk: walking
+  jog: walking
+  wave: waving
+  wave_point: waving

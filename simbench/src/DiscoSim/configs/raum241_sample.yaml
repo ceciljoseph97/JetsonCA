@@ -1,0 +1,38 @@
+# Raum 241 sample: three rooms + hallway (discosim/env/specs/raum241_sample.json).
+# Start:  python main.py --config configs/raum241_sample.yaml   (run_discosim.bat --config configs/raum241_sample.yaml)
+# Rooms 6 m wide, bottom / top 5 m deep, main 7 m deep (building 7.5 x 17 m). Sensor assembly on the main-room desk against the partition wall (desk (3.0, 5.55),
+# top 0.75 m, front edge y 6.0), looking into the main room (+y): avatar start 2 m, chair 3.2 m.
+environment: raum241_sample
+character: {glb: assets/dad_bod/dad_bod.glb, height_m: 1.75, foot_ik: true}
+out_root: ../Crossattention/data/har_sim
+model_config: configs/model_config.yaml
+sensors:
+  radars:
+    - {sensor: bgt60tr13c_safe, name: radar1, position: [2.7, 5.95, 0.82], look_at: [2.7, 9.0, 1.0]}
+    - {sensor: bgt60tr13c_safe, name: radar2, position: [3.3, 5.95, 0.82], look_at: [3.3, 9.0, 1.0]}
+  camera: {sensor: rgb_webcam_224, position: [3.0, 5.97, 0.90], look_at: [3.0, 9.0, 1.25]}
+  depth: {sensor: depth_rgbd_224, enabled: true}        # pose follows camera_rgb (RGB-D rig)
+  thermal: {sensor: thermal_lwir_160, enabled: true}
+scenario:
+  start: {pos: [3.0, 8.0], heading_deg: -90.0}        # facing the sensor table
+  steps:
+    - {action: wave, loco: walk, x: 2.0, y: 8.3, face_radar: true}
+    - {action: sit_stand, loco: walk, x: 3.0, y: 8.6, face_radar: true}
+    - {action: wave, loco: walk, x: 3.8, y: 8.2, face_radar: true}
+# Sensor timing of recorded clips (discosim/core/timing.py; GUI: Record tab "global capture sync" + "transport",
+# Inspector "clock / sampling" per sensor, Resources > timing check). Default: NOT synchronized - every sensor has its own
+# free-running clock (random start phase, own drift); depth is triggered with camera_rgb (RGB-D rig). Example:
+# timing:
+#   global_sync: false          # true = every sensor on the system clock (exact k / rate grid with ideal transport)
+#   profile: ideal              # transport (what the host sees): ideal | synced | realistic | a preset name
+#                               # realistic: radars = bgt60_usb (fitted to the real BGT60 bench, configs/timing/
+#                               # bgt60_bench.json), radar2.. locked to radar1 like the bench pair; bgt60_usb_stress = harsh
+#   seed: 0
+#   sensors:
+#     radar1: {sync: true}                         # this sensor on the system clock
+#     radar2: {offset_ms: 120, drift_ppm: -80}     # own clock with a fixed phase and drift (else random)
+#     radar3: {trigger: true}                      # locked to radar1 (realistic default for radar2..; false = own clock)
+#     camera_rgb: {preset: [webcam_usb, windows_host]}   # own transport; windows_host = 15.625 ms timestamps
+#     depth: {trigger: true}                       # captured with camera_rgb (default for depth)
+#     thermal: {rate_hz: 8.7}                      # own sampling rate (depth / thermal)
+gui: {monitor: rgb, loop: false, zmq_port: 5556, overlay: false, skeleton: false, view_hz: 12}

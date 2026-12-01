@@ -1,0 +1,83 @@
+{
+ "schema": 1,
+ "sensors": [
+  {
+   "id": "awr1843boost_usrr",
+   "type": "radar",
+   "manufacturer": "Texas Instruments",
+   "model": "AWR1843BOOST",
+   "preset": "usrr",
+   "description": "77 GHz FMCW, TI short-range-radar lab USRR subframe: 2 TX alternating (TDM) x 4 RX, complex IF, 42 MHz/us, 512 samples @ 6.25 Msps (3.44 GHz, 4.4 cm), Rmax 22 m (20 m design), 32 chirps per TX. Drone / close-range stand-in.",
+   "source": "TI TIDUD36 'Short Range Radar Reference Design Using AWR1642', Table 2 (USRR column): https://www.ti.com/lit/ug/tidud36b/tidud36b.pdf ; TI TIDEP-0092: https://www.ti.com/tool/TIDEP-0092",
+   "params": {
+    "f0_hz": 77210000000.0,
+    "f1_hz": 80650640000.0,
+    "num_chirps": 32,
+    "chirp_rep_s": 9.43e-05,
+    "num_samples": 512,
+    "sample_rate_hz": 6250000.0,
+    "frame_rate_hz": 33.333333333333336,
+    "num_tx": 2,
+    "rx_layout": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.001947,
+      0.0
+     ],
+     [
+      0.003893,
+      0.0
+     ],
+     [
+      0.00584,
+      0.0
+     ]
+    ],
+    "tx_layout": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.007787,
+      0.0
+     ]
+    ],
+    "if_mode": "complex1x",
+    "output_32x32": false,
+    "tx_power_dbm": 12.0,
+    "nf_db": 17.0,
+    "snr_cap_db": 10.0,
+    "leak_db": -40.0,
+    "fov_deg": 120.0,
+    "beam_exponent": 1.5
+   },
+   "published": {
+    "range_resolution_cm": 4.3,
+    "max_range_m": 20.0,
+    "max_range_kind": "design",
+    "bandwidth_ghz": 3.456,
+    "doppler_resolution_ms": 0.32
+   },
+   "notes": "Start frequency not stated in TIDUD36 -> 77.0 GHz assumed (sampled band from ADC start 5 us). Idle 7 + ramp end 87.3 us = 94.3 us per chirp, 64 chirps per profile alternating TX1 / TX2 -> 32 per TX. TI's '36 kph' is the full +-v span with the per-chirp period; DiscoSim uses the same-TX period (vmax 5.1 m/s). Frame periodicity 30 ms assumed (the subframe is 6.03 ms). REQUIREMENTS_1 listed 56.25 MHz/us / 512 @ 12.5 Msps for this id; not found in TI documents - TIDUD36 values used.",
+   "specs": {
+    "fc_ghz": 78.93032,
+    "bandwidth_ghz": 3.44064,
+    "range_resolution_cm": 4.356638,
+    "max_range_m": 22.305986,
+    "max_velocity_ms": 5.034718,
+    "doppler_resolution_ms": 0.31467,
+    "chirps_per_frame": 32,
+    "samples_per_chirp": 512,
+    "adc_rate_mhz": 6.25,
+    "frame_rate_hz": 33.333333,
+    "tx_power_dbm": 12.0,
+    "eff_noise_figure_db": 17.0,
+    "fov_deg": 120.0
+   }
+  }
+ ]
+}

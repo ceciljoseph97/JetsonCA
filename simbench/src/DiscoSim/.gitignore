@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# DiscoSim runtime output (caches, logs, screenshots, recordings)
+outputs/
+scenes/*_char/
+scenes/lab_walk/
+# assets/mocap_cmu/_cache/ is tracked (11 MB, built in Blender; CI and fresh clones need it)
+
+# Downloaded CC0 assets: re-fetch with  python -m discosim.env.assets  (keeps ASSET.json + README)
+# (vendored copy: textures kept) assets/polyhaven/*/*
+!assets/polyhaven/*/ASSET.json
+!assets/polyhaven/README.txt
+
+# Model weights (see models/pretrained/README.md)
+models/pretrained/*
+!models/pretrained/README.md
+
+# User sensor entries may be private: keep the example only
+configs/sensors/*
+!configs/sensors/example_custom_radar.json
+# shipped presets (used by gesture presets, REQUIREMENTS_1 R0 stubs, CI)
+!configs/sensors/bgt60tr13c_gesture_33hz.json
+!configs/sensors/iwr6843isk_people_8m.json
+!configs/sensors/awr1843boost_usrr.json
+!configs/sensors/awr1642boost_srr.json
+!configs/sensors/bgt60atr24c_4ghz.json
+!configs/sensors/awr2188_single_8x8_srr.json
+!configs/sensors/bgt60tr13c_ifx_gesture.json
+
+# OS / editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# release bundles (scripts/release/build_release.py)
+dist/
+build/
+discosim/_build_info.json
+dist-*/

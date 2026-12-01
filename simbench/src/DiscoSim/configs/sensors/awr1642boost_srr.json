@@ -1,0 +1,78 @@
+{
+ "schema": 1,
+ "sensors": [
+  {
+   "id": "awr1642boost_srr",
+   "type": "radar",
+   "manufacturer": "Texas Instruments",
+   "model": "AWR1642BOOST",
+   "preset": "srr",
+   "description": "77 GHz FMCW, TI short-range-radar reference design SRR subframe: 1 TX x 4 RX, complex IF, 8 MHz/us, 256 samples @ 5 Msps (410 MHz, 37 cm), 80 m design range, 128 chirps. Low-cost lab board.",
+   "source": "TI TIDUD36 'Short Range Radar Reference Design Using AWR1642', Table 2 (SRR column): https://www.ti.com/lit/ug/tidud36b/tidud36b.pdf",
+   "params": {
+    "f0_hz": 77024000000.0,
+    "f1_hz": 77433600000.0,
+    "num_chirps": 128,
+    "chirp_rep_s": 5.9e-05,
+    "num_samples": 256,
+    "sample_rate_hz": 5000000.0,
+    "frame_rate_hz": 33.333333333333336,
+    "num_tx": 1,
+    "rx_layout": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.001947,
+      0.0
+     ],
+     [
+      0.003893,
+      0.0
+     ],
+     [
+      0.00584,
+      0.0
+     ]
+    ],
+    "tx_layout": [
+     [
+      0.0,
+      0.0
+     ]
+    ],
+    "if_mode": "complex1x",
+    "output_32x32": false,
+    "tx_power_dbm": 12.0,
+    "nf_db": 17.0,
+    "snr_cap_db": 10.0,
+    "leak_db": -40.0,
+    "fov_deg": 120.0,
+    "beam_exponent": 1.5
+   },
+   "published": {
+    "range_resolution_cm": 36.0,
+    "max_range_m": 80.0,
+    "max_range_kind": "design",
+    "bandwidth_ghz": 0.409
+   },
+   "notes": "Start frequency 77.0 GHz assumed. Idle 3 + ramp end 56 us = 59 us; native vmax 16 m/s (~59 kph; TIDUD36 2.3.2 says ~55 kph native, 90 kph with disambiguation). TIDUD36's 0.52 m/s velocity resolution does not follow from 128 x 59 us (0.26 m/s); kept as stated. IF limit 94 m vs 80 m design range. Frame periodicity 30 ms assumed.",
+   "specs": {
+    "fc_ghz": 77.2288,
+    "bandwidth_ghz": 0.4096,
+    "range_resolution_cm": 36.595759,
+    "max_range_m": 93.685143,
+    "max_velocity_ms": 16.448618,
+    "doppler_resolution_ms": 0.25701,
+    "chirps_per_frame": 128,
+    "samples_per_chirp": 256,
+    "adc_rate_mhz": 5.0,
+    "frame_rate_hz": 33.333333,
+    "tx_power_dbm": 12.0,
+    "eff_noise_figure_db": 17.0,
+    "fov_deg": 120.0
+   }
+  }
+ ]
+}

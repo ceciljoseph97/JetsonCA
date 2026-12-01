@@ -1,0 +1,20 @@
+# Multimodal HAR CI. The DiscoSim benchmark jobs live in ci/sim_bench/gitlab-ci.yml (see ci/sim_bench/README.md).
+stages: [build, test, bench]
+
+include:
+  - local: ci/sim_bench/gitlab-ci.yml
+  - local: ci/har_sim/gitlab-ci.yml            # simulated-HAR model: smoke + gated evaluation (har_sim/README.md)
+
+# quick check on every push: everything compiles, the bench parses its options
+check:
+  stage: test
+  image: python:3.12-slim
+  script:
+    - python -m compileall -q har_sim *.py ci
+    - pip install --quiet numpy && python ci/sim_bench/sim_bench.py --help > /dev/null
+    - grep -qx "DISCOSIM_VERSION=$DISCOSIM_VERSION" ci/sim_bench/discosim.env || { echo "DISCOSIM_VERSION in gitlab-ci.yml ($DISCOSIM_VERSION) and ci/sim_bench/discosim.env differ"; exit 1; }
+    - grep -qx "DISCOSIM_SCOPE=$DISCOSIM_SCOPE" ci/sim_bench/discosim.env || { echo "DISCOSIM_SCOPE in gitlab-ci.yml ($DISCOSIM_SCOPE) and ci/sim_bench/discosim.env differ"; exit 1; }
+    - if [ -f uv.lock ]; then pip install --quiet uv && uv lock --check; else echo "no uv.lock committed yet (run ci/sim_bench/sim_bench.cmd|sh --uv once)"; fi
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH

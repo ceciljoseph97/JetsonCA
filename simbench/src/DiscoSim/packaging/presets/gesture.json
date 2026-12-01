@@ -1,0 +1,111 @@
+{
+ "scope": "gesture",
+ "description": "gesture table: BGT gesture radars (5 / 33 Hz) + camera for screenshots; no model attachment; Infineon 60 GHz gesture data set takes (ifx_meeting_room, Rocketbox people)",
+ "features": [
+  "render",
+  "optical"
+ ],
+ "window_default": false,
+ "content": {
+  "scenes": [
+   "gesture_table",
+   "ifx_meeting_room",
+   "lab_room"
+  ],
+  "presets": [
+   "gesture_table_colocated",
+   "gesture_table_overhead"
+  ],
+  "sensors": [
+   "bgt60tr13c_gesture",
+   "bgt60tr13c_gesture_33hz",
+   "bgt60tr13c_ifx_gesture",
+   "bgt60tr13c_live_20hz",
+   "rgb_webcam_224"
+  ],
+  "characters": [
+   "dad_bod",
+   "rb_business_female_01",
+   "rb_business_male_01",
+   "rb_female_adult_01",
+   "rb_female_adult_02",
+   "rb_female_adult_03",
+   "rb_female_adult_04",
+   "rb_female_adult_05",
+   "rb_female_adult_06",
+   "rb_female_adult_07",
+   "rb_female_adult_08",
+   "rb_female_adult_09",
+   "rb_female_adult_10",
+   "rb_female_adult_11",
+   "rb_female_adult_12",
+   "rb_female_adult_13",
+   "rb_female_adult_14",
+   "rb_female_adult_15",
+   "rb_female_adult_16",
+   "rb_female_adult_17",
+   "rb_female_party_01",
+   "rb_female_party_02",
+   "rb_male_adult_01",
+   "rb_male_adult_02",
+   "rb_male_adult_03",
+   "rb_male_adult_04",
+   "rb_male_adult_05",
+   "rb_male_adult_06",
+   "rb_male_adult_07",
+   "rb_male_adult_08",
+   "rb_male_adult_09",
+   "rb_male_adult_10",
+   "rb_male_adult_11",
+   "rb_male_adult_12",
+   "rb_male_adult_13",
+   "rb_male_adult_14",
+   "rb_male_adult_15",
+   "rb_male_adult_16",
+   "rb_male_adult_17",
+   "rb_male_adult_18",
+   "rb_male_adult_19",
+   "rb_male_adult_20",
+   "rb_male_adult_21"
+  ]
+ },
+ "exclude": {
+  "always": [
+   "sionna",
+   "mitsuba",
+   "drjit",
+   "tensorflow",
+   "tensorboard",
+   "IPython",
+   "jupyter",
+   "notebook",
+   "pytest",
+   "onnxruntime",
+   "onnx"
+  ],
+  "headless": [
+   "PySide6",
+   "shiboken6",
+   "pyvistaqt",
+   "pyqtgraph",
+   "mediapipe"
+  ]
+ },
+ "verify": {
+  "preset": "configs/presets/gesture_table_colocated.yaml",
+  "seconds": 4,
+  "scenario": "preset"
+ },
+ "default_config": "configs/presets/gesture_table_colocated.yaml",
+ "size_budget_mb": {
+  "note": "CPU archive limit = measured 2026-11-18 + 15 %; CUDA builds are not limited",
+  "gui": {
+   "linux": 730,
+   "windows": 520
+  },
+  "headless": {
+   "linux": 610,
+   "windows": 420
+  }
+ }
+}

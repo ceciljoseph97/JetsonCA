@@ -1,0 +1,73 @@
+# Simulated-HAR model (har_sim/, artifacts/har_sim_v3_Cdet_s2/) - included from the repo's .gitlab-ci.yml.
+# Runs in the same DiscoSim runtime image as the sim benchmark (torch + numpy; DiscoSim itself is not needed here).
+#   har_sim:smoke  every push: both checkpoints load strictly and give finite outputs with sensors missing (seconds)
+#   har_sim:eval   merge requests, default branch, schedules: held-out people in the room the model never trained on,
+#                  sync + async, every stream removed / one sensor type only; gated (har_sim/model_card.json "gates");
+#                  + real recordings (zero-shot and fine-tuned) when a real set is recorded in har_sim/eval_sets.json
+# The evaluation sets live in this project's package registry (har_sim/pack_eval_set.py builds + uploads them once);
+# until one is uploaded the eval job is skipped (exit 77, allowed), not failed. HAR_SIM_REQUIRE=1 makes that a failure.
+
+variables:
+  HAR_SIM_REQUIRE: "0"
+
+.har_sim:
+  image:
+    name: "$DISCOSIM_IMAGE:$DISCOSIM_VERSION-$DISCOSIM_SCOPE"
+    entrypoint: [""]
+  before_script:
+    - python -c "import torch; print('torch', torch.__version__, '| cuda', torch.cuda.is_available())"
+    - sha256sum artifacts/har_sim_v3_Cdet_s2/*.pt
+    - python -c "import json; c = json.load(open('har_sim/model_card.json')); [print(f, v['sha256']) for f, v in c['files'].items() if 'sha256' in v]"
+
+har_sim:smoke:
+  extends: .har_sim
+  stage: test
+  timeout: 15m
+  script:
+    - python har_sim/eval_har_sim.py --smoke --out har_sim_out
+  artifacts:
+    when: always
+    paths: [har_sim_out/]
+    expire_in: 7 days
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH
+
+har_sim:eval:
+  extends: .har_sim
+  stage: bench
+  timeout: 60m
+  cache:
+    key:
+      files: [har_sim/eval_sets.json]
+    paths: [.cache/har_sim/]
+  script:
+    - |
+      set +e
+      REQ=""; [ "$HAR_SIM_REQUIRE" = "1" ] && REQ="--require"
+      SIM=$(python har_sim/fetch_eval_set.py sim | tail -1); rs=$?
+      REAL=$(python har_sim/fetch_eval_set.py real | tail -1); rr=$?
+      if [ $rs -eq 1 ] || [ $rr -eq 1 ]; then echo "fetching an evaluation set failed"; exit 1; fi
+      ARGS=""
+      [ $rs -eq 0 ] && ARGS="$ARGS --data $SIM"
+      [ $rr -eq 0 ] && ARGS="$ARGS --real-data $REAL"
+      if [ -z "$ARGS" ]; then
+        echo "no evaluation set uploaded yet (har_sim/eval_sets.json): skipped. See har_sim/README.md."
+        if [ "$HAR_SIM_REQUIRE" = "1" ]; then exit 1; fi
+        exit 77
+      fi
+      python har_sim/eval_har_sim.py $ARGS --gate $REQ --out har_sim_out --workers 2
+  artifacts:
+    when: always
+    paths: [har_sim_out/]
+    reports:
+      metrics: har_sim_out/metrics.txt
+    expire_in: 30 days
+  allow_failure:
+    exit_codes: [77]
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+    - when: manual
+      allow_failure: true

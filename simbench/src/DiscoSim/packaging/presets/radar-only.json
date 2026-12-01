@@ -1,0 +1,62 @@
+{
+ "scope": "radar-only",
+ "description": "smallest build: BGT radars in the lab room, one character; no optical sensors (the window build keeps the 3D view)",
+ "features": [],
+ "window_default": false,
+ "content": {
+  "scenes": [
+   "lab_room"
+  ],
+  "presets": [],
+  "sensors": [
+   "bgt60tr13c_safe",
+   "bgt60tr13c_balanced",
+   "bgt60tr13c_gesture",
+   "bgt60tr13c_live_20hz"
+  ],
+  "characters": [
+   "dad_bod"
+  ]
+ },
+ "exclude": {
+  "always": [
+   "sionna",
+   "mitsuba",
+   "drjit",
+   "tensorflow",
+   "tensorboard",
+   "IPython",
+   "jupyter",
+   "notebook",
+   "pytest",
+   "onnxruntime",
+   "onnx"
+  ],
+  "headless": [
+   "PySide6",
+   "shiboken6",
+   "pyvistaqt",
+   "pyqtgraph",
+   "mediapipe",
+   "pyvista",
+   "vtk",
+   "vtkmodules"
+  ]
+ },
+ "verify": {
+  "preset": "configs/lab_room.yaml",
+  "seconds": 4
+ },
+ "default_config": "configs/lab_room.yaml",
+ "size_budget_mb": {
+  "note": "CPU archive limit = measured 2026-11-18 + 15 %; CUDA builds are not limited",
+  "gui": {
+   "linux": 730,
+   "windows": 520
+  },
+  "headless": {
+   "linux": 460,
+   "windows": 320
+  }
+ }
+}

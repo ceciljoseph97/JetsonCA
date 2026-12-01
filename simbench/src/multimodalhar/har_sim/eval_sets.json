@@ -1,0 +1,21 @@
+{
+ "real": {
+  "kind": "real",
+  "name": "har_real_eval_20261128",
+  "version": "20261128",
+  "file": "har_real_eval_20261128.tar.gz",
+  "sha256": "0de6e63614fff2a2baf83fc64172b36a0696302af1c70c8fe3d7da30043a11cc",
+  "bytes": 998132233,
+  "files": 610,
+  "sessions": [
+   "walking\\gen",
+   "waving\\gen"
+  ],
+  "labels": [
+   "walking",
+   "waving"
+  ],
+  "made": "copied from C:\\CecilPersonal\\Work\\NextCloud\\Gemeinsame Dateien\\forschung\\AI-DISCO\\4_code\\Crossattention\\data",
+  "date": "2026-11-28"
+ }
+}

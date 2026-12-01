@@ -1,0 +1,4 @@
+Local copies made 2026-12-01 17:31 from the PC:
+  DiscoSim: 4b613df Working-tree changes used by the benchmarks (avatar, radar, IFX calibration, presets) [skip ci]
+  multimodalhar: a400e63 reports: Jetson 95.3 ms is a live figure [skip ci]
+  gestureedge: d5d3499 reports: laptop synthetic forward re-measured 30 Nov [skip ci]

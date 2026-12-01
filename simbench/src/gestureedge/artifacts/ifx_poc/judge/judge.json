@@ -1,0 +1,38 @@
+{
+ "classes": [
+  "Push",
+  "SwipeLeft",
+  "SwipeRight",
+  "SwipeUp",
+  "SwipeDown"
+ ],
+ "models": {
+  "cnn": {
+   "val_f1": 0.9688642232721932,
+   "epochs": 14,
+   "real_test_f1": 0.9970048879946415,
+   "sim_test_f1": 0.33051349734276564,
+   "sim_test_per_class": {
+    "Push": 0.22857142857142856,
+    "SwipeLeft": 0.2222222222222222,
+    "SwipeRight": 0.2926829268292683,
+    "SwipeUp": 0.5,
+    "SwipeDown": 0.4090909090909091
+   }
+  },
+  "tcn": {
+   "val_f1": 0.956883987899799,
+   "epochs": 11,
+   "real_test_f1": 0.9282462980495036,
+   "sim_test_f1": 0.27370619423251,
+   "sim_test_per_class": {
+    "Push": 0.2727272727272727,
+    "SwipeLeft": 0.10526315789473684,
+    "SwipeRight": 0.45,
+    "SwipeUp": 0.0,
+    "SwipeDown": 0.5405405405405406
+   }
+  }
+ },
+ "n_train": 2000
+}

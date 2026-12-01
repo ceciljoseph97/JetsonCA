@@ -1,0 +1,26 @@
+file,cmu_id,label,description,frames,frame_time_s,duration_s
+sit_stand_143_18.bvh,143_18,sit_stand,Sit Down And Get Up,753,.0083333,6.3
+drink_13_09.bvh,13_09,drink,drink soda,1103,.0083333,9.2
+sit_stretch_114_16.bvh,114_16,sit_stretch,Sit down and stretch,1730,.0083333,14.4
+pick_up_26_09.bvh,26_09,pick_up,bend; pick up,741,.0083333,6.2
+jog_02_03.bvh,02_03,jog,run/jog,174,.0083333,1.4
+walk_02_01.bvh,02_01,walk,walk,344,.0083333,2.9
+exercise_13_30.bvh,13_30,exercise,jumping jacks; side twists; squats; jog,2466,.0083333,20.5
+walk_07_01.bvh,07_01,walk,walk,317,.0083333,2.6
+walk_slow_07_04.bvh,07_04,walk_slow,slow walk,450,.0083333,3.7
+walk_07_06.bvh,07_06,walk,walk,418,.0083333,3.5
+walk_turn_back_36_03.bvh,36_03,walk_turn_back,walk forward; turn around; walk back,3853,.0083333,32.1
+walk_turn_back_36_02.bvh,36_02,walk_turn_back,walk forward; turn around; walk back,4274,.0083333,35.6
+walk_turn_back_36_09.bvh,36_09,walk_turn_back,walk forward; turn around; walk back,3891,.0083333,32.4
+fall_90_16.bvh,90_16,fall,fall on face,725,.0083333,6.0
+stand_up_111_09.bvh,111_09,stand_up,Get up from chair,786,.0083333,6.5
+wave_113_27.bvh,113_27,wave,Wave,358,.0083333,3.0
+walk_turn_back_47_01.bvh,47_01,walk_turn_back,walk forward; turn around; walk back,1320,.0083333,11.0
+wave_111_37.bvh,111_37,wave,Wave,325,.0083333,2.7
+jog_16_35.bvh,16_35,jog,run/jog,163,.0083333,1.4
+pick_up_carry_69_70.bvh,69_70,pick_up_carry,walk up to object; squat; pick up object; set down in another place.,1045,.0083333,8.7
+walk_turn_back_39_11.bvh,39_11,walk_turn_back,walk forward; turn around; walk back,895,.0083333,7.5
+stumble_walk_104_13.bvh,104_13,stumble_walk,StumbleWalk,551,.0083333,4.6
+walk_turn90_16_17.bvh,16_17,walk_turn90,walk; 90-degree left turn,519,.0083333,4.3
+wave_point_13_26.bvh,13_26,wave_point,direct traffic; wave,3029,.0083333,25.2
+sit_stand_113_15.bvh,113_15,sit_stand,Sit in chair and get up,954,.0083333,7.9

@@ -1,0 +1,60 @@
+{
+ "schema": 1,
+ "sensors": [
+  {
+   "id": "bgt60tr13c_gesture_33hz",
+   "type": "radar",
+   "manufacturer": "Infineon",
+   "model": "BGT60TR13C",
+   "preset": "gesture_33hz",
+   "description": "60 GHz FMCW, 1 TX / 3 RX. Micro-Doppler gesture setting: wide band 58-63.5 GHz (2.7 cm range bins), 64 chirps x 300 us (+-4.1 m/s, 0.13 m/s Doppler bins), 128 samples @ 2.5 MHz (1.7 m), 33 Hz frames - as edge-AI gesture benchmarks",
+   "source": "derived from the SDK 'gesture' sequence (band, ADC); chirp count / repetition / frame rate set for 33 Hz micro-Doppler, not read from the SDK - check against the device configuration before comparing with recordings",
+   "params": {
+    "f0_hz": 58000000000.0,
+    "f1_hz": 63500000000.0,
+    "num_chirps": 64,
+    "chirp_rep_s": 0.0003,
+    "num_samples": 128,
+    "sample_rate_hz": 2500000.0,
+    "frame_rate_hz": 33.0,
+    "num_tx": 1,
+    "rx_layout": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      -0.002467
+     ],
+     [
+      -0.002467,
+      0.0
+     ]
+    ],
+    "tx_power_dbm": 5.0,
+    "nf_db": 28.0,
+    "snr_cap_db": 10.0,
+    "leak_db": -45.0,
+    "fov_deg": 80.0,
+    "beam_exponent": 2.0
+   },
+   "specs": {
+    "fc_ghz": 60.75,
+    "bandwidth_ghz": 5.5,
+    "range_resolution_cm": 2.73,
+    "max_range_m": 1.744,
+    "max_velocity_ms": 4.11,
+    "doppler_resolution_ms": 0.129,
+    "chirps_per_frame": 64,
+    "samples_per_chirp": 128,
+    "adc_rate_mhz": 2.5,
+    "frame_rate_hz": 33.0,
+    "tx_power_dbm": 5.0,
+    "eff_noise_figure_db": 28.0,
+    "fov_deg": 80.0
+   },
+   "notes": "effective noise figure as in the other BGT60 entries (fitted to walking clips)"
+  }
+ ]
+}

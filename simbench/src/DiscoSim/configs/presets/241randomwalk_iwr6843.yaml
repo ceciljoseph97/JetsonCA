@@ -1,0 +1,22 @@
+# DiscoSim preset (Presets tab) - building setup B-PEOPLE (REQUIREMENTS_1): the Raum 241 random-walk scene with a TI IWR6843ISK
+# (people-counting chirp, 3 TX x 4 RX, complex IF) instead of the BGT60 pair. Full range-Doppler (rd), no rd32 (not the HAR contract).
+preset:
+  title: 241RandomWalk IWR6843
+  description: Raum 241 random walk seen by a TI IWR6843ISK (people counting, 60 GHz MIMO) + RGB-D + thermal; CI smoke matrix B-PEOPLE
+environment: raum241_sample
+character: {glb: assets/dad_bod/dad_bod.glb, height_m: 1.75, foot_ik: true}
+out_root: ../Crossattention/data/har_sim
+model_config: configs/model_config.yaml
+sensors:
+  radars:
+    - {sensor: iwr6843isk_people_8m, name: radar1, position: [3.0, 5.95, 0.90], look_at: [3.0, 9.0, 1.0]}
+  camera: {sensor: rgb_webcam_224, position: [3.0, 5.97, 0.95], look_at: [3.0, 9.0, 1.25]}
+  depth: {sensor: depth_rgbd_224, enabled: true}
+  thermal: {sensor: thermal_lwir_160, enabled: true}
+scenario:
+  start: {pos: [3.0, 8.0], heading_deg: -90.0}
+  steps:
+    - {action: wave, loco: walk, x: 2.0, y: 8.3, face_radar: true}
+    - {action: sit_stand, loco: walk, x: 3.0, y: 8.6, face_radar: true}
+    - {action: wave, loco: walk, x: 3.8, y: 8.2, face_radar: true}
+gui: {monitor: rgb, loop: false, zmq_port: 5556, overlay: false, skeleton: false, view_hz: 12}

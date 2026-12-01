@@ -1,0 +1,17 @@
+{
+ "schema": 1,
+ "sensors": [
+  {
+   "id": "bgt60tr13c_example_5hz",
+   "type": "radar",
+   "manufacturer": "Infineon",
+   "model": "BGT60TR13C",
+   "preset": "example_5hz",
+   "description": "Example user entry: the 'safe' chirp at 5 Hz. Copy this file to add your own sensor models / presets.",
+   "source": "user",
+   "params": {"f0_hz": 60250346000.0, "f1_hz": 61249654000.0, "num_chirps": 32, "chirp_rep_s": 0.0005035566,
+              "num_samples": 64, "sample_rate_hz": 1000000.0, "frame_rate_hz": 5.0},
+   "specs": {"fc_ghz": 60.75, "range_resolution_cm": 15.0, "max_range_m": 4.8, "max_velocity_ms": 2.45, "frame_rate_hz": 5.0}
+  }
+ ]
+}

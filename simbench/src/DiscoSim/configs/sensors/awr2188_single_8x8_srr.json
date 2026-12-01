@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "sensors": [
+  {
+   "id": "awr2188_single_8x8_srr",
+   "type": "radar",
+   "manufacturer": "Texas Instruments",
+   "model": "AWR2188",
+   "preset": "single_8x8_srr_speculative",
+   "description": "77 GHz cascade-class device, single-device 8 TX x 8 RX TDM (64 virtual), complex IF. Speculative SRR proxy: 100 MHz/us, 512 samples @ 25 Msps (2.05 GHz, 7.3 cm), Rmax 37.5 m, 64 loops x 8 TX, 20 Hz. Phase 1 synthesises TX1 slots only (SIMO 8 RX).",
+   "source": "device class (<= 4.5 GHz sweep, <= 66.7 Msps, 8 TX / 8 RX per device); default chirp not public - values chosen as a MIMO proxy",
+   "params": {
+    "f0_hz": 77200000000.0,
+    "f1_hz": 79248000000.0,
+    "num_chirps": 64,
+    "chirp_rep_s": 3e-05,
+    "num_samples": 512,
+    "sample_rate_hz": 25000000.0,
+    "frame_rate_hz": 20.0,
+    "num_tx": 8,
+    "rx_layout": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.001947,
+      0.0
+     ],
+     [
+      0.003893,
+      0.0
+     ],
+     [
+      0.00584,
+      0.0
+     ],
+     [
+      0.007787,
+      0.0
+     ],
+     [
+      0.009734,
+      0.0
+     ],
+     [
+      0.01168,
+      0.0
+     ],
+     [
+      0.013627,
+      0.0
+     ]
+    ],
+    "tx_layout": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.015574,
+      0.0
+     ],
+     [
+      0.031147,
+      0.0
+     ],
+     [
+      0.046721,
+      0.0
+     ],
+     [
+      0.062295,
+      0.0
+     ],
+     [
+      0.077868,
+      0.0
+     ],
+     [
+      0.093442,
+      0.0
+     ],
+     [
+      0.109015,
+      0.0
+     ]
+    ],
+    "if_mode": "complex1x",
+    "output_32x32": false,
+    "tx_power_dbm": 13.0,
+    "nf_db": 16.0,
+    "snr_cap_db": 10.0,
+    "leak_db": -40.0,
+    "fov_deg": 120.0,
+    "beam_exponent": 1.5
+   },
+   "published": {},
+   "notes": "speculative: no public default chirp; replace once a board / lua config pins it. Heavy path (8 RX x 512 samples) - keep out of the GUI self-test.",
+   "specs": {
+    "fc_ghz": 78.224,
+    "bandwidth_ghz": 2.048,
+    "range_resolution_cm": 7.319152,
+    "max_range_m": 37.474057,
+    "max_velocity_ms": 3.992174,
+    "doppler_resolution_ms": 0.124755,
+    "chirps_per_frame": 64,
+    "samples_per_chirp": 512,
+    "adc_rate_mhz": 25.0,
+    "frame_rate_hz": 20.0,
+    "tx_power_dbm": 13.0,
+    "eff_noise_figure_db": 16.0,
+    "fov_deg": 120.0
+   }
+  }
+ ]
+}

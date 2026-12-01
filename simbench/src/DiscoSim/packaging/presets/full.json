@@ -1,0 +1,53 @@
+{
+ "scope": "full",
+ "description": "everything: all scenes, presets, sensors and characters; optical sensors; model attachment (HAR sessions)",
+ "features": [
+  "render",
+  "optical",
+  "models",
+  "webcam"
+ ],
+ "window_default": true,
+ "content": {
+  "scenes": "*",
+  "presets": "*",
+  "sensors": "*",
+  "characters": "*"
+ },
+ "exclude": {
+  "always": [
+   "sionna",
+   "mitsuba",
+   "drjit",
+   "tensorflow",
+   "tensorboard",
+   "IPython",
+   "jupyter",
+   "notebook",
+   "pytest"
+  ],
+  "headless": [
+   "PySide6",
+   "shiboken6",
+   "pyvistaqt",
+   "pyqtgraph",
+   "mediapipe"
+  ]
+ },
+ "verify": {
+  "preset": "configs/presets/241randomwalk.yaml",
+  "seconds": 4
+ },
+ "default_config": "configs/simulation_config.yaml",
+ "size_budget_mb": {
+  "note": "CPU archive limit = measured 2026-11-18 + 15 %; CUDA builds are not limited",
+  "gui": {
+   "linux": 790,
+   "windows": 570
+  },
+  "headless": {
+   "linux": 670,
+   "windows": 470
+  }
+ }
+}

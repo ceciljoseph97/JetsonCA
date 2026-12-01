@@ -1,0 +1,302 @@
+{
+ "name": "gesture_table",
+ "description": "Gesture table: 4 x 4 x 2.8 m room, table 0.6 x 1.2 m (top 0.75 m), radar stand 12 cm at the table edge x = 0 (two BGT60TR13C 18 cm apart, looking +x), seated operator at x = 1.0, hand zone 20-60 cm in front of the radars.",
+ "walk_area": {
+  "x": [
+   -0.7,
+   2.7
+  ],
+  "y": [
+   -1.7,
+   1.7
+  ]
+ },
+ "room": {
+  "origin": [
+   -1.0,
+   -2.0
+  ],
+  "size": [
+   4.0,
+   4.0,
+   2.8
+  ],
+  "thickness": {
+   "front": 0.15,
+   "back": 0.15,
+   "left": 0.15,
+   "right": 0.15
+  },
+  "floor_thickness": 0.2,
+  "floor": {
+   "radio": "concrete",
+   "visual": {
+    "texture": "large_grey_tiles",
+    "tile_m": 2.4,
+    "roughness": 0.6,
+    "tint": [
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  "ceiling": {
+   "radio": "ceiling_board",
+   "hide_in_3d": true,
+   "visual": {
+    "color": [
+     0.93,
+     0.93,
+     0.92
+    ],
+    "roughness": 0.95
+   }
+  },
+  "walls": {
+   "front": {
+    "radio": "plasterboard",
+    "hide_in_3d": true,
+    "visual": {
+     "texture": "painted_plaster_wall",
+     "tile_m": 2.5,
+     "roughness": 0.9,
+     "tint": [
+      0.97,
+      0.97,
+      0.96
+     ]
+    }
+   },
+   "back": {
+    "radio": "plasterboard",
+    "visual": {
+     "texture": "painted_plaster_wall",
+     "tile_m": 2.5,
+     "roughness": 0.9,
+     "tint": [
+      0.97,
+      0.97,
+      0.96
+     ]
+    }
+   },
+   "left": {
+    "radio": "plasterboard",
+    "visual": {
+     "texture": "painted_plaster_wall",
+     "tile_m": 2.5,
+     "roughness": 0.9,
+     "tint": [
+      0.97,
+      0.97,
+      0.96
+     ]
+    }
+   },
+   "right": {
+    "radio": "plasterboard",
+    "hide_in_3d": true,
+    "visual": {
+     "texture": "painted_plaster_wall",
+     "tile_m": 2.5,
+     "roughness": 0.9,
+     "tint": [
+      0.97,
+      0.97,
+      0.96
+     ]
+    }
+   }
+  }
+ },
+ "objects": [
+  {
+   "name": "table_top",
+   "type": "box",
+   "lo": [
+    0.0,
+    -0.6,
+    0.71
+   ],
+   "hi": [
+    0.6,
+    0.6,
+    0.75
+   ],
+   "radio": "wood",
+   "visual": {
+    "color": [
+     0.72,
+     0.6,
+     0.46
+    ],
+    "roughness": 0.6
+   }
+  },
+  {
+   "name": "table_leg_0",
+   "type": "box",
+   "lo": [
+    0.009999999999999998,
+    -0.59,
+    0.0
+   ],
+   "hi": [
+    0.05,
+    -0.5499999999999999,
+    0.71
+   ],
+   "radio": "wood",
+   "visual": {
+    "color": [
+     0.72,
+     0.6,
+     0.46
+    ],
+    "roughness": 0.6
+   }
+  },
+  {
+   "name": "table_leg_1",
+   "type": "box",
+   "lo": [
+    0.5499999999999999,
+    -0.59,
+    0.0
+   ],
+   "hi": [
+    0.59,
+    -0.5499999999999999,
+    0.71
+   ],
+   "radio": "wood",
+   "visual": {
+    "color": [
+     0.72,
+     0.6,
+     0.46
+    ],
+    "roughness": 0.6
+   }
+  },
+  {
+   "name": "table_leg_2",
+   "type": "box",
+   "lo": [
+    0.009999999999999998,
+    0.5499999999999999,
+    0.0
+   ],
+   "hi": [
+    0.05,
+    0.59,
+    0.71
+   ],
+   "radio": "wood",
+   "visual": {
+    "color": [
+     0.72,
+     0.6,
+     0.46
+    ],
+    "roughness": 0.6
+   }
+  },
+  {
+   "name": "table_leg_3",
+   "type": "box",
+   "lo": [
+    0.5499999999999999,
+    0.5499999999999999,
+    0.0
+   ],
+   "hi": [
+    0.59,
+    0.59,
+    0.71
+   ],
+   "radio": "wood",
+   "visual": {
+    "color": [
+     0.72,
+     0.6,
+     0.46
+    ],
+    "roughness": 0.6
+   }
+  },
+  {
+   "name": "radar_stand",
+   "type": "box",
+   "lo": [
+    -0.02,
+    -0.16,
+    0.75
+   ],
+   "hi": [
+    0.08,
+    0.16,
+    0.86
+   ],
+   "radio": "wood",
+   "occlude": false,
+   "visual": {
+    "color": [
+     0.25,
+     0.25,
+     0.27
+    ],
+    "roughness": 0.5
+   },
+   "note": "12 cm stand under the two radars (not an occluder: below them)"
+  },
+  {
+   "name": "ceiling_lights",
+   "type": "light_panels",
+   "size": [
+    1.2,
+    0.6
+   ],
+   "z": 2.795,
+   "radio": null,
+   "positions": [
+    [
+     0.5,
+     0.0
+    ],
+    [
+     1.8,
+     0.0
+    ]
+   ],
+   "hide_in_3d": true
+  }
+ ],
+ "props": {
+  "chair": {
+   "asset": "SchoolChair_01",
+   "radio": "wood",
+   "role": "sit",
+   "note": "placed under the seated operator"
+  }
+ },
+ "lights": [
+  [
+   0.5,
+   0.0,
+   2.7
+  ],
+  [
+   1.8,
+   0.0,
+   2.7
+  ]
+ ],
+ "ambient": {
+  "top": 1.0,
+  "horizon": 0.82,
+  "bottom": 0.45,
+  "strength": 1.0
+ }
+}

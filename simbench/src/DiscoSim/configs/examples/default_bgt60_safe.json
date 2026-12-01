@@ -1,0 +1,113 @@
+{
+ "radars": [
+  {
+   "name": "radar1",
+   "model": "BGT60TR13C",
+   "profile": "safe",
+   "f0_hz": 60250346000.0,
+   "f1_hz": 61249654000.0,
+   "num_chirps": 32,
+   "chirp_rep_s": 0.0005035566,
+   "num_samples": 64,
+   "sample_rate_hz": 1000000.0,
+   "frame_rate_hz": 3.0,
+   "num_tx": 1,
+   "rx_layout": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.002467,
+     0.0
+    ],
+    [
+     0.0,
+     0.002467
+    ]
+   ],
+   "tx_power_dbm": 5.0,
+   "nf_db": 28.0,
+   "snr_cap_db": 10.0,
+   "leak_db": -45.0,
+   "fov_deg": 80.0,
+   "beam_exponent": 2.0,
+   "position": [
+    0.0,
+    0.0,
+    0.8
+   ],
+   "look_at": [
+    3.0,
+    0.15,
+    1.05
+   ],
+   "output_32x32": true
+  },
+  {
+   "name": "radar2",
+   "model": "BGT60TR13C",
+   "profile": "safe",
+   "f0_hz": 60250346000.0,
+   "f1_hz": 61249654000.0,
+   "num_chirps": 32,
+   "chirp_rep_s": 0.0005035566,
+   "num_samples": 64,
+   "sample_rate_hz": 1000000.0,
+   "frame_rate_hz": 3.0,
+   "num_tx": 1,
+   "rx_layout": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.002467,
+     0.0
+    ],
+    [
+     0.0,
+     0.002467
+    ]
+   ],
+   "tx_power_dbm": 5.0,
+   "nf_db": 28.0,
+   "snr_cap_db": 10.0,
+   "leak_db": -45.0,
+   "fov_deg": 80.0,
+   "beam_exponent": 2.0,
+   "position": [
+    0.35,
+    -1.9,
+    0.9
+   ],
+   "look_at": [
+    2.6,
+    0.15,
+    1.0
+   ],
+   "output_32x32": true
+  }
+ ],
+ "camera": {
+  "name": "camera_rgb",
+  "width": 224,
+  "height": 224,
+  "hfov_deg": 64.0,
+  "fps": 7.4,
+  "position": [
+   0.0,
+   0.06,
+   0.86
+  ],
+  "look_at": [
+   3.0,
+   0.1,
+   1.65
+  ]
+ },
+ "scene_dir": "scenes/lab_walk_char",
+ "character_glb": "assets/dad_bod/dad_bod.glb",
+ "character_height_m": 1.75,
+ "out_root": "../data/har_sim"
+}

@@ -1,0 +1,13 @@
+{
+ "id": "metal_office_desk",
+ "type": "model",
+ "name": "Metal Office Desk",
+ "license": "CC0 1.0 (public domain)",
+ "source": "https://polyhaven.com/a/metal_office_desk",
+ "authors": {
+  "Ulan Cabanilla": "All"
+ },
+ "files": {
+  "gltf": "metal_office_desk_1k.gltf"
+ }
+}

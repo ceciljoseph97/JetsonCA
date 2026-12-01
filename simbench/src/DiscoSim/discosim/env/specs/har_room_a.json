@@ -1,0 +1,229 @@
+{
+ "name": "har_room_a",
+ "description": "HAR variety room A: small office, couch and shelf along the walls (tools/make_har_rooms.py)",
+ "walk_area": {
+  "x": [
+   -0.3,
+   4.55
+  ],
+  "y": [
+   -1.9,
+   1.9
+  ]
+ },
+ "room": {
+  "origin": [
+   -0.45,
+   -2.3
+  ],
+  "size": [
+   5.4,
+   4.6,
+   2.8
+  ],
+  "thickness": {
+   "front": 0.15,
+   "back": 0.2,
+   "left": 0.15,
+   "right": 0.15
+  },
+  "floor_thickness": 0.2,
+  "floor": {
+   "radio": "concrete",
+   "visual": {
+    "texture": "concrete_floor_painted",
+    "tile_m": 2.4,
+    "roughness": 0.6,
+    "tint": [
+     0.92,
+     0.9,
+     0.86
+    ]
+   }
+  },
+  "ceiling": {
+   "radio": "ceiling_board",
+   "hide_in_3d": true,
+   "visual": {
+    "color": [
+     0.93,
+     0.93,
+     0.92
+    ],
+    "roughness": 0.95
+   }
+  },
+  "walls": {
+   "front": {
+    "radio": "plasterboard",
+    "hide_in_3d": true,
+    "visual": {
+     "texture": "painted_plaster_wall",
+     "tile_m": 2.5,
+     "roughness": 0.9,
+     "tint": [
+      0.93,
+      0.86,
+      0.76
+     ]
+    }
+   },
+   "back": {
+    "radio": "concrete",
+    "visual": {
+     "texture": "painted_plaster_wall",
+     "tile_m": 2.5,
+     "roughness": 0.9,
+     "tint": [
+      0.93,
+      0.86,
+      0.76
+     ]
+    }
+   },
+   "left": {
+    "radio": "plasterboard",
+    "hide_in_3d": true,
+    "visual": {
+     "texture": "painted_plaster_wall",
+     "tile_m": 2.5,
+     "roughness": 0.9,
+     "tint": [
+      0.93,
+      0.86,
+      0.76
+     ]
+    }
+   },
+   "right": {
+    "radio": "concrete",
+    "hide_in_3d": true,
+    "visual": {
+     "texture": "painted_plaster_wall",
+     "tile_m": 2.5,
+     "roughness": 0.9,
+     "tint": [
+      0.93,
+      0.86,
+      0.76
+     ]
+    }
+   }
+  }
+ },
+ "objects": [
+  {
+   "name": "sensor_table",
+   "type": "model",
+   "asset": "small_wooden_table_01",
+   "position": [
+    -0.15,
+    0.0
+   ],
+   "yaw_deg": 90,
+   "target_height_m": 0.72,
+   "radio": "wood",
+   "note": "turned 90 deg and moved back: inside the room (was through wall_front) and its top no longer fills the bottom of the camera / depth view (sensors sit at the front edge, as in the recording rig)"
+  },
+  {
+   "name": "ceiling_lights",
+   "type": "light_panels",
+   "size": [
+    1.2,
+    0.6
+   ],
+   "z": 2.795,
+   "radio": null,
+   "positions": [
+    [
+     1.2,
+     -1.0
+    ],
+    [
+     1.2,
+     1.0
+    ],
+    [
+     3.2,
+     -1.0
+    ],
+    [
+     3.2,
+     1.0
+    ]
+   ],
+   "hide_in_3d": true
+  },
+  {
+   "name": "couch",
+   "type": "model",
+   "asset": "assets/props/couch_3seat.glb",
+   "radio": "wood",
+   "position": [
+    2.6,
+    -1.8
+   ],
+   "yaw_deg": 0
+  },
+  {
+   "name": "shelf",
+   "type": "model",
+   "asset": "steel_frame_shelves_01",
+   "radio": "metal",
+   "target_height_m": 1.9,
+   "position": [
+    4.6,
+    1.75
+   ],
+   "yaw_deg": 0
+  },
+  {
+   "name": "side_table",
+   "type": "model",
+   "asset": "small_wooden_table_01",
+   "radio": "wood",
+   "target_height_m": 0.72,
+   "position": [
+    1.6,
+    1.85
+   ],
+   "yaw_deg": 0
+  }
+ ],
+ "props": {
+  "chair": {
+   "asset": "SchoolChair_01",
+   "radio": "wood",
+   "role": "sit",
+   "note": "placed under sit_stand / sit_stretch / stand_up, facing the body"
+  }
+ },
+ "lights": [
+  [
+   1.2,
+   -1.0,
+   2.7
+  ],
+  [
+   1.2,
+   1.0,
+   2.7
+  ],
+  [
+   3.2,
+   -1.0,
+   2.7
+  ],
+  [
+   3.2,
+   1.0,
+   2.7
+  ]
+ ],
+ "ambient": {
+  "top": 1.0,
+  "horizon": 0.75,
+  "bottom": 0.45,
+  "strength": 0.8
+ }
+}

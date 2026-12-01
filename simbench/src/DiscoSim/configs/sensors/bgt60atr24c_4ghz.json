@@ -1,0 +1,77 @@
+{
+ "schema": 1,
+ "sensors": [
+  {
+   "id": "bgt60atr24c_4ghz",
+   "type": "radar",
+   "manufacturer": "Infineon",
+   "model": "BGT60ATR24C",
+   "preset": "4ghz_speculative",
+   "description": "60 GHz FMCW, 2 TX / 4 RX (TDM), real IF like the BGT60TR13C. Speculative 4 GHz research chirp: 59.25-63.25 GHz (3.7 cm), 256 samples @ 4 Msps (Rmax 4.8 m), 64 chirps per TX, 10 Hz. Not read from the SDK.",
+   "source": "Infineon BGT60ATR24C product brief class (58-63.5 GHz, 2 TX / 4 RX, <= 4 Msps ADC); chirp values chosen, not measured",
+   "params": {
+    "f0_hz": 59250000000.0,
+    "f1_hz": 63250000000.0,
+    "num_chirps": 64,
+    "chirp_rep_s": 0.0001,
+    "num_samples": 256,
+    "sample_rate_hz": 4000000.0,
+    "frame_rate_hz": 10.0,
+    "num_tx": 2,
+    "rx_layout": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.002447,
+      0.0
+     ],
+     [
+      0.0,
+      0.002447
+     ],
+     [
+      0.002447,
+      0.002447
+     ]
+    ],
+    "tx_layout": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.004895,
+      0.0
+     ]
+    ],
+    "if_mode": "real",
+    "output_32x32": false,
+    "tx_power_dbm": 5.0,
+    "nf_db": 28.0,
+    "snr_cap_db": 10.0,
+    "leak_db": -45.0,
+    "fov_deg": 80.0,
+    "beam_exponent": 2.0
+   },
+   "published": {},
+   "notes": "speculative until an SDK capture pins the sequence; RX 2 x 2 layout assumed; no rd32 (4 RX, not the HAR contract)",
+   "specs": {
+    "fc_ghz": 61.25,
+    "bandwidth_ghz": 4.0,
+    "range_resolution_cm": 3.747406,
+    "max_range_m": 4.796679,
+    "max_velocity_ms": 6.118213,
+    "doppler_resolution_ms": 0.191194,
+    "chirps_per_frame": 64,
+    "samples_per_chirp": 256,
+    "adc_rate_mhz": 4.0,
+    "frame_rate_hz": 10.0,
+    "tx_power_dbm": 5.0,
+    "eff_noise_figure_db": 28.0,
+    "fov_deg": 80.0
+   }
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+# DiscoSim dependencies live in pyproject.toml (extras = build options). This file is a pip shortcut for the full
+# desktop install (GUI + model sessions, CUDA torch). Preferred: scripts/dev/bootstrap.ps1 / .sh (uv).
+#   pip install -r requirements.txt                      (from the repository root)
+--extra-index-url https://download.pytorch.org/whl/cu124
+-e .[gui,har]

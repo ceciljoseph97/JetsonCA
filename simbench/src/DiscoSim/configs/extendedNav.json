@@ -1,0 +1,449 @@
+{
+ "name": "extendedNav",
+ "description": "Raum 241 sample: 7.5 x 17 m, 4 m high. Three 6 m wide rooms along y: bottom y 0..5 (table + chair at the outer wall), main y 5..12 (table sensor assembly at the partition wall, avatar start, chair), top y 12..17 (table + chair at the outer wall); a cupboard in every room; hallway x 6..7.5. Each room has a 0.9 m door into the hallway (x = 6, middle of the room); entrance door in the bottom room's outer wall (y = 0).",
+ "walk_area": {
+  "x": [
+   0.3,
+   7.2
+  ],
+  "y": [
+   0.3,
+   16.7
+  ]
+ },
+ "room": {
+  "origin": [
+   0.0,
+   0.0
+  ],
+  "size": [
+   7.5,
+   17.0,
+   4.0
+  ],
+  "thickness": {
+   "front": 0.15,
+   "back": 0.15,
+   "left": 0.15,
+   "right": 0.15
+  },
+  "floor_thickness": 0.2,
+  "floor": {
+   "radio": "concrete",
+   "visual": {
+    "texture": "large_grey_tiles",
+    "tile_m": 2.4,
+    "roughness": 0.6,
+    "tint": [
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  "ceiling": {
+   "radio": "ceiling_board",
+   "hide_in_3d": true,
+   "visual": {
+    "color": [
+     0.93,
+     0.93,
+     0.92
+    ],
+    "roughness": 0.95
+   }
+  },
+  "walls": {
+   "front": {
+    "radio": "concrete",
+    "hide_in_3d": true,
+    "visual": {
+     "texture": "painted_plaster_wall",
+     "tile_m": 2.5,
+     "roughness": 0.9,
+     "tint": [
+      0.97,
+      0.97,
+      0.96
+     ]
+    }
+   },
+   "back": {
+    "radio": "concrete",
+    "visual": {
+     "texture": "painted_plaster_wall",
+     "tile_m": 2.5,
+     "roughness": 0.9,
+     "tint": [
+      0.97,
+      0.97,
+      0.96
+     ]
+    }
+   },
+   "left": {
+    "radio": "concrete",
+    "visual": {
+     "texture": "painted_plaster_wall",
+     "tile_m": 2.5,
+     "roughness": 0.9,
+     "tint": [
+      0.97,
+      0.97,
+      0.96
+     ]
+    }
+   },
+   "right": {
+    "radio": "concrete",
+    "hide_in_3d": true,
+    "visual": {
+     "texture": "painted_plaster_wall",
+     "tile_m": 2.5,
+     "roughness": 0.9,
+     "tint": [
+      0.97,
+      0.97,
+      0.96
+     ]
+    },
+    "doors": [
+     {
+      "offset": 5.55,
+      "width": 0.9,
+      "height": 2.1,
+      "open_deg": 0.0,
+      "hinge": "start",
+      "swing": 1,
+      "name": "door_entrance"
+     }
+    ]
+   }
+  }
+ },
+ "objects": [
+  {
+   "name": "hallway_wall",
+   "type": "wall",
+   "start": [
+    6.0,
+    0.0
+   ],
+   "end": [
+    6.0,
+    17.0
+   ],
+   "height": 4.0,
+   "thickness": 0.12,
+   "radio": "plasterboard",
+   "visual": {
+    "texture": "painted_plaster_wall",
+    "tile_m": 2.5,
+    "roughness": 0.9,
+    "tint": [
+     0.95,
+     0.95,
+     0.93
+    ]
+   },
+   "doors": [
+    {
+     "offset": 2.5,
+     "width": 0.9,
+     "height": 2.1,
+     "open_deg": 90.0,
+     "hinge": "start",
+     "swing": 1,
+     "name": "door_bottom_room"
+    },
+    {
+     "offset": 8.5,
+     "width": 0.9,
+     "height": 2.1,
+     "open_deg": 90.0,
+     "hinge": "start",
+     "swing": 1,
+     "name": "door_main_room"
+    },
+    {
+     "offset": 14.5,
+     "width": 0.9,
+     "height": 2.1,
+     "open_deg": 90.0,
+     "hinge": "start",
+     "swing": 1,
+     "name": "door_top_room"
+    }
+   ]
+  },
+  {
+   "name": "partition_bottom_main",
+   "type": "wall",
+   "start": [
+    0.0,
+    5.0
+   ],
+   "end": [
+    5.94,
+    5.0
+   ],
+   "height": 4.0,
+   "thickness": 0.12,
+   "radio": "plasterboard",
+   "visual": {
+    "texture": "painted_plaster_wall",
+    "tile_m": 2.5,
+    "roughness": 0.9,
+    "tint": [
+     0.95,
+     0.95,
+     0.93
+    ]
+   }
+  },
+  {
+   "name": "partition_main_top",
+   "type": "wall",
+   "start": [
+    0.0,
+    12.0
+   ],
+   "end": [
+    5.94,
+    12.0
+   ],
+   "height": 4.0,
+   "thickness": 0.12,
+   "radio": "plasterboard",
+   "visual": {
+    "texture": "painted_plaster_wall",
+    "tile_m": 2.5,
+    "roughness": 0.9,
+    "tint": [
+     0.95,
+     0.95,
+     0.93
+    ]
+   }
+  },
+  {
+   "name": "main_table_sensor_assembly",
+   "type": "model",
+   "asset": "metal_office_desk",
+   "position": [
+    3.0,
+    5.55
+   ],
+   "yaw_deg": 0,
+   "target_height_m": 0.75,
+   "radio": "metal",
+   "note": "against the partition wall; radars + camera on its +y edge facing the room"
+  },
+  {
+   "name": "main_chair",
+   "type": "model",
+   "asset": "SchoolChair_01",
+   "position": [
+    3.0,
+    9.2
+   ],
+   "yaw_deg": 270,
+   "target_height_m": 0.85,
+   "radio": "wood"
+  },
+  {
+   "name": "cupboard_main_room",
+   "type": "box",
+   "lo": [
+    5.0,
+    10.59,
+    0.0
+   ],
+   "hi": [
+    5.6,
+    11.79,
+    2.5
+   ],
+   "radio": "wood",
+   "visual": {
+    "color": [
+     0.94,
+     0.94,
+     0.93
+    ],
+    "roughness": 0.4
+   },
+   "note": "cupboard 0.6 x 1.2 x 2.5 m at (5.3, 11.19)"
+  },
+  {
+   "name": "bottom_table",
+   "type": "model",
+   "asset": "small_wooden_table_01",
+   "position": [
+    1.5,
+    0.38
+   ],
+   "yaw_deg": 0,
+   "target_height_m": 0.75,
+   "radio": "wood"
+  },
+  {
+   "name": "bottom_chair",
+   "type": "model",
+   "asset": "SchoolChair_01",
+   "position": [
+    1.5,
+    1.05
+   ],
+   "yaw_deg": 270,
+   "target_height_m": 0.85,
+   "radio": "wood"
+  },
+  {
+   "name": "cupboard_bottom_room",
+   "type": "box",
+   "lo": [
+    0.06,
+    3.5900000000000003,
+    0.0
+   ],
+   "hi": [
+    0.6599999999999999,
+    4.79,
+    2.5
+   ],
+   "radio": "wood",
+   "visual": {
+    "color": [
+     0.94,
+     0.94,
+     0.93
+    ],
+    "roughness": 0.4
+   },
+   "note": "cupboard 0.6 x 1.2 x 2.5 m at (0.36, 4.19)"
+  },
+  {
+   "name": "top_table",
+   "type": "model",
+   "asset": "small_wooden_table_01",
+   "position": [
+    1.5,
+    16.62
+   ],
+   "yaw_deg": 0,
+   "target_height_m": 0.75,
+   "radio": "wood"
+  },
+  {
+   "name": "top_chair",
+   "type": "model",
+   "asset": "SchoolChair_01",
+   "position": [
+    1.5,
+    15.95
+   ],
+   "yaw_deg": 90,
+   "target_height_m": 0.85,
+   "radio": "wood"
+  },
+  {
+   "name": "cupboard_top_room",
+   "type": "box",
+   "lo": [
+    5.0,
+    15.6,
+    0.0
+   ],
+   "hi": [
+    5.6,
+    16.8,
+    2.5
+   ],
+   "radio": "wood",
+   "visual": {
+    "color": [
+     0.94,
+     0.94,
+     0.93
+    ],
+    "roughness": 0.4
+   },
+   "note": "cupboard 0.6 x 1.2 x 2.5 m at (5.3, 16.2)"
+  },
+  {
+   "name": "ceiling_lights",
+   "type": "light_panels",
+   "size": [
+    1.2,
+    0.6
+   ],
+   "z": 3.995,
+   "radio": null,
+   "positions": [
+    [
+     3.0,
+     2.5
+    ],
+    [
+     3.0,
+     8.5
+    ],
+    [
+     3.0,
+     14.5
+    ],
+    [
+     6.75,
+     4.25
+    ],
+    [
+     6.75,
+     12.75
+    ]
+   ],
+   "hide_in_3d": true
+  }
+ ],
+ "props": {
+  "chair": {
+   "asset": "SchoolChair_01",
+   "radio": "wood",
+   "role": "sit",
+   "note": "placed under sit_stand / sit_stretch / stand_up, facing the body"
+  }
+ },
+ "lights": [
+  [
+   3.0,
+   2.5,
+   3.9
+  ],
+  [
+   3.0,
+   8.5,
+   3.9
+  ],
+  [
+   3.0,
+   14.5,
+   3.9
+  ],
+  [
+   6.75,
+   4.25,
+   3.9
+  ],
+  [
+   6.75,
+   12.75,
+   3.9
+  ]
+ ],
+ "ambient": {
+  "top": 1.0,
+  "horizon": 0.82,
+  "bottom": 0.45,
+  "strength": 1.0
+ }
+}

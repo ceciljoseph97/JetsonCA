@@ -1,0 +1,20 @@
+{
+ "id": "ceiling_interior",
+ "type": "texture",
+ "name": "Ceiling Interior",
+ "license": "CC0 1.0 (public domain)",
+ "source": "https://polyhaven.com/a/ceiling_interior",
+ "authors": {
+  "Dimitrios Savva": "All"
+ },
+ "dimensions_mm": [
+  2000,
+  2000
+ ],
+ "files": {
+  "diff": "ceiling_interior_diff_1k.jpg",
+  "nor_gl": "ceiling_interior_nor_gl_1k.jpg",
+  "rough": "ceiling_interior_rough_1k.jpg",
+  "arm": "ceiling_interior_arm_1k.jpg"
+ }
+}

@@ -1,0 +1,3 @@
+# Release bundle build (scripts/release/build_release.py): full desktop set + PyInstaller, CPU torch. Defined in pyproject.toml.
+--extra-index-url https://download.pytorch.org/whl/cpu
+-e .[gui,har,release]

@@ -1,0 +1,300 @@
+{
+ "schema": 1,
+ "description": "DiscoSim sensor knowledge base. One entry = one sensor model + preset. 'params' are the simulator config fields (RadarConfig / CameraConfig / DepthConfig / ThermalConfig); 'specs' are derived / datasheet-level values, checked against params by discosim/tests. Extra entries: drop JSON files with the same schema into configs/sensors/.",
+ "sensors": [
+  {
+   "id": "bgt60tr13c_safe",
+   "type": "radar",
+   "manufacturer": "Infineon",
+   "model": "BGT60TR13C",
+   "preset": "safe",
+   "description": "60 GHz FMCW, 1 TX / 3 RX (L-shaped, lambda/2: RX2 below, RX3 left of RX1, measured). default; matches the recorded AI-DISCO walking / HAR data (3 Hz)",
+   "source": "Infineon Radar SDK (ifxradarsdk DeviceFmcw.sequence_from_metrics), exact chirp sequence, read 2026-11-04",
+   "params": {
+    "f0_hz": 60250346000.0,
+    "f1_hz": 61249654000.0,
+    "num_chirps": 32,
+    "chirp_rep_s": 0.0005035566,
+    "num_samples": 64,
+    "sample_rate_hz": 1000000.0,
+    "frame_rate_hz": 3.0,
+    "num_tx": 1,
+    "rx_layout": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      -0.002467
+     ],
+     [
+      -0.002467,
+      0.0
+     ]
+    ],
+    "tx_power_dbm": 5.0,
+    "nf_db": 28.0,
+    "snr_cap_db": 10.0,
+    "leak_db": -45.0,
+    "fov_deg": 80.0,
+    "beam_exponent": 2.0
+   },
+   "specs": {
+    "fc_ghz": 60.75,
+    "bandwidth_ghz": 0.9993,
+    "range_resolution_cm": 15.0,
+    "max_range_m": 4.8,
+    "max_velocity_ms": 2.45,
+    "doppler_resolution_ms": 0.1531,
+    "chirps_per_frame": 32,
+    "samples_per_chirp": 64,
+    "adc_rate_mhz": 1.0,
+    "frame_rate_hz": 3.0,
+    "tx_power_dbm": 5.0,
+    "eff_noise_figure_db": 28.0,
+    "fov_deg": 80.0
+   },
+   "notes": "eff_noise_figure_db is an effective value fitted to the noise floor of real BGT60 walking clips (data/walking), not the datasheet NF."
+  },
+  {
+   "id": "bgt60tr13c_balanced",
+   "type": "radar",
+   "manufacturer": "Infineon",
+   "model": "BGT60TR13C",
+   "preset": "balanced",
+   "description": "60 GHz FMCW, 1 TX / 3 RX (L-shaped, lambda/2: RX2 below, RX3 left of RX1, measured). 64 chirps, 5 Hz",
+   "source": "Infineon Radar SDK (ifxradarsdk DeviceFmcw.sequence_from_metrics), exact chirp sequence, read 2026-11-04",
+   "params": {
+    "f0_hz": 60000519000.0,
+    "f1_hz": 61499481000.0,
+    "num_chirps": 64,
+    "chirp_rep_s": 0.0004934855,
+    "num_samples": 64,
+    "sample_rate_hz": 1000000.0,
+    "frame_rate_hz": 5.0,
+    "num_tx": 1,
+    "rx_layout": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      -0.002467
+     ],
+     [
+      -0.002467,
+      0.0
+     ]
+    ],
+    "tx_power_dbm": 5.0,
+    "nf_db": 28.0,
+    "snr_cap_db": 10.0,
+    "leak_db": -45.0,
+    "fov_deg": 80.0,
+    "beam_exponent": 2.0
+   },
+   "specs": {
+    "fc_ghz": 60.75,
+    "bandwidth_ghz": 1.499,
+    "range_resolution_cm": 10.0,
+    "max_range_m": 3.2,
+    "max_velocity_ms": 2.5,
+    "doppler_resolution_ms": 0.0781,
+    "chirps_per_frame": 64,
+    "samples_per_chirp": 64,
+    "adc_rate_mhz": 1.0,
+    "frame_rate_hz": 5.0,
+    "tx_power_dbm": 5.0,
+    "eff_noise_figure_db": 28.0,
+    "fov_deg": 80.0
+   },
+   "notes": "eff_noise_figure_db is an effective value fitted to the noise floor of real BGT60 walking clips (data/walking), not the datasheet NF."
+  },
+  {
+   "id": "bgt60tr13c_gesture",
+   "type": "radar",
+   "manufacturer": "Infineon",
+   "model": "BGT60TR13C",
+   "preset": "gesture",
+   "description": "60 GHz FMCW, 1 TX / 3 RX (L-shaped, lambda/2: RX2 below, RX3 left of RX1, measured). wide band 58-63.5 GHz (SDK asks 57.75-63.75, device clamps), 256 chirps, 128 samples",
+   "source": "Infineon Radar SDK (ifxradarsdk DeviceFmcw.sequence_from_metrics), exact chirp sequence, read 2026-11-04",
+   "params": {
+    "f0_hz": 58000000000.0,
+    "f1_hz": 63500000000.0,
+    "num_chirps": 256,
+    "chirp_rep_s": 0.0004112379,
+    "num_samples": 128,
+    "sample_rate_hz": 2500000.0,
+    "frame_rate_hz": 5.0,
+    "num_tx": 1,
+    "rx_layout": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      -0.002467
+     ],
+     [
+      -0.002467,
+      0.0
+     ]
+    ],
+    "tx_power_dbm": 5.0,
+    "nf_db": 28.0,
+    "snr_cap_db": 10.0,
+    "leak_db": -45.0,
+    "fov_deg": 80.0,
+    "beam_exponent": 2.0
+   },
+   "specs": {
+    "fc_ghz": 60.75,
+    "bandwidth_ghz": 5.5,
+    "range_resolution_cm": 2.73,
+    "max_range_m": 1.744,
+    "max_velocity_ms": 3.0,
+    "doppler_resolution_ms": 0.0234,
+    "chirps_per_frame": 256,
+    "samples_per_chirp": 128,
+    "adc_rate_mhz": 2.5,
+    "frame_rate_hz": 5.0,
+    "tx_power_dbm": 5.0,
+    "eff_noise_figure_db": 28.0,
+    "fov_deg": 80.0
+   },
+   "notes": "eff_noise_figure_db is an effective value fitted to the noise floor of real BGT60 walking clips (data/walking), not the datasheet NF."
+  },
+  {
+   "id": "bgt60tr13c_live_20hz",
+   "type": "radar",
+   "manufacturer": "Infineon",
+   "model": "BGT60TR13C",
+   "preset": "live_20hz",
+   "description": "60 GHz FMCW, 1 TX / 3 RX (L-shaped, lambda/2: RX2 below, RX3 left of RX1, measured). same chirp as safe at 20 Hz for live demos",
+   "source": "Infineon Radar SDK (ifxradarsdk DeviceFmcw.sequence_from_metrics), exact chirp sequence, read 2026-11-04",
+   "params": {
+    "f0_hz": 60250346000.0,
+    "f1_hz": 61249654000.0,
+    "num_chirps": 32,
+    "chirp_rep_s": 0.0005035566,
+    "num_samples": 64,
+    "sample_rate_hz": 1000000.0,
+    "frame_rate_hz": 20.0,
+    "num_tx": 1,
+    "rx_layout": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      -0.002467
+     ],
+     [
+      -0.002467,
+      0.0
+     ]
+    ],
+    "tx_power_dbm": 5.0,
+    "nf_db": 28.0,
+    "snr_cap_db": 10.0,
+    "leak_db": -45.0,
+    "fov_deg": 80.0,
+    "beam_exponent": 2.0
+   },
+   "specs": {
+    "fc_ghz": 60.75,
+    "bandwidth_ghz": 0.9993,
+    "range_resolution_cm": 15.0,
+    "max_range_m": 4.8,
+    "max_velocity_ms": 2.45,
+    "doppler_resolution_ms": 0.1531,
+    "chirps_per_frame": 32,
+    "samples_per_chirp": 64,
+    "adc_rate_mhz": 1.0,
+    "frame_rate_hz": 20.0,
+    "tx_power_dbm": 5.0,
+    "eff_noise_figure_db": 28.0,
+    "fov_deg": 80.0
+   },
+   "notes": "eff_noise_figure_db is an effective value fitted to the noise floor of real BGT60 walking clips (data/walking), not the datasheet NF."
+  },
+  {
+   "id": "rgb_webcam_224",
+   "type": "camera",
+   "manufacturer": "generic",
+   "model": "USB webcam (AI-DISCO recording rig)",
+   "preset": "224px",
+   "description": "Pinhole RGB camera as used for the recorded multimodal data (224x224 crop, 7.4 fps).",
+   "source": "AI-DISCO recording setup",
+   "params": {
+    "width": 224,
+    "height": 224,
+    "hfov_deg": 64.0,
+    "fps": 7.4
+   },
+   "specs": {
+    "resolution": [
+     224,
+     224
+    ],
+    "hfov_deg": 64.0,
+    "fps": 7.4
+   }
+  },
+  {
+   "id": "depth_rgbd_224",
+   "type": "depth",
+   "manufacturer": "generic",
+   "model": "RGB-D (ToF / structured light like)",
+   "preset": "224px",
+   "description": "Z-depth in metres, 16-bit mm on export; noise sigma = k z^2; pose follows camera_rgb unless set.",
+   "source": "DiscoSim default",
+   "params": {
+    "width": 224,
+    "height": 224,
+    "hfov_deg": 64.0,
+    "max_range_m": 8.0,
+    "noise_k": 0.0015
+   },
+   "specs": {
+    "resolution": [
+     224,
+     224
+    ],
+    "hfov_deg": 64.0,
+    "max_range_m": 8.0
+   }
+  },
+  {
+   "id": "thermal_lwir_160",
+   "type": "thermal",
+   "manufacturer": "generic",
+   "model": "LWIR microbolometer (radiometric)",
+   "preset": "160x120",
+   "description": "Radiometric thermal image in deg C (per-object temperatures, body regions), optics blur + NETD noise.",
+   "source": "DiscoSim default",
+   "params": {
+    "width": 160,
+    "height": 120,
+    "hfov_deg": 57.0,
+    "netd_k": 0.05,
+    "blur_px": 0.8,
+    "t_min_c": 15.0,
+    "t_max_c": 40.0,
+    "ambient_c": 21.0
+   },
+   "specs": {
+    "resolution": [
+     160,
+     120
+    ],
+    "hfov_deg": 57.0,
+    "netd_k": 0.05
+   }
+  }
+ ]
+}

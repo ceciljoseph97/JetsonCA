@@ -1,0 +1,13 @@
+{
+ "id": "steel_frame_shelves_01",
+ "type": "model",
+ "name": "Steel Frame Shelves 01",
+ "license": "CC0 1.0 (public domain)",
+ "source": "https://polyhaven.com/a/steel_frame_shelves_01",
+ "authors": {
+  "James Ray Cock": "All"
+ },
+ "files": {
+  "gltf": "steel_frame_shelves_01_1k.gltf"
+ }
+}

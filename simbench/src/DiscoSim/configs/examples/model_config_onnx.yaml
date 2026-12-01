@@ -1,0 +1,31 @@
+# onnx export of crossattention_multimodal_real (python -m discosim.tools.export_har_model); same inputs / labels as configs/model_config.yaml
+name: crossattention_multimodal_real_onnx
+framework: onnx
+model_path: models\pretrained\crossattention_multimodal_real.onnx
+device: cuda
+window: 30
+inference_every: 1
+loop_refill: false
+trigger: radar1
+output_classes:
+- snapping
+- walking
+- waving
+inputs:
+- name: radar
+  kind: rd32
+  source: radar1
+- name: camera
+  kind: rgb
+  source: camera_rgb
+  normalize: minus1_1
+  size: 112
+label_map:
+  walk: walking
+  walk_slow: walking
+  walk_turn_back: walking
+  walk_turn90: walking
+  stumble_walk: walking
+  jog: walking
+  wave: waving
+  wave_point: waving

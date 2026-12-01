@@ -1,0 +1,15 @@
+{
+ "camera": 0,
+ "mirror": true,
+ "hold_s": 0.35,
+ "cooldown_s": 1.2,
+ "turn_gain": 1.6,
+ "map": {
+  "fist": "sit",
+  "open_palm": "stand",
+  "point": "walk",
+  "victory": "wave",
+  "thumb_up": "interact",
+  "rock": "drink"
+ }
+}

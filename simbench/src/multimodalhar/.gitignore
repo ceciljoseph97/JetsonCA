@@ -1,0 +1,33 @@
+__pycache__/
+*.py[cod]
+sim_bench_out/
+build/
+dist/
+*.spec
+recordings/
+data/
+third_party/
+*.deb
+# only the two HAR checkpoints the CI bench uses are tracked
+artifacts/*
+!artifacts/walking_bg_audio_v1/
+!artifacts/walking_bg_audio_v1_A/
+artifacts/walking_bg_audio_v1/*
+artifacts/walking_bg_audio_v1_A/*
+!artifacts/walking_bg_audio_v1/best_multimodal_crossattention.pt
+!artifacts/walking_bg_audio_v1/*.json
+!artifacts/walking_bg_audio_v1_A/best_multimodal_crossattention.pt
+!artifacts/walking_bg_audio_v1_A/*.json
+# simulated-HAR model (har_sim/README.md): both checkpoints + reports
+!artifacts/har_sim_v3_Cdet_s2/
+artifacts/har_sim_v3_Cdet_s2/*
+!artifacts/har_sim_v3_Cdet_s2/*.pt
+!artifacts/har_sim_v3_Cdet_s2/*.json
+.vscode/
+.idea/
+.cache/
+.venv/
+# simulated-HAR evaluation: fetched sets, packed sets, reports
+dist-har/
+har_sim_out/
+sim_bench_out*/

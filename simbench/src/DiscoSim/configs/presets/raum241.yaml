@@ -1,0 +1,106 @@
+# DiscoSim preset (Presets tab). Load: Presets > Raum 241, or python main.py --config configs/presets/raum241.yaml
+preset:
+  title: Raum 241
+  description: 'HAR demo in the Raum 241 sample: three rooms + hallway, sensor table (2 x BGT60TR13C safe + RGB-D + thermal) against the main
+    room''s partition. The person walks and performs wave, pick up, drink, sit-stand and wave / point in front of the sensors (46 s, every step
+    inside the camera view, path planned around furniture).'
+environment: raum241_sample
+character:
+  glb: assets/dad_bod/dad_bod.glb
+  height_m: 1.75
+  foot_ik: true
+out_root: ../Crossattention/data/har_sim
+model_config: configs/model_config.yaml
+sensors:
+  radars:
+  - sensor: bgt60tr13c_safe
+    name: radar1
+    position:
+    - 2.7
+    - 5.95
+    - 0.82
+    look_at:
+    - 2.7
+    - 9.0
+    - 1.0
+  - sensor: bgt60tr13c_safe
+    name: radar2
+    position:
+    - 3.3
+    - 5.95
+    - 0.82
+    look_at:
+    - 3.3
+    - 9.0
+    - 1.0
+  camera:
+    sensor: rgb_webcam_224
+    position:
+    - 3.0
+    - 5.97
+    - 0.9
+    look_at:
+    - 3.0
+    - 9.0
+    - 1.25
+  depth:
+    sensor: depth_rgbd_224
+    enabled: true
+  thermal:
+    sensor: thermal_lwir_160
+    enabled: true
+scenario:
+  start:
+    pos:
+    - 3.0
+    - 8.0
+    heading_deg: -90.0
+  steps:
+  - action: walk
+    loco: walk
+    x: 2.2
+    y: 9.8
+    face_radar: false
+  - action: wave
+    loco: walk
+    x: 2.3
+    y: 8.4
+    face_radar: true
+  - action: pick_up
+    loco: walk
+    x: 3.8
+    y: 8.3
+    face_radar: true
+  - action: walk_slow
+    loco: walk
+    x: 4.6
+    y: 10.4
+    face_radar: false
+  - action: drink
+    loco: walk
+    x: 3.6
+    y: 9.6
+    face_radar: true
+  - action: sit_stand
+    loco: walk
+    x: 2.6
+    y: 8.4
+    face_radar: true
+  - action: walk
+    loco: walk
+    x: 1.4
+    y: 10.6
+    face_radar: false
+  - action: wave_point
+    loco: walk
+    x: 3.0
+    y: 7.8
+    face_radar: true
+    play_s: 8.0
+gui:
+  monitor: rgb
+  loop: true
+  zmq_port: 5556
+  overlay: false
+  skeleton: false
+  view_hz: 12

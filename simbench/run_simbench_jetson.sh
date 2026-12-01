@@ -1,17 +1,16 @@
 #!/usr/bin/env bash
 # DiscoSim simulation benchmarks on the Jetson Orin (Ubuntu 22.04, aarch64, JetPack CUDA torch).
 #
-# Builds the install-free sim_bench executables of multimodalhar and gestureedge ON the Jetson (PyInstaller cannot
-# cross-build an aarch64 binary on the Windows PC), runs them on the GPU and copies the reports into
-# JetsonCA/simbench/reports/<date>_jetson-orin/ so a git push brings them back to the PC.
+# Uses the local copies in simbench/src/ (DiscoSim, multimodalhar, gestureedge; nothing is cloned or downloaded from
+# git). Builds the install-free sim_bench executables ON the Jetson (PyInstaller cannot cross-build an aarch64 binary
+# on the Windows PC), runs them on the GPU and copies the reports into JetsonCA/simbench/reports/<date>_jetson-orin/
+# so a git push brings them back to the PC.
 #
-#   cd ~/JetsonCA && git pull
 #   conda activate <env with JetPack torch>          # the env JetsonCA runs in (Python 3.10)
-#   ./simbench/run_simbench_jetson.sh                # clone / pull, set up, build both executables, run, collect
+#   ./simbench/run_simbench_jetson.sh                # set up, build both executables, run, collect
 #
 # Options
-#   --root DIR       where the three checkouts live (default ~/aidisco_simbench); existing checkouts are pulled
-#   --no-pull        use the checkouts as they are (e.g. copied over by USB)
+#   --root DIR       folder holding DiscoSim/, multimodalhar/, gestureedge/ (default: simbench/src)
 #   --python-only    skip the executables: run ci/sim_bench/sim_bench.py from source (fallback if PyInstaller fails)
 #   --no-build       reuse executables built by an earlier run
 #   --har-minutes N  multimodalhar scenario length (default 3, as on the PCs)
@@ -19,39 +18,29 @@
 #   --camera off     no camera rendering (only if VTK / OpenGL do not work on this Jetson)
 set -uo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd); JCA=$(cd "$HERE/.." && pwd)
-ROOT=$HOME/aidisco_simbench; PULL=1; MODE=exe; BUILD=1; HARMIN=3; GEMIN=2; CAMERA=auto; PY=python3
+ROOT=$HERE/src; MODE=exe; BUILD=1; HARMIN=3; GEMIN=2; CAMERA=auto; PY=python3
 while [ $# -gt 0 ]; do
   case "$1" in
-    --root) ROOT=$2; shift ;; --no-pull) PULL=0 ;; --python-only) MODE=py ;; --no-build) BUILD=0 ;;
+    --root) ROOT=$2; shift ;; --python-only) MODE=py ;; --no-build) BUILD=0 ;;
     --har-minutes) HARMIN=$2; shift ;; --ge-minutes) GEMIN=$2; shift ;; --camera) CAMERA=$2; shift ;;
-    --python) PY=$2; shift ;; -h|--help) sed -n 2,21p "$0"; exit 0 ;; *) echo "unknown option $1"; exit 2 ;;
+    --python) PY=$2; shift ;; -h|--help) sed -n 2,20p "$0"; exit 0 ;; *) echo "unknown option $1"; exit 2 ;;
   esac; shift
 done
 TAG=$(date +%Y-%m-%d)_jetson-orin
 OUT=$HERE/reports/$TAG
 LOG=$HERE/reports/${TAG}_run.log
-mkdir -p "$ROOT" "$OUT"
+mkdir -p "$OUT"
 exec > >(tee -a "$LOG") 2>&1
 echo "[simbench] $(date)  root=$ROOT  mode=$MODE  out=$OUT"
 
-declare -A URL=(
-  [DiscoSim]=https://github.com/ceciljoseph97/DiscoSim.git
-  [multimodalhar]=https://git.ihp-microelectronics.com/josepcec/multimodalhar.git
-  [gestureedge]=https://git.ihp-microelectronics.com/josepcec/gestureedge.git
-)
 declare -a RESULTS
 
-echo; echo "== 1. checkouts"
+echo; echo "== 1. local copies"
 for r in DiscoSim multimodalhar gestureedge; do
-  if [ -d "$ROOT/$r/.git" ]; then
-    [ "$PULL" = 1 ] && (cd "$ROOT/$r" && git pull --ff-only) || true
-  elif [ -d "$ROOT/$r" ]; then
-    echo "$r: plain folder (no git), used as is"
-  else
-    git clone "${URL[$r]}" "$ROOT/$r" || { echo "clone of $r failed: copy the folder to $ROOT/$r and rerun with --no-pull"; exit 1; }
-  fi
-  (cd "$ROOT/$r" && echo "$r @ $(git log --oneline -1 2>/dev/null || echo 'no git')")
+  [ -d "$ROOT/$r" ] || { echo "missing $ROOT/$r (git pull JetsonCA, or pass --root DIR)"; exit 1; }
+  echo "  $r: $ROOT/$r"
 done
+cat "$ROOT/VERSIONS.txt" 2>/dev/null
 DS=$ROOT/DiscoSim
 
 echo; echo "== 2. environment"
@@ -86,7 +75,7 @@ if [ "$CAMERA" != off ] && [ -z "${DISPLAY:-}" ]; then
 fi
 CAMARG=""; [ "$CAMERA" = off ] && CAMARG="--camera off"
 
-echo; echo "== 3. DiscoSim scene assets (CC0 textures, fetched once)"
+echo; echo "== 3. DiscoSim scene assets (textures are in the local copy; this only fills gaps, needs internet if any are missing)"
 (cd "$DS" && for env in raum241_sample lab_room gesture_table ifx_meeting_room; do
    "$PY" -m discosim.env.assets "$env" >/dev/null 2>&1 && echo "  $env ok" || echo "  warning: assets for $env not fetched"; done)
 

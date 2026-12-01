@@ -1,0 +1,7 @@
+# build output of the sim_bench executables (built on the Jetson, never committed)
+src/*/dist/
+src/*/build/
+src/*/sim_bench_out*/
+# vendored repos keep their own data folders and model files
+!src/**/data/
+!src/**/*.pt

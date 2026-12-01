@@ -1,0 +1,35 @@
+# Python environment for the multimodal HAR code and its simulation benchmark (uv: `uv sync`, `uv run ...`;
+# ci/sim_bench/sim_bench.{sh,cmd} use it when Docker is not available). Not an installable package.
+[project]
+name = "multimodalhar"
+version = "0.1.0"
+description = "Multimodal HAR (dual BGT60 radar + RGB) GUI and tools + DiscoSim CI benchmark"
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "opencv-python-headless>=4.9",
+    "pyyaml>=6",
+    "pillow>=10",
+    "matplotlib>=3.8",
+    "psutil>=5.9",
+    "torch>=2.4",
+    "torchvision>=0.19",  # pretrained person detector for the simulated-HAR model's camera crop (har_sim)
+    "pyvista>=0.44",   # DiscoSim RGB camera render (simulation benchmark)
+    "vtk>=9.3",
+    "imageio>=2.31",
+    "sounddevice>=0.4",  # live microphone in gui_app (optional at run time)
+]
+
+[tool.uv]
+package = false
+
+# CPU torch on Linux (PyPI's Linux wheel pulls ~3 GB of CUDA); Windows / macOS PyPI wheels are CPU already
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+torchvision = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
