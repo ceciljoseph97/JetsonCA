@@ -143,7 +143,8 @@ def main():
         args += ["--collect-all", pkg]
     for src, dst in data:
         args += ["--add-data", f"{src}{SEP}{dst}"]
-    for mod in ("sionna", "mitsuba", "drjit", "PySide6", "pyvistaqt", "pyqtgraph", "onnx", "tensorboard", "IPython", "jupyter", "notebook"):
+    # ifxradarsdk: real-radar SDK, never used on simulated frames; its native libs break the frozen import (Jetson)
+    for mod in ("ifxradarsdk", "sionna", "mitsuba", "drjit", "PySide6", "pyvistaqt", "pyqtgraph", "onnx", "tensorboard", "IPython", "jupyter", "notebook"):
         args += ["--exclude-module", mod]
     args.append(str(HERE / "sim_bench.py"))
     print("PyInstaller", " ".join(args[:12]), "...")
