@@ -1,0 +1,12 @@
+roots {'gestureedge': '/home/cj/AIDisco/JetsonCA/simbench/src/gestureedge/dist/gestureedge-simbench-linux-arm64/sim_bench/_internal', 'discosim': '/home/cj/AIDisco/JetsonCA/simbench/src/gestureedge/dist/gestureedge-simbench-linux-arm64/sim_bench/_internal'}
+[tokens] best_token_hybrid.pt: labels ['Push', 'Pull', 'Palm Hold', 'Palm Tilt', 'Idle'], span 4.0 s, device cuda
+[sim] {'preset': 'configs/presets/gesture_table_colocated.yaml', 'profile': 'bgt60tr13c_gesture', 'fps': 5.0, 'chirps': 256, 'samples': 128, 'rx': 3, 'radars': ['radar1', 'radar2'], 'character': 'assets/dad_bod/dad_bod.glb', 'classes': ['Push', 'Pull', 'Hold'], 'reps': 4, 'seed': 0, 'protocol': 'sweep', 'scenario_s': 143.16, 'bench_s': 120.0, 'frames': 600, 'takes': 11, 'build_s': 91.28}
+[tokens] encode p50 1.922 ms, forward p50 8.146 ms, MMAC encode 10.4 / forward 14.8
+[tokens] sync             take acc 0.818 (11 takes), idle FP 1.0, forward p50 10.188 ms, 1200 new renders, 137 s
+[tokens] bench_pair       take acc 0.909 (11 takes), idle FP 0.877, forward p50 10.214 ms, 1200 new renders, 138 s
+[tokens] independent_usb  take acc 0.909 (11 takes), idle FP 1.0, forward p50 10.24 ms, 1201 new renders, 162 s
+[tokens] stress           take acc 0.909 (11 takes), idle FP 1.0, forward p50 10.21 ms, 1182 new renders, 160 s
+[tokens] radar2_missing   take acc 0.909 (11 takes), idle FP 0.96, forward p50 9.311 ms, 0 new renders, 11 s
+[tokens] radar1_junk      take acc 0.727 (11 takes), idle FP 0.842, forward p50 9.348 ms, 0 new renders, 23 s
+[tokens] radar2_junk      take acc 0.909 (11 takes), idle FP 0.93, forward p50 9.349 ms, 0 new renders, 23 s
+TOKEN BENCH PASS -> /home/cj/AIDisco/JetsonCA/simbench/reports/2026-12-01_jetson-orin/gestureedge/sim_bench_out/tokens/tokens_20261201_192402

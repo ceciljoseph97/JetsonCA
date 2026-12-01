@@ -1,0 +1,54 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'><title>HAR sim bench bench_20261201_190545</title><style>body{font-family:system-ui,sans-serif;margin:24px;max-width:1500px;color:#222}table{border-collapse:collapse}td{padding:3px 12px;border-bottom:1px solid #eee}.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:10px}.g figure{margin:0}.g img{width:100%;border:1px solid #ddd}.g figcaption{font-size:12px;color:#555}.ok{color:#1a7f37}.bad{color:#cf222e}pre{background:#f6f8fa;padding:12px;overflow:auto;font-size:12px}</style></head><body>
+<h1>Multimodal HAR × DiscoSim <span style='color:#cf222e'>FAIL</span></h1>
+<p>bench_20261201_190545 · commit None · checkpoint None · None</p>
+<table><tr><td>status</td><td><b>fail</b></td></tr><tr><td>activity accuracy (steady / all)</td><td><b>None / None</b></td></tr><tr><td>presence accuracy (steady / all)</td><td><b>None / None</b></td></tr><tr><td>per class (activity, presence)</td><td><b></b></td></tr><tr><td>camera</td><td><b>not rendered (None)</b></td></tr><tr><td>inference in loop p50 / p95 ms</td><td><b>-</b></td></tr><tr><td>sim frame p50 / p95 ms</td><td><b>-</b></td></tr><tr><td>real-time factor (sim / end-to-end)</td><td><b>None / None</b></td></tr><tr><td>simulated / wall s</td><td><b>None / None</b></td></tr></table>
+<h2>Memory and CPU over the run</h2><img src='memory.png' style='max-width:100%'>
+<h2>Report</h2><pre># Multimodal HAR x DiscoSim benchmark bench_20261201_190545: **FAIL**
+
+Scene `None`, radars `None` @ None Hz, camera None (NOT rendered: None), seed None; None s simulated (None) in None s wall.
+
+**PyInstallerImportError at stage `boot`**: Failed to load dynlib/dll &#x27;/home/cj/AIDisco/JetsonCA/simbench/src/multimodalhar/dist/multimodalhar-simbench-linux-arm64/sim_bench/_internal/ifxradarsdk/lib/libsdk_base.so&#x27;. Most likely this dynlib/dll was not found when the application was frozen.
+
+```
+Traceback (most recent call last):
+  File &quot;pyimod03_ctypes.py&quot;, line 53, in __init__
+  File &quot;ctypes/__init__.py&quot;, line 374, in __init__
+OSError: /home/cj/AIDisco/JetsonCA/simbench/src/multimodalhar/dist/multimodalhar-simbench-linux-arm64/sim_bench/_internal/ifxradarsdk/lib/libsdk_base.so: cannot open shared object file: No such file or directory
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File &quot;sim_bench.py&quot;, line 571, in main_crossattention
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1027, in _find_and_load
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1006, in _find_and_load_unlocked
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 688, in _load_unlocked
+  File &quot;pyimod02_importers.py&quot;, line 457, in exec_module
+  File &quot;gui_app.py&quot;, line 52, in &lt;module&gt;
+    from radar_utils import (
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1027, in _find_and_load
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1006, in _find_and_load_unlocked
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 688, in _load_unlocked
+  File &quot;pyimod02_importers.py&quot;, line 457, in exec_module
+  File &quot;radar_utils.py&quot;, line 22, in &lt;module&gt;
+    from ifxradarsdk.common.exceptions import ErrorFrameAcquisitionFailed
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1027, in _find_and_load
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1006, in _find_and_load_unlocked
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 688, in _load_unlocked
+  File &quot;pyimod02_importers.py&quot;, line 457, in exec_module
+  File &quot;ifxradarsdk/__init__.py&quot;, line 8, in &lt;module&gt;
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1027, in _find_and_load
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1006, in _find_and_load_unlocked
+  File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 688, in _load_unlocked
+  File &quot;pyimod02_importers.py&quot;, line 457, in exec_module
+  File &quot;ifxradarsdk/common/sdk_base.py&quot;, line 97, in &lt;module&gt;
+  File &quot;ifxradarsdk/common/sdk_base.py&quot;, line 69, in __load_cdll
+  File &quot;ifxradarsdk/common/cdll_helper.py&quot;, line 60, in load_library
+  File &quot;pyimod03_ctypes.py&quot;, line 55, in __init__
+pyimod03_ctypes.install.&lt;locals&gt;.PyInstallerImportError: Failed to load dynlib/dll &#x27;/home/cj/AIDisco/JetsonCA/simbench/src/multimodalhar/dist/multimodalhar-simbench-linux-arm64/sim_bench/_internal/ifxradarsdk/lib/libsdk_base.so&#x27;. Most likely this dynlib/dll was not found when the application was frozen.
+
+```
+
+Environment: {&#x27;python&#x27;: &#x27;3.10.20&#x27;, &#x27;os&#x27;: &#x27;Linux-5.15.148-tegra-aarch64-with-glibc2.35&#x27;, &#x27;cpu_count&#x27;: 6, &#x27;ci&#x27;: False, &#x27;commit&#x27;: None, &#x27;pipeline&#x27;: None, &#x27;torch&#x27;: &#x27;2.10.0&#x27;, &#x27;cuda&#x27;: True, &#x27;gpu&#x27;: &#x27;Orin&#x27;, &#x27;tk&#x27;: &#x27;tkinter&#x27;}
+Roots: {&#x27;repo&#x27;: &#x27;/home/cj/AIDisco/JetsonCA/simbench/src/multimodalhar/dist/multimodalhar-simbench-linux-arm64/sim_bench/_internal&#x27;, &#x27;discosim&#x27;: &#x27;/home/cj/AIDisco/JetsonCA/simbench/src/multimodalhar/dist/multimodalhar-simbench-linux-arm64/sim_bench/_internal&#x27;}
+</pre>
+</body></html>

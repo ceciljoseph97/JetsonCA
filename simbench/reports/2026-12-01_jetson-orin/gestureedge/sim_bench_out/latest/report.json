@@ -1,0 +1,672 @@
+{
+ "status": "pass",
+ "stage": "done",
+ "run_id": "bench_20261201_191858",
+ "args": {
+  "minutes": 2.0,
+  "pace": "virtual",
+  "sense_mode": "lockstep",
+  "jitter_ms": 7.7,
+  "gestureedge_root": null,
+  "discosim_root": null,
+  "checkpoint": "artifacts/gesture_edge_bgt/best_gesture_edge.pt",
+  "calib_dir": null,
+  "device": "cuda",
+  "preset": "configs/presets/gesture_table_colocated.yaml",
+  "profile": "bgt60tr13c_gesture",
+  "classes": "Push,Pull,Hold",
+  "protocol": "sweep",
+  "character": null,
+  "seed": 0,
+  "sim_only": false,
+  "require": false,
+  "no_cprofile": false,
+  "torch_profile": true,
+  "micro_iters": 50,
+  "screenshots_every": 2.0,
+  "screenshot_view": "auto",
+  "gif_speed": 4.0,
+  "min_take_acc": null,
+  "min_dsp_acc": null,
+  "max_infer_p95_ms": null,
+  "min_rtf": null,
+  "baseline": null,
+  "tolerance": 0.25,
+  "timeout_min": 60.0,
+  "out": "/home/cj/AIDisco/JetsonCA/simbench/reports/2026-12-01_jetson-orin/gestureedge/sim_bench_out"
+ },
+ "gates": [],
+ "regressions": [],
+ "error": null,
+ "env": {
+  "python": "3.10.20",
+  "os": "Linux-5.15.148-tegra-aarch64-with-glibc2.35",
+  "cpu_count": 6,
+  "ci": false,
+  "commit": null,
+  "pipeline": null,
+  "torch": "2.10.0",
+  "cuda": true,
+  "gpu": "Orin",
+  "tk": "tkinter"
+ },
+ "roots": {
+  "gestureedge": "/home/cj/AIDisco/JetsonCA/simbench/src/gestureedge/dist/gestureedge-simbench-linux-arm64/sim_bench/_internal",
+  "discosim": "/home/cj/AIDisco/JetsonCA/simbench/src/gestureedge/dist/gestureedge-simbench-linux-arm64/sim_bench/_internal"
+ },
+ "import_gui_s": 3.2,
+ "sim": {
+  "preset": "configs/presets/gesture_table_colocated.yaml",
+  "profile": "bgt60tr13c_gesture",
+  "fps": 5.0,
+  "chirps": 256,
+  "samples": 128,
+  "rx": 3,
+  "radars": [
+   "radar1",
+   "radar2"
+  ],
+  "character": "assets/dad_bod/dad_bod.glb",
+  "classes": [
+   "Push",
+   "Pull",
+   "Hold"
+  ],
+  "reps": 4,
+  "seed": 0,
+  "protocol": "sweep",
+  "scenario_s": 143.16,
+  "bench_s": 120.0,
+  "frames": 600,
+  "takes": 11,
+  "build_s": 90.77,
+  "discosim": "0.16.0"
+ },
+ "model": {
+  "checkpoint": "/home/cj/AIDisco/JetsonCA/simbench/src/gestureedge/dist/gestureedge-simbench-linux-arm64/sim_bench/_internal/artifacts/gesture_edge_bgt/best_gesture_edge.pt",
+  "labels": [
+   "Push",
+   "Pull",
+   "Palm Hold",
+   "Palm Tilt"
+  ],
+  "window": 40,
+  "backend": "gesture_edge",
+  "device": "cuda",
+  "load_s": 0.55,
+  "size_mb": 3.64,
+  "config": {
+   "num_classes": 4,
+   "cnn_features": 256,
+   "lstm_hidden": 256,
+   "window": 40,
+   "in_channels": 3,
+   "modality_dropout": 0.2,
+   "dataset": "bgt_drive",
+   "task": "drive_bgt_finetune",
+   "soli_ids": [
+    6,
+    7,
+    10,
+    1
+   ],
+   "arch": "cnn_lstm_cross_dual",
+   "backend": "gesture_edge",
+   "use_dsp_gate": false,
+   "finetune_from": "artifacts\\gesture_edge_soli\\best_gesture_edge.pt",
+   "freeze_cnn": false
+  }
+ },
+ "sim_profile": {
+  "frames": 600,
+  "wall_s": 125.07,
+  "sim_s": 120.0,
+  "rtf_end_to_end": 0.959,
+  "rtf_sim_only": 1.081,
+  "frame_ms": {
+   "n": 600,
+   "mean": 185.074,
+   "p50": 184.519,
+   "p95": 192.8,
+   "max": 706.062
+  },
+  "body_ms": {
+   "n": 600,
+   "mean": 42.077,
+   "p50": 42.574,
+   "p95": 44.667,
+   "max": 50.373
+  },
+  "radar_synth_ms": {
+   "radar1": {
+    "n": 600,
+    "mean": 48.456,
+    "p50": 47.195,
+    "p95": 54.526,
+    "max": 494.608
+   },
+   "radar2": {
+    "n": 600,
+    "mean": 54.681,
+    "p50": 54.548,
+    "p95": 56.055,
+    "max": 104.874
+   }
+  },
+  "dsp_ms": {
+   "radar1": {
+    "n": 600,
+    "mean": 20.028,
+    "p50": 19.747,
+    "p95": 21.989,
+    "max": 70.779
+   },
+   "radar2": {
+    "n": 600,
+    "mean": 19.832,
+    "p50": 19.723,
+    "p95": 20.759,
+    "max": 22.953
+   }
+  },
+  "budget_ms_per_frame": 200.0,
+  "worker_ms_between_frames": {
+   "n": 600,
+   "mean": 21.927,
+   "p50": 18.877,
+   "p95": 19.833,
+   "max": 2242.534
+  }
+ },
+ "model_loop": {
+  "inferences": 561,
+  "latency_ms": {
+   "n": 561,
+   "mean": 14.232,
+   "p50": 10.31,
+   "p95": 10.881,
+   "max": 2162.508
+  },
+  "dsp_frames": 598,
+  "inferences_per_sim_s": 4.675,
+  "reliance_mean": [
+   0.5,
+   0.5
+  ]
+ },
+ "model_micro": {
+  "device": "cuda",
+  "window": 40,
+  "iters": 50,
+  "latency_ms": {
+   "n": 50,
+   "mean": 8.098,
+   "p50": 8.09,
+   "p95": 8.247,
+   "max": 8.277
+  },
+  "cpu_ms": {
+   "n": 50,
+   "mean": 7.865,
+   "p50": 7.848,
+   "p95": 8.038,
+   "max": 8.12
+  },
+  "cpu_cores_busy": 0.97,
+  "torch": "2.10.0",
+  "threads": 6,
+  "params": 950148,
+  "params_mb": 3.62,
+  "buffers_mb": 0.0,
+  "input_mb": 0.938,
+  "rss_growth_during_inference_mb": 0.0,
+  "cuda": true,
+  "compute": {
+   "mmacs": 870.4,
+   "gflops": 1.741,
+   "achieved_gflops_per_s": 215.2,
+   "mmacs_by_block": {
+    "cnn": 828.38,
+    "cross": 21.05,
+    "lstm": 20.97,
+    "head": 0.03
+   },
+   "mmacs_by_op": {
+    "conv2d": 825.75,
+    "linear": 2.65,
+    "multihead_attention": 21.05,
+    "lstm": 20.97
+   },
+   "counted": "conv1d/2d/3d, linear, multihead_attention (Tq,Tk), transformer_encoder_layer, lstm/gru/rnn",
+   "excluded": "norm, activation, pooling, softmax, elementwise"
+  },
+  "gpu_peak_activation_mb": 10.56,
+  "gpu_allocated_mb": 13.69
+ },
+ "gesture": {
+  "takes": 11,
+  "net_take_acc": 0.364,
+  "dsp_take_acc": 0.909,
+  "per_class": {
+   "Palm_Hold": {
+    "n": 4,
+    "net_acc": 0.0,
+    "dsp_acc": 0.75
+   },
+   "Pull": {
+    "n": 4,
+    "net_acc": 1.0,
+    "dsp_acc": 1.0
+   },
+   "Push": {
+    "n": 3,
+    "net_acc": 0.0,
+    "dsp_acc": 1.0
+   }
+  },
+  "net_first_correct_s": {
+   "n": 5,
+   "mean": 2.59,
+   "p50": 0.14,
+   "p95": 10.058,
+   "max": 12.53
+  },
+  "dsp_first_correct_s": {
+   "n": 10,
+   "mean": 1.89,
+   "p50": 1.71,
+   "p95": 3.316,
+   "max": 3.46
+  },
+  "dsp_idle_false_pos_rate": 0.727,
+  "dsp_idle_frames": 11,
+  "net_pred_on_idle_windows": {},
+  "confusion_net": {
+   "Palm_Hold -> Pull": 4,
+   "Pull -> Pull": 4,
+   "Push -> Pull": 3
+  },
+  "confusion_dsp": {
+   "Palm_Hold -> Palm Hold": 3,
+   "Palm_Hold -> Pull": 1,
+   "Pull -> Pull": 4,
+   "Push -> Push": 3
+  },
+  "take_list": [
+   {
+    "label": "Palm_Hold",
+    "model_label": "Palm Hold",
+    "stroke": [
+     2.52,
+     10.01
+    ],
+    "net_pred": "Pull",
+    "net_ok": false,
+    "net_windows": 18,
+    "net_p_true": 0.0,
+    "net_first_correct_s": null,
+    "dsp_pred": "Palm Hold",
+    "dsp_ok": true,
+    "dsp_first_correct_s": 2.28
+   },
+   {
+    "label": "Palm_Hold",
+    "model_label": "Palm Hold",
+    "stroke": [
+     12.87,
+     19.95
+    ],
+    "net_pred": "Pull",
+    "net_ok": false,
+    "net_windows": 19,
+    "net_p_true": 0.003,
+    "net_first_correct_s": 12.53,
+    "dsp_pred": "Pull",
+    "dsp_ok": false,
+    "dsp_first_correct_s": null
+   },
+   {
+    "label": "Pull",
+    "model_label": "Pull",
+    "stroke": [
+     23.83,
+     30.05
+    ],
+    "net_pred": "Pull",
+    "net_ok": true,
+    "net_windows": 21,
+    "net_p_true": 0.84,
+    "net_first_correct_s": 0.17,
+    "dsp_pred": "Pull",
+    "dsp_ok": true,
+    "dsp_first_correct_s": 1.57
+   },
+   {
+    "label": "Pull",
+    "model_label": "Pull",
+    "stroke": [
+     33.26,
+     40.58
+    ],
+    "net_pred": "Pull",
+    "net_ok": true,
+    "net_windows": 18,
+    "net_p_true": 0.836,
+    "net_first_correct_s": 0.14,
+    "dsp_pred": "Pull",
+    "dsp_ok": true,
+    "dsp_first_correct_s": 3.14
+   },
+   {
+    "label": "Pull",
+    "model_label": "Pull",
+    "stroke": [
+     43.96,
+     50.58
+    ],
+    "net_pred": "Pull",
+    "net_ok": true,
+    "net_windows": 20,
+    "net_p_true": 0.948,
+    "net_first_correct_s": 0.04,
+    "dsp_pred": "Pull",
+    "dsp_ok": true,
+    "dsp_first_correct_s": 1.24
+   },
+   {
+    "label": "Push",
+    "model_label": "Push",
+    "stroke": [
+     53.73,
+     60.29
+    ],
+    "net_pred": "Pull",
+    "net_ok": false,
+    "net_windows": 21,
+    "net_p_true": 0.003,
+    "net_first_correct_s": null,
+    "dsp_pred": "Push",
+    "dsp_ok": true,
+    "dsp_first_correct_s": 1.27
+   },
+   {
+    "label": "Push",
+    "model_label": "Push",
+    "stroke": [
+     63.34,
+     70.63
+    ],
+    "net_pred": "Pull",
+    "net_ok": false,
+    "net_windows": 18,
+    "net_p_true": 0.001,
+    "net_first_correct_s": null,
+    "dsp_pred": "Push",
+    "dsp_ok": true,
+    "dsp_first_correct_s": 3.46
+   },
+   {
+    "label": "Palm_Hold",
+    "model_label": "Palm Hold",
+    "stroke": [
+     73.75,
+     81.47
+    ],
+    "net_pred": "Pull",
+    "net_ok": false,
+    "net_windows": 17,
+    "net_p_true": 0.002,
+    "net_first_correct_s": null,
+    "dsp_pred": "Palm Hold",
+    "dsp_ok": true,
+    "dsp_first_correct_s": 1.85
+   },
+   {
+    "label": "Push",
+    "model_label": "Push",
+    "stroke": [
+     85.16,
+     91.94
+    ],
+    "net_pred": "Pull",
+    "net_ok": false,
+    "net_windows": 20,
+    "net_p_true": 0.001,
+    "net_first_correct_s": null,
+    "dsp_pred": "Push",
+    "dsp_ok": true,
+    "dsp_first_correct_s": 0.04
+   },
+   {
+    "label": "Palm_Hold",
+    "model_label": "Palm Hold",
+    "stroke": [
+     95.42,
+     102.87
+    ],
+    "net_pred": "Pull",
+    "net_ok": false,
+    "net_windows": 18,
+    "net_p_true": 0.004,
+    "net_first_correct_s": null,
+    "dsp_pred": "Palm Hold",
+    "dsp_ok": true,
+    "dsp_first_correct_s": 2.78
+   },
+   {
+    "label": "Pull",
+    "model_label": "Pull",
+    "stroke": [
+     105.73,
+     112.23
+    ],
+    "net_pred": "Pull",
+    "net_ok": true,
+    "net_windows": 21,
+    "net_p_true": 0.849,
+    "net_first_correct_s": 0.07,
+    "dsp_pred": "Pull",
+    "dsp_ok": true,
+    "dsp_first_correct_s": 1.27
+   }
+  ]
+ },
+ "memory_perf": {
+  "phases": [
+   {
+    "phase": "start (python + numpy)",
+    "t_s": 0.0,
+    "rss_mb": 44.7
+   },
+   {
+    "phase": "torch + gestureEdge imported",
+    "t_s": 10.51,
+    "rss_mb": 496.9
+   },
+   {
+    "phase": "simulator built",
+    "t_s": 101.29,
+    "rss_mb": 507.9
+   },
+   {
+    "phase": "model loaded",
+    "t_s": 102.05,
+    "rss_mb": 656.4
+   },
+   {
+    "phase": "sim frame 0 rendered",
+    "t_s": 102.76,
+    "rss_mb": 897.2
+   },
+   {
+    "phase": "sim frame 5 rendered",
+    "t_s": 117.53,
+    "rss_mb": 1274.9
+   },
+   {
+    "phase": "run end",
+    "t_s": 293.69,
+    "rss_mb": 1672.9
+   }
+  ],
+  "simulator": {
+   "rss_build_mb": 11.0,
+   "rss_working_set_mb": 618.5,
+   "data_footprint": {
+    "radars_mb": {
+     "radar1": 2.02,
+     "radar2": 2.02
+    },
+    "avatar_mb": 1.61,
+    "environment_mb": 0.2,
+    "dsp_state_mb": {
+     "radar1": 0.75,
+     "radar2": 0.75
+    },
+    "avatar_vertices": 9986,
+    "avatar_triangles": 18220,
+    "static_facets": 4972,
+    "total_mb": 7.35
+   },
+   "frame_memory": {
+    "frame_peak_heap_mb": 10.88,
+    "frame_retained_heap_mb": 1.77,
+    "note": "tracemalloc: Python + numpy allocations (torch tensors not included)"
+   },
+   "frame_wall_ms": {
+    "n": 600,
+    "mean": 185.074,
+    "p50": 184.519,
+    "p95": 192.8,
+    "max": 706.062
+   },
+   "frame_cpu_ms": {
+    "n": 600,
+    "mean": 167.481,
+    "p50": 167.332,
+    "p95": 174.456,
+    "max": 331.243
+   },
+   "cpu_cores_busy": 0.9,
+   "rtf": 1.081,
+   "budget_ms": 200.0
+  },
+  "model": {
+   "rss_load_mb": 148.5,
+   "checkpoint_mb": 3.64,
+   "params": 950148,
+   "params_mb": 3.62,
+   "buffers_mb": 0.0,
+   "input_mb": 0.938,
+   "rss_growth_during_inference_mb": 0.0,
+   "gpu_peak_activation_mb": 10.56,
+   "gpu_allocated_mb": 13.69,
+   "infer_wall_ms_loop": {
+    "n": 561,
+    "mean": 14.232,
+    "p50": 10.31,
+    "p95": 10.881,
+    "max": 2162.508
+   },
+   "infer_cpu_ms_loop": {
+    "n": 561,
+    "mean": 13.62,
+    "p50": 12.831,
+    "p95": 13.708,
+    "max": 434.797
+   },
+   "infer_wall_ms_isolated": {
+    "n": 50,
+    "mean": 8.098,
+    "p50": 8.09,
+    "p95": 8.247,
+    "max": 8.277
+   },
+   "cpu_cores_busy": 0.97,
+   "device": "cuda",
+   "threads": 6
+  },
+  "gui_worker": {
+   "wall_ms_per_frame": {
+    "n": 600,
+    "mean": 21.927,
+    "p50": 18.877,
+    "p95": 19.833,
+    "max": 2242.534
+   },
+   "cpu_ms_per_frame": {
+    "n": 600,
+    "mean": 18.384,
+    "p50": 18.415,
+    "p95": 19.389,
+    "max": 440.673
+   },
+   "note": "everything the GUI worker does per frame: live_rd_to_frame, drive DSP, network (when the window is full), panel rendering"
+  },
+  "process": {
+   "rss_peak_mb": 1699.8,
+   "rss_mean_mb": 1253.5,
+   "cpu_proc_pct_mean": 122.8,
+   "gpu_peak_mb": 101.4,
+   "rss_growth_during_run_mb": 1016.5
+  },
+  "summary": {
+   "sim_rss_mb": 11.0,
+   "sim_working_set_mb": 618.5,
+   "sim_frame_ms": 184.519,
+   "sim_frame_cpu_ms": 167.332,
+   "model_rss_mb": 148.5,
+   "model_params_mb": 3.62,
+   "model_infer_ms": 10.31,
+   "model_infer_cpu_ms": 12.831,
+   "process_rss_peak_mb": 1699.8
+  }
+ },
+ "cprofile_buckets_main": {
+  "other": {
+   "s": 75.77,
+   "pct": 60.9
+  },
+  "builtin": {
+   "s": 48.44,
+   "pct": 38.9
+  },
+  "radar_utils/cv2": {
+   "s": 0.21,
+   "pct": 0.2
+  }
+ },
+ "screenshots": {
+  "count": 60,
+  "every_frames": 10,
+  "render_ms": 1118.5,
+  "camera": true,
+  "note": null,
+  "gif": "run.gif",
+  "contact_sheet": "contact_sheet.png",
+  "index": "index.html"
+ },
+ "resources": {
+  "rss_mb": {
+   "mean": 1263.9,
+   "max": 1782.6
+  },
+  "cpu_proc_pct": {
+   "mean": 122.3,
+   "max": 595.7
+  },
+  "cpu_sys_pct": {
+   "mean": 21.3,
+   "max": 100.0
+  },
+  "gpu_alloc_mb": {
+   "mean": 10.6,
+   "max": 89.5
+  },
+  "gpu_peak_mb": {
+   "mean": 67.5,
+   "max": 101.4
+  }
+ },
+ "total_wall_s": 302.7
+}

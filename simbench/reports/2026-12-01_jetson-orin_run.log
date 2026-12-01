@@ -1,0 +1,1319 @@
+[simbench] Di 1. Dez 18:27:49 CET 2026  root=/home/cj/aidisco_simbench  mode=exe  out=/home/cj/AIDisco/JetsonCA/simbench/reports/2026-12-01_jetson-orin
+
+== 1. checkouts
+Cloning into '/home/cj/aidisco_simbench/DiscoSim'...
+[simbench] Di 1. Dez 18:50:47 CET 2026  root=/home/cj/AIDisco/JetsonCA/simbench/src  mode=exe  out=/home/cj/AIDisco/JetsonCA/simbench/reports/2026-12-01_jetson-orin
+
+== 1. local copies
+  DiscoSim: /home/cj/AIDisco/JetsonCA/simbench/src/DiscoSim
+  multimodalhar: /home/cj/AIDisco/JetsonCA/simbench/src/multimodalhar
+  gestureedge: /home/cj/AIDisco/JetsonCA/simbench/src/gestureedge
+Local copies made 2026-12-01 17:31 from the PC:
+  DiscoSim: 4b613df Working-tree changes used by the benchmarks (avatar, radar, IFX calibration, presets) [skip ci]
+  multimodalhar: a400e63 reports: Jetson 95.3 ms is a live figure [skip ci]
+  gestureedge: d5d3499 reports: laptop synthetic forward re-measured 30 Nov [skip ci]
+
+== 2. environment
+python 3.10.20 aarch64 /home/cj/miniforge3/envs/lecture_radar_systems
+torch 2.10.0 | CUDA True 12.6 | Orin
+NV Power Mode: 15W
+0
+(for comparable numbers: sudo nvpmodel -m 0 && sudo jetson_clocks)
+pinned (never replaced): torch==2.10.0, torchvision==0.26.0, numpy==1.26.4
+
+[notice] A new release of pip is available: 26.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+
+[notice] A new release of pip is available: 26.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+WARNING: no torchvision (install JetPack's matching wheel): the har_sim benchmark (person detector) will fail
+
+== 3. DiscoSim scene assets (textures are in the local copy; this only fills gaps, needs internet if any are missing)
+  raum241_sample ok
+  lab_room ok
+  gesture_table ok
+  ifx_meeting_room ok
+
+== 4. build the executables (PyInstaller, on this Jetson)
+-- build multimodalhar
+5244 INFO: PyInstaller: 6.22.3, contrib hooks: 2026.10
+5245 INFO: Python: 3.10.20 (conda)
+5247 INFO: Platform: Linux-5.15.148-tegra-aarch64-with-glibc2.35
+5247 INFO: Python environment: /home/cj/miniforge3/envs/lecture_radar_systems
+5248 INFO: wrote /home/cj/AIDisco/JetsonCA/simbench/src/multimodalhar/build/sim_bench.spec
+5250 INFO: Removing temporary files and cleaning cache in /home/cj/.cache/pyinstaller
+4533 WARNING: Failed to collect submodules for 'torchvision' because importing 'torchvision' raised: RuntimeError: operator torchvision::nms does not exist
+3318 WARNING: Failed to collect submodules for 'pyvista.trame' because importing 'pyvista.trame' raised: ModuleNotFoundError: No module named 'trame_pyvista'
+19698 INFO: Module search paths (PYTHONPATH):
+['/home/cj/AIDisco/JetsonCA/simbench/src/DiscoSim',
+ '/home/cj/AIDisco/JetsonCA/simbench/src/multimodalhar/ci/sim_bench',
+ '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python310.zip',
+ '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10',
+ '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/lib-dynload',
+ '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages',
+ '/home/cj/AIDisco/JetsonCA/simbench/src/multimodalhar/ci/sim_bench',
+ '/home/cj/AIDisco/JetsonCA/simbench/src/multimodalhar',
+ '/home/cj/AIDisco/JetsonCA/simbench/src/DiscoSim',
+ '/home/cj/AIDisco/JetsonCA/simbench/src/multimodalhar/har_sim']
+21923 INFO: Appending 'binaries' from .spec
+21936 INFO: Appending 'datas' from .spec
+21975 INFO: checking Analysis
+21976 INFO: Building Analysis because Analysis-00.toc is non existent
+21976 INFO: Looking for Python shared library...
+21976 INFO: Using Python shared library: /home/cj/miniforge3/envs/lecture_radar_systems/lib/libpython3.10.so.1.0
+21976 INFO: Running Analysis Analysis-00.toc
+21976 INFO: Target bytecode optimization level: 0
+21977 INFO: Initializing module dependency graph...
+21978 INFO: Initializing module graph hook caches...
+22004 INFO: Analyzing modules for base_library.zip ...
+26489 INFO: Processing standard module hook 'hook-heapq.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+26620 INFO: Processing standard module hook 'hook-encodings.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+29264 INFO: Processing standard module hook 'hook-math.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+31218 INFO: Processing standard module hook 'hook-pickle.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+33841 INFO: Caching module dependency graph...
+33951 INFO: Analyzing /home/cj/AIDisco/JetsonCA/simbench/src/multimodalhar/ci/sim_bench/sim_bench.py
+34339 INFO: Processing standard module hook 'hook-platform.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+34356 INFO: Processing standard module hook 'hook-numpy.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+34424 WARNING: Conda distribution '__unix', dependency of 'numpy', was not found. If you installed this distribution with pip then you may ignore this warning.
+35611 INFO: Processing standard module hook 'hook-difflib.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+35910 INFO: Processing standard module hook 'hook-multiprocessing.util.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+36460 INFO: Processing standard module hook 'hook-xml.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+36764 INFO: Processing standard module hook 'hook-_ctypes.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+37397 INFO: Processing standard module hook 'hook-sysconfig.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+38304 INFO: Processing standard module hook 'hook-webbrowser.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+38388 INFO: Processing standard module hook 'hook-psutil.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+42222 INFO: Processing standard module hook 'hook-torch.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+4580 WARNING: Failed to collect submodules for 'torch.utils.tensorboard' because importing 'torch.utils.tensorboard' raised: ModuleNotFoundError: No module named 'tensorboard'
+/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/utils/hooks/__init__.py:665: DeprecationWarning: `torch.distributed._sharding_spec` will be deprecated, use `torch.distributed._shard.sharding_spec` instead
+  __import__(name)
+/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/utils/hooks/__init__.py:665: DeprecationWarning: `torch.distributed._sharded_tensor` will be deprecated, use `torch.distributed._shard.sharded_tensor` instead
+  __import__(name)
+/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/utils/hooks/__init__.py:665: DeprecationWarning: `torch.distributed._shard.checkpoint` will be deprecated, use `torch.distributed.checkpoint` instead
+  __import__(name)
+62612 INFO: hook-torch: inferred hidden imports for CUDA libraries: []
+62621 INFO: Processing pre-safe-import-module hook 'hook-typing_extensions.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks/pre_safe_import_module'
+62622 INFO: SetuptoolsInfo: initializing cached setuptools info...
+68756 INFO: Processing standard module hook 'hook-matplotlib.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+69571 INFO: Processing pre-safe-import-module hook 'hook-packaging.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks/pre_safe_import_module'
+69734 INFO: Processing pre-safe-import-module hook 'hook-gi.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks/pre_safe_import_module'
+70140 INFO: Processing standard module hook 'hook-matplotlib.backend_bases.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+70353 INFO: Processing standard module hook 'hook-PIL.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+70964 INFO: Processing standard module hook 'hook-PIL.Image.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+73004 INFO: Processing standard module hook 'hook-xml.etree.cElementTree.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+73133 INFO: Processing standard module hook 'hook-xml.dom.domreg.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+73727 INFO: Processing standard module hook 'hook-PIL.ImageFilter.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+75380 INFO: Processing standard module hook 'hook-jinja2.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+76735 INFO: Processing standard module hook 'hook-matplotlib.backends.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+76881 INFO: Processing standard module hook 'hook-matplotlib.pyplot.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+77406 INFO: Processing standard module hook 'hook-matplotlib.figure.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+78946 INFO: Processing standard module hook 'hook-dateutil.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+79074 INFO: Processing pre-safe-import-module hook 'hook-six.moves.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks/pre_safe_import_module'
+82448 INFO: Processing standard module hook 'hook-certifi.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+102084 INFO: Processing standard module hook 'hook-scipy.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+102284 INFO: Processing standard module hook 'hook-pycparser.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+102526 INFO: Processing standard module hook 'hook-setuptools.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+102546 INFO: Processing pre-safe-import-module hook 'hook-distutils.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks/pre_safe_import_module'
+102546 INFO: Processing pre-find-module-path hook 'hook-distutils.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks/pre_find_module_path'
+102951 INFO: Processing standard module hook 'hook-distutils.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+102988 INFO: Processing standard module hook 'hook-distutils.util.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+103050 INFO: Processing standard module hook 'hook-_osx_support.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+103676 INFO: Processing pre-safe-import-module hook 'hook-jaraco.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks/pre_safe_import_module'
+103676 INFO: Setuptools: 'jaraco' appears to be a full setuptools-vendored copy - creating alias to 'setuptools._vendor.jaraco'!
+103692 INFO: Processing standard module hook 'hook-setuptools._vendor.jaraco.text.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+103695 INFO: Processing pre-safe-import-module hook 'hook-importlib_resources.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks/pre_safe_import_module'
+103707 INFO: Processing pre-safe-import-module hook 'hook-backports.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks/pre_safe_import_module'
+103708 INFO: Setuptools: 'backports' appears to be a partial setuptools-vendored copy - extending search paths to ['/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/setuptools/_vendor/backports', '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/backports']!
+103709 INFO: Processing pre-safe-import-module hook 'hook-backports.tarfile.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks/pre_safe_import_module'
+103709 INFO: Setuptools: 'backports.tarfile' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.backports.tarfile'!
+103848 INFO: Processing standard module hook 'hook-backports.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+103865 INFO: Processing pre-safe-import-module hook 'hook-more_itertools.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks/pre_safe_import_module'
+103865 INFO: Setuptools: 'more_itertools' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.more_itertools'!
+104505 INFO: Processing pre-safe-import-module hook 'hook-tomli.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks/pre_safe_import_module'
+106886 INFO: Processing pre-safe-import-module hook 'hook-wheel.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks/pre_safe_import_module'
+107413 INFO: Processing standard module hook 'hook-scipy.linalg.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+108624 INFO: Processing standard module hook 'hook-scipy.sparse.csgraph.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+108757 INFO: Processing standard module hook 'hook-scipy.special._ufuncs.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+108908 INFO: Processing standard module hook 'hook-scipy.special._ellip_harm_2.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+111931 INFO: Processing standard module hook 'hook-scipy.spatial._ckdtree.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+112475 INFO: Processing standard module hook 'hook-scipy.spatial.transform.rotation.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+113681 INFO: Processing standard module hook 'hook-scipy.stats._stats.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+125686 INFO: Processing pre-safe-import-module hook 'hook-win32com.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/pre_safe_import_module'
+127191 INFO: Processing standard module hook 'hook-sqlite3.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+137220 INFO: Processing standard module hook 'hook-zmq.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+140447 INFO: Processing pre-safe-import-module hook 'hook-platformdirs.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks/pre_safe_import_module'
+140467 INFO: Processing standard module hook 'hook-platformdirs.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+141257 INFO: Processing pre-safe-import-module hook 'hook-importlib_metadata.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks/pre_safe_import_module'
+141297 INFO: Processing standard module hook 'hook-importlib_metadata.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+141337 INFO: Processing pre-safe-import-module hook 'hook-zipp.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks/pre_safe_import_module'
+141439 INFO: Processing pre-find-module-path hook 'hook-tkinter.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks/pre_find_module_path'
+141441 INFO: TclTkInfo: initializing cached Tcl/Tk info...
+143090 INFO: Processing standard module hook 'hook-_tkinter.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+166984 INFO: Processing standard module hook 'hook-fsspec.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+172619 INFO: Processing standard module hook 'hook-urllib3.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+175366 INFO: Processing standard module hook 'hook-rich.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+177909 INFO: Processing standard module hook 'hook-pygments.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+197765 INFO: Processing standard module hook 'hook-torchvision.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+197874 INFO: Processing standard module hook 'hook-torchvision.io.image.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+200698 INFO: Processing standard module hook 'hook-scipy.io.matlab.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+201529 INFO: Processing standard module hook 'hook-h5py.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+211648 INFO: Processing standard module hook 'hook-cv2.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+217258 INFO: Processing standard module hook 'hook-pyvista.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+220473 INFO: Processing standard module hook 'hook-vtkmodules.vtkWebCore.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+220557 INFO: Processing standard module hook 'hook-vtkmodules.vtkCommonMath.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+220631 INFO: Processing standard module hook 'hook-vtkmodules.vtkCommonTransforms.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+222858 INFO: Processing standard module hook 'hook-vtkmodules.vtkCommonDataModel.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+223113 INFO: Processing standard module hook 'hook-vtkmodules.vtkCommonExecutionModel.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+223194 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOCore.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+223379 INFO: Processing standard module hook 'hook-vtkmodules.vtkImagingCore.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+224034 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOImage.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+224050 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOXMLParser.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+224160 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOXML.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+224194 INFO: Processing standard module hook 'hook-vtkmodules.vtkCommonMisc.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+224872 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersCore.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+226304 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingCore.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+226441 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingContext2D.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+226465 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingFreeType.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+226487 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingSceneGraph.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+226496 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingVtkJS.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+226599 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOExport.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+226743 INFO: Processing standard module hook 'hook-vtkmodules.vtkWebGLExporter.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+227700 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersGeneral.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+227966 INFO: Processing standard module hook 'hook-vtkmodules.vtkChartsCore.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+228079 INFO: Processing standard module hook 'hook-vtkmodules.vtkInteractionStyle.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+228314 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersSources.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+230444 INFO: Processing standard module hook 'hook-vtkmodules.vtkInteractionWidgets.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+230509 INFO: Processing standard module hook 'hook-vtkmodules.vtkViewsCore.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+230691 INFO: Processing standard module hook 'hook-vtkmodules.vtkViewsInfovis.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+230774 INFO: Processing standard module hook 'hook-vtkmodules.vtkCommonComputationalGeometry.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+230798 INFO: Processing standard module hook 'hook-vtkmodules.vtkCommonSystem.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+230892 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersCellGrid.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+230907 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOCellGrid.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+231001 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOLegacy.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+231041 INFO: Processing standard module hook 'hook-vtkmodules.vtkDomainsChemistry.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+231049 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingHyperTreeGrid.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+231120 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingLabel.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+231134 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingUI.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+231600 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingOpenGL2.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+231634 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingContextOpenGL2.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+231785 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingVolume.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+231815 INFO: Processing standard module hook 'hook-vtkmodules.vtkImagingMath.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+231855 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingVolumeOpenGL2.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+231864 INFO: Processing standard module hook 'hook-vtkmodules.vtkViewsContext2D.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+231873 INFO: Processing standard module hook 'hook-vtkmodules.vtkSerializationManager.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+231883 INFO: Processing standard module hook 'hook-vtkmodules.vtkTestingSerialization.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+231905 INFO: Processing standard module hook 'hook-vtkmodules.vtkImagingColor.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+231918 INFO: Processing standard module hook 'hook-vtkmodules.vtkTestingRendering.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+231926 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingVRModels.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+232471 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingVR.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+232497 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingVolumeAMR.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+232501 INFO: Processing standard module hook 'hook-vtkmodules.vtkPythonContext2D.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+232599 INFO: Processing standard module hook 'hook-vtkmodules.vtkParallelCore.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+232658 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingParallel.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+232665 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingMatplotlib.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+232676 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingLOD.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+232723 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingLICOpenGL2.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+232744 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingImage.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+232787 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingGridAxes.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+232807 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingExternal.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+232815 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingCellGrid.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+232834 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOXdmf2.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+232839 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOVeraOut.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+232846 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOVPIC.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+232852 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOTecplotTable.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+232858 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOTRUCHAS.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+232865 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOSegY.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+232901 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOParallelXML.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+232926 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOLSDyna.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+232931 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOParallelLSDyna.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+233025 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOExodus.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+233038 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOParallelExodus.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+233055 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOPLY.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+233063 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOPIO.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+233068 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOMovie.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+233073 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOOggTheora.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+233078 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOOMF.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+233138 INFO: Processing standard module hook 'hook-vtkmodules.vtkIONetCDF.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+233145 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOMotionFX.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+233269 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOGeometry.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+233310 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOParallel.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+233346 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOMINC.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+233352 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOLANLX3D.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+233376 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOImport.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+233419 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOIOSS.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+233433 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOHDF.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+233441 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOH5part.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+233447 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOH5Rage.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+233458 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOGeoJSON.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+233464 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOFLUENTCFF.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+233476 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOVideo.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+233481 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOFDS.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+233531 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOInfovis.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+233546 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOExportPDF.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+233552 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingGL2PSOpenGL2.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+233568 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOExportGL2PS.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+233572 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOEngys.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+233604 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOEnSight.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+233610 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOERF.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+233618 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOCityGML.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+233635 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOChemistry.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+233650 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOCesium3DTiles.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+233654 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOCONVERGECFD.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+233677 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOCGNSReader.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+233683 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOAvmesh.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+233687 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOAsynchronous.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+233715 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOAMR.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+233741 INFO: Processing standard module hook 'hook-vtkmodules.vtkInteractionImage.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+233875 INFO: Processing standard module hook 'hook-vtkmodules.vtkInfovisLayout.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+233901 INFO: Processing standard module hook 'hook-vtkmodules.vtkImagingStencil.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+233920 INFO: Processing standard module hook 'hook-vtkmodules.vtkImagingStatistics.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+233983 INFO: Processing standard module hook 'hook-vtkmodules.vtkImagingGeneral.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+233989 INFO: Processing standard module hook 'hook-vtkmodules.vtkImagingOpenGL2.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+234029 INFO: Processing standard module hook 'hook-vtkmodules.vtkImagingMorphological.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+234053 INFO: Processing standard module hook 'hook-vtkmodules.vtkImagingFourier.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+234099 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOSQL.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+234971 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingAnnotation.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+235053 INFO: Processing standard module hook 'hook-vtkmodules.vtkImagingHybrid.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+235065 INFO: Processing standard module hook 'hook-vtkmodules.vtkGeovisCore.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+235070 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersTopology.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+235077 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersTensor.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+235093 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersTemporal.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+235107 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersSelection.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+235113 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersSMP.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+235117 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersPython.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+235127 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersProgrammable.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+235276 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersModeling.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+235452 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersPoints.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+235530 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersStatistics.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+235557 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersParallelStatistics.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+235575 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersImaging.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+235669 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersExtraction.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+235763 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersGeometry.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+235870 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersHybrid.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+236433 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersHyperTree.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+236464 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersTexture.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+236613 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersParallel.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+236628 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersParallelImaging.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+236672 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersParallelDIY2.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+236787 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersGeometryPreview.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+236904 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersFlowPaths.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+236939 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersAMR.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+236994 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersGeneric.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+237001 INFO: Processing standard module hook 'hook-vtkmodules.vtkDomainsChemistryOpenGL2.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+237005 INFO: Processing standard module hook 'hook-vtkmodules.vtkCommonPython.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+237022 INFO: Processing standard module hook 'hook-vtkmodules.vtkCommonColor.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+237059 INFO: Processing standard module hook 'hook-vtkmodules.vtkImagingSources.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+237182 INFO: Processing standard module hook 'hook-vtkmodules.vtkInfovisCore.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+237187 INFO: Processing standard module hook 'hook-vtkmodules.vtkAcceleratorsVTKmCore.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+237195 INFO: Processing standard module hook 'hook-vtkmodules.vtkAcceleratorsVTKmDataModel.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+237236 INFO: Processing standard module hook 'hook-vtkmodules.vtkAcceleratorsVTKmFilters.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+237297 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersVerdict.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+237312 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersReduction.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+238842 INFO: Processing standard module hook 'hook-imageio.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+242897 INFO: Processing standard module hook 'hook-charset_normalizer.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+249449 INFO: Processing standard module hook 'hook-imageio_ffmpeg.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+249845 INFO: Processing standard module hook 'hook-sounddevice.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+249943 WARNING: portaudio shared library not found - sounddevice will likely fail to work!
+250166 INFO: Analyzing hidden import 'export_onnx'
+250173 INFO: Analyzing hidden import 'infer_headless'
+250626 INFO: Analyzing hidden import 'discosim.__main__'
+252228 INFO: Analyzing hidden import 'discosim.avatar.autorig'
+252268 INFO: Analyzing hidden import 'discosim.avatar.bvh'
+252280 INFO: Analyzing hidden import 'discosim.ci'
+252281 INFO: Analyzing hidden import 'discosim.ci.seed'
+252299 INFO: Analyzing hidden import 'discosim.ci.smoke'
+252357 INFO: Analyzing hidden import 'discosim.har.classifier'
+252361 INFO: Analyzing hidden import 'discosim.har.session_app'
+252388 INFO: Analyzing hidden import 'discosim.ifx.stats'
+252403 INFO: Analyzing hidden import 'discosim.io.ros2_bridge'
+252411 INFO: Analyzing hidden import 'discosim.sionna.plot_result'
+252428 INFO: Analyzing hidden import 'discosim.sionna.sim_radar'
+252460 INFO: Analyzing hidden import 'discosim.tests.__main__'
+252466 INFO: Analyzing hidden import 'discosim.tests.test_characters'
+252495 INFO: Analyzing hidden import 'discosim.tests.test_config_registry'
+252501 INFO: Analyzing hidden import 'discosim.tests.test_dsp_parity'
+252505 INFO: Analyzing hidden import 'discosim.tests.test_engine'
+252508 INFO: Analyzing hidden import 'discosim.tests.test_features'
+252520 INFO: Analyzing hidden import 'discosim.tests.test_gesture'
+252533 INFO: Analyzing hidden import 'discosim.tests.test_gizmo_geom'
+252542 INFO: Analyzing hidden import 'discosim.tests.test_hand_gestures'
+252551 INFO: Analyzing hidden import 'discosim.tests.test_har'
+252566 INFO: Analyzing hidden import 'discosim.tests.test_idle'
+252571 INFO: Analyzing hidden import 'discosim.tests.test_ifx'
+252719 INFO: Analyzing hidden import 'discosim.tests.test_model_link'
+252727 INFO: Analyzing hidden import 'discosim.tests.test_radar_presets'
+252733 INFO: Analyzing hidden import 'discosim.tests.test_random_walk'
+252738 INFO: Analyzing hidden import 'discosim.tests.test_scene_editor'
+252756 INFO: Analyzing hidden import 'discosim.tests.test_sim_api'
+252767 INFO: Analyzing hidden import 'discosim.tests.test_sionna_export'
+252771 INFO: Analyzing hidden import 'discosim.tests.test_timing'
+252837 INFO: Analyzing hidden import 'discosim.tools.bench_devices'
+252870 INFO: Analyzing hidden import 'discosim.tools.bench_live'
+252876 INFO: Analyzing hidden import 'discosim.tools.check_depth'
+252888 INFO: Analyzing hidden import 'discosim.tools.check_depth_process'
+252893 INFO: Analyzing hidden import 'discosim.tools.clip_sheet'
+252901 INFO: Analyzing hidden import 'discosim.tools.export_har_model'
+252911 INFO: Analyzing hidden import 'discosim.tools.foot_diag'
+252916 INFO: Analyzing hidden import 'discosim.tools.foot_slide'
+252923 INFO: Analyzing hidden import 'discosim.tools.gesture_batch'
+252938 INFO: Analyzing hidden import 'discosim.tools.gesture_clips'
+252968 INFO: Analyzing hidden import 'discosim.tools.har_offline'
+252974 INFO: Analyzing hidden import 'discosim.tools.ifx_info'
+252984 INFO: Analyzing hidden import 'discosim.tools.ifx_real'
+252990 INFO: Analyzing hidden import 'discosim.tools.ifx_verify'
+253004 INFO: Analyzing hidden import 'discosim.tools.make_couch'
+253014 INFO: Analyzing hidden import 'discosim.tools.make_har_rooms'
+253022 INFO: Analyzing hidden import 'discosim.tools.render_env_check'
+253029 INFO: Analyzing hidden import 'discosim.tools.render_motion_strip'
+253034 INFO: Analyzing hidden import 'discosim.tools.replay_link'
+253040 INFO: Analyzing hidden import 'discosim.tools.test_engine'
+253044 INFO: Analyzing hidden import 'discosim.tools.test_v2'
+253052 INFO: Analyzing hidden import 'pyvista.__main__'
+256458 INFO: Analyzing hidden import 'pyvista.conftest'
+256462 INFO: Analyzing hidden import 'pyvista.core.static'
+256462 INFO: Analyzing hidden import 'pyvista.core.static.mesh_icons'
+256464 INFO: Analyzing hidden import 'pyvista.core.utilities.docs'
+256472 INFO: Analyzing hidden import 'pyvista.errors'
+256475 INFO: Analyzing hidden import 'pyvista.examples.download_3ds'
+256477 INFO: Analyzing hidden import 'pyvista.examples.gltf'
+256480 INFO: Analyzing hidden import 'pyvista.examples.vrml'
+256482 INFO: Analyzing hidden import 'pyvista.ext._autoenum'
+256496 INFO: Analyzing hidden import 'pyvista.ext._autoinherit'
+256516 INFO: Analyzing hidden import 'pyvista.ext.plot_directive'
+256547 INFO: Analyzing hidden import 'pyvista.ext.viewer_directive'
+256555 INFO: Analyzing hidden import 'pyvista.utilities.algorithms'
+256557 INFO: Analyzing hidden import 'pyvista.utilities.arrays'
+256558 INFO: Analyzing hidden import 'pyvista.utilities.cell_type_helper'
+256559 INFO: Analyzing hidden import 'pyvista.utilities.cells'
+256560 INFO: Analyzing hidden import 'pyvista.utilities.common'
+256561 INFO: Analyzing hidden import 'pyvista.utilities.docs'
+256562 INFO: Analyzing hidden import 'pyvista.utilities.errors'
+256564 INFO: Analyzing hidden import 'pyvista.utilities.features'
+256565 INFO: Analyzing hidden import 'pyvista.utilities.fileio'
+256566 INFO: Analyzing hidden import 'pyvista.utilities.geometric_objects'
+256567 INFO: Analyzing hidden import 'pyvista.utilities.helpers'
+256568 INFO: Analyzing hidden import 'pyvista.utilities.misc'
+256569 INFO: Analyzing hidden import 'pyvista.utilities.parametric_objects'
+256570 INFO: Analyzing hidden import 'pyvista.utilities.reader'
+256571 INFO: Analyzing hidden import 'pyvista.utilities.regression'
+256572 INFO: Analyzing hidden import 'pyvista.utilities.sphinx_gallery'
+256573 INFO: Analyzing hidden import 'pyvista.utilities.transformations'
+256574 INFO: Analyzing hidden import 'pyvista.utilities.wrappers'
+256575 INFO: Analyzing hidden import 'pyvista.utilities.xvfb'
+256576 INFO: Analyzing hidden import 'vtkmodules.all'
+256607 INFO: Analyzing hidden import 'vtkmodules.generate_pyi'
+256645 INFO: Analyzing hidden import 'vtkmodules.gtk'
+256647 INFO: Analyzing hidden import 'vtkmodules.gtk.GtkGLExtVTKRenderWindow'
+256675 INFO: Analyzing hidden import 'vtkmodules.gtk.GtkGLExtVTKRenderWindowInteractor'
+256691 INFO: Analyzing hidden import 'vtkmodules.gtk.GtkVTKRenderWindow'
+256717 INFO: Analyzing hidden import 'vtkmodules.gtk.GtkVTKRenderWindowInteractor'
+256733 INFO: Analyzing hidden import 'vtkmodules.libviskores_cont'
+256734 INFO: Analyzing hidden import 'vtkmodules.libviskores_cont_testing'
+256734 INFO: Analyzing hidden import 'vtkmodules.libviskores_filter_clean_grid'
+256735 INFO: Analyzing hidden import 'vtkmodules.libviskores_filter_connected_components'
+256735 INFO: Analyzing hidden import 'vtkmodules.libviskores_filter_contour'
+256736 INFO: Analyzing hidden import 'vtkmodules.libviskores_filter_core'
+256736 INFO: Analyzing hidden import 'vtkmodules.libviskores_filter_density_estimate'
+256737 INFO: Analyzing hidden import 'vtkmodules.libviskores_filter_entity_extraction'
+256737 INFO: Analyzing hidden import 'vtkmodules.libviskores_filter_field_conversion'
+256737 INFO: Analyzing hidden import 'vtkmodules.libviskores_filter_field_transform'
+256738 INFO: Analyzing hidden import 'vtkmodules.libviskores_filter_flow'
+256738 INFO: Analyzing hidden import 'vtkmodules.libviskores_filter_geometry_refinement'
+256739 INFO: Analyzing hidden import 'vtkmodules.libviskores_filter_image_processing'
+256739 INFO: Analyzing hidden import 'vtkmodules.libviskores_filter_mesh_info'
+256740 INFO: Analyzing hidden import 'vtkmodules.libviskores_filter_multi_block'
+256740 INFO: Analyzing hidden import 'vtkmodules.libviskores_filter_resampling'
+256741 INFO: Analyzing hidden import 'vtkmodules.libviskores_filter_uncertainty'
+256741 INFO: Analyzing hidden import 'vtkmodules.libviskores_filter_vector_analysis'
+256741 INFO: Analyzing hidden import 'vtkmodules.libviskores_filter_zfp'
+256742 INFO: Analyzing hidden import 'vtkmodules.libviskores_io'
+256742 INFO: Analyzing hidden import 'vtkmodules.libviskores_source'
+256743 INFO: Analyzing hidden import 'vtkmodules.libviskores_worklet'
+256743 INFO: Analyzing hidden import 'vtkmodules.libviskoresdiympi_nompi'
+256744 INFO: Analyzing hidden import 'vtkmodules.libvtkAcceleratorsVTKmCore'
+256744 INFO: Analyzing hidden import 'vtkmodules.libvtkAcceleratorsVTKmDataModel'
+256745 INFO: Analyzing hidden import 'vtkmodules.libvtkAcceleratorsVTKmFilters'
+256745 INFO: Analyzing hidden import 'vtkmodules.libvtkChartsCore'
+256745 INFO: Analyzing hidden import 'vtkmodules.libvtkCommonCache'
+256746 INFO: Analyzing hidden import 'vtkmodules.libvtkCommonColor'
+256746 INFO: Analyzing hidden import 'vtkmodules.libvtkCommonComputationalGeometry'
+256747 INFO: Analyzing hidden import 'vtkmodules.libvtkCommonCore'
+256747 INFO: Analyzing hidden import 'vtkmodules.libvtkCommonDataModel'
+256748 INFO: Analyzing hidden import 'vtkmodules.libvtkCommonExecutionModel'
+256748 INFO: Analyzing hidden import 'vtkmodules.libvtkCommonMath'
+256748 INFO: Analyzing hidden import 'vtkmodules.libvtkCommonMisc'
+256749 INFO: Analyzing hidden import 'vtkmodules.libvtkCommonPython'
+256749 INFO: Analyzing hidden import 'vtkmodules.libvtkCommonSystem'
+256750 INFO: Analyzing hidden import 'vtkmodules.libvtkCommonTransforms'
+256750 INFO: Analyzing hidden import 'vtkmodules.libvtkDICOMParser'
+256751 INFO: Analyzing hidden import 'vtkmodules.libvtkDomainsChemistry'
+256751 INFO: Analyzing hidden import 'vtkmodules.libvtkDomainsChemistryOpenGL2'
+256752 INFO: Analyzing hidden import 'vtkmodules.libvtkFiltersAMR'
+256752 INFO: Analyzing hidden import 'vtkmodules.libvtkFiltersCellGrid'
+256752 INFO: Analyzing hidden import 'vtkmodules.libvtkFiltersCore'
+256753 INFO: Analyzing hidden import 'vtkmodules.libvtkFiltersExtraction'
+256753 INFO: Analyzing hidden import 'vtkmodules.libvtkFiltersFlowPaths'
+256754 INFO: Analyzing hidden import 'vtkmodules.libvtkFiltersGeneral'
+256754 INFO: Analyzing hidden import 'vtkmodules.libvtkFiltersGeneric'
+256755 INFO: Analyzing hidden import 'vtkmodules.libvtkFiltersGeometry'
+256755 INFO: Analyzing hidden import 'vtkmodules.libvtkFiltersGeometryPreview'
+256756 INFO: Analyzing hidden import 'vtkmodules.libvtkFiltersHybrid'
+256756 INFO: Analyzing hidden import 'vtkmodules.libvtkFiltersHyperTree'
+256756 INFO: Analyzing hidden import 'vtkmodules.libvtkFiltersImaging'
+256757 INFO: Analyzing hidden import 'vtkmodules.libvtkFiltersMeshing'
+256757 INFO: Analyzing hidden import 'vtkmodules.libvtkFiltersModeling'
+256758 INFO: Analyzing hidden import 'vtkmodules.libvtkFiltersParallel'
+256758 INFO: Analyzing hidden import 'vtkmodules.libvtkFiltersParallelDIY2'
+256759 INFO: Analyzing hidden import 'vtkmodules.libvtkFiltersParallelImaging'
+256759 INFO: Analyzing hidden import 'vtkmodules.libvtkFiltersParallelStatistics'
+256760 INFO: Analyzing hidden import 'vtkmodules.libvtkFiltersPoints'
+256760 INFO: Analyzing hidden import 'vtkmodules.libvtkFiltersProgrammable'
+256760 INFO: Analyzing hidden import 'vtkmodules.libvtkFiltersPython'
+256761 INFO: Analyzing hidden import 'vtkmodules.libvtkFiltersReduction'
+256761 INFO: Analyzing hidden import 'vtkmodules.libvtkFiltersSMP'
+256762 INFO: Analyzing hidden import 'vtkmodules.libvtkFiltersSelection'
+256762 INFO: Analyzing hidden import 'vtkmodules.libvtkFiltersSources'
+256763 INFO: Analyzing hidden import 'vtkmodules.libvtkFiltersStatistics'
+256763 INFO: Analyzing hidden import 'vtkmodules.libvtkFiltersTemporal'
+256764 INFO: Analyzing hidden import 'vtkmodules.libvtkFiltersTensor'
+256764 INFO: Analyzing hidden import 'vtkmodules.libvtkFiltersTexture'
+256765 INFO: Analyzing hidden import 'vtkmodules.libvtkFiltersTopology'
+256765 INFO: Analyzing hidden import 'vtkmodules.libvtkFiltersVerdict'
+256765 INFO: Analyzing hidden import 'vtkmodules.libvtkGeovisCore'
+256766 INFO: Analyzing hidden import 'vtkmodules.libvtkIOAMR'
+256766 INFO: Analyzing hidden import 'vtkmodules.libvtkIOAsynchronous'
+256767 INFO: Analyzing hidden import 'vtkmodules.libvtkIOAvmesh'
+256767 INFO: Analyzing hidden import 'vtkmodules.libvtkIOCGNSReader'
+256768 INFO: Analyzing hidden import 'vtkmodules.libvtkIOCONVERGECFD'
+256768 INFO: Analyzing hidden import 'vtkmodules.libvtkIOCellGrid'
+256769 INFO: Analyzing hidden import 'vtkmodules.libvtkIOCesium3DTiles'
+256769 INFO: Analyzing hidden import 'vtkmodules.libvtkIOChemistry'
+256770 INFO: Analyzing hidden import 'vtkmodules.libvtkIOCityGML'
+256770 INFO: Analyzing hidden import 'vtkmodules.libvtkIOCore'
+256771 INFO: Analyzing hidden import 'vtkmodules.libvtkIOERF'
+256771 INFO: Analyzing hidden import 'vtkmodules.libvtkIOEnSight'
+256771 INFO: Analyzing hidden import 'vtkmodules.libvtkIOEngys'
+256772 INFO: Analyzing hidden import 'vtkmodules.libvtkIOExodus'
+256772 INFO: Analyzing hidden import 'vtkmodules.libvtkIOExport'
+256773 INFO: Analyzing hidden import 'vtkmodules.libvtkIOExportGL2PS'
+256773 INFO: Analyzing hidden import 'vtkmodules.libvtkIOExportPDF'
+256774 INFO: Analyzing hidden import 'vtkmodules.libvtkIOFDS'
+256774 INFO: Analyzing hidden import 'vtkmodules.libvtkIOFLUENTCFF'
+256775 INFO: Analyzing hidden import 'vtkmodules.libvtkIOGeoJSON'
+256775 INFO: Analyzing hidden import 'vtkmodules.libvtkIOGeometry'
+256776 INFO: Analyzing hidden import 'vtkmodules.libvtkIOH5Rage'
+256776 INFO: Analyzing hidden import 'vtkmodules.libvtkIOH5part'
+256776 INFO: Analyzing hidden import 'vtkmodules.libvtkIOHDF'
+256777 INFO: Analyzing hidden import 'vtkmodules.libvtkIOIOSS'
+256777 INFO: Analyzing hidden import 'vtkmodules.libvtkIOImage'
+256778 INFO: Analyzing hidden import 'vtkmodules.libvtkIOImport'
+256778 INFO: Analyzing hidden import 'vtkmodules.libvtkIOInfovis'
+256779 INFO: Analyzing hidden import 'vtkmodules.libvtkIOLANLX3D'
+256779 INFO: Analyzing hidden import 'vtkmodules.libvtkIOLSDyna'
+256780 INFO: Analyzing hidden import 'vtkmodules.libvtkIOLegacy'
+256780 INFO: Analyzing hidden import 'vtkmodules.libvtkIOMINC'
+256781 INFO: Analyzing hidden import 'vtkmodules.libvtkIOMotionFX'
+256781 INFO: Analyzing hidden import 'vtkmodules.libvtkIOMovie'
+256782 INFO: Analyzing hidden import 'vtkmodules.libvtkIONetCDF'
+256782 INFO: Analyzing hidden import 'vtkmodules.libvtkIOOMF'
+256782 INFO: Analyzing hidden import 'vtkmodules.libvtkIOOggTheora'
+256783 INFO: Analyzing hidden import 'vtkmodules.libvtkIOPIO'
+256783 INFO: Analyzing hidden import 'vtkmodules.libvtkIOPLY'
+256784 INFO: Analyzing hidden import 'vtkmodules.libvtkIOParallel'
+256784 INFO: Analyzing hidden import 'vtkmodules.libvtkIOParallelExodus'
+256785 INFO: Analyzing hidden import 'vtkmodules.libvtkIOParallelLSDyna'
+256785 INFO: Analyzing hidden import 'vtkmodules.libvtkIOParallelXML'
+256786 INFO: Analyzing hidden import 'vtkmodules.libvtkIOSQL'
+256786 INFO: Analyzing hidden import 'vtkmodules.libvtkIOSegY'
+256787 INFO: Analyzing hidden import 'vtkmodules.libvtkIOTRUCHAS'
+256787 INFO: Analyzing hidden import 'vtkmodules.libvtkIOTecplotTable'
+256788 INFO: Analyzing hidden import 'vtkmodules.libvtkIOVPIC'
+256788 INFO: Analyzing hidden import 'vtkmodules.libvtkIOVeraOut'
+256789 INFO: Analyzing hidden import 'vtkmodules.libvtkIOVideo'
+256789 INFO: Analyzing hidden import 'vtkmodules.libvtkIOXML'
+256789 INFO: Analyzing hidden import 'vtkmodules.libvtkIOXMLParser'
+256790 INFO: Analyzing hidden import 'vtkmodules.libvtkIOXdmf2'
+256790 INFO: Analyzing hidden import 'vtkmodules.libvtkImagingColor'
+256791 INFO: Analyzing hidden import 'vtkmodules.libvtkImagingCore'
+256791 INFO: Analyzing hidden import 'vtkmodules.libvtkImagingFourier'
+256792 INFO: Analyzing hidden import 'vtkmodules.libvtkImagingGeneral'
+256792 INFO: Analyzing hidden import 'vtkmodules.libvtkImagingHybrid'
+256793 INFO: Analyzing hidden import 'vtkmodules.libvtkImagingMath'
+256793 INFO: Analyzing hidden import 'vtkmodules.libvtkImagingMorphological'
+256794 INFO: Analyzing hidden import 'vtkmodules.libvtkImagingOpenGL2'
+256794 INFO: Analyzing hidden import 'vtkmodules.libvtkImagingSources'
+256795 INFO: Analyzing hidden import 'vtkmodules.libvtkImagingStatistics'
+256795 INFO: Analyzing hidden import 'vtkmodules.libvtkImagingStencil'
+256796 INFO: Analyzing hidden import 'vtkmodules.libvtkInfovisCore'
+256796 INFO: Analyzing hidden import 'vtkmodules.libvtkInfovisLayout'
+256797 INFO: Analyzing hidden import 'vtkmodules.libvtkInteractionImage'
+256797 INFO: Analyzing hidden import 'vtkmodules.libvtkInteractionStyle'
+256798 INFO: Analyzing hidden import 'vtkmodules.libvtkInteractionWidgets'
+256798 INFO: Analyzing hidden import 'vtkmodules.libvtkParallelCore'
+256799 INFO: Analyzing hidden import 'vtkmodules.libvtkParallelDIY'
+256799 INFO: Analyzing hidden import 'vtkmodules.libvtkPythonContext2D'
+256800 INFO: Analyzing hidden import 'vtkmodules.libvtkRenderingAnnotation'
+256800 INFO: Analyzing hidden import 'vtkmodules.libvtkRenderingCellGrid'
+256801 INFO: Analyzing hidden import 'vtkmodules.libvtkRenderingContext2D'
+256801 INFO: Analyzing hidden import 'vtkmodules.libvtkRenderingContextOpenGL2'
+256801 INFO: Analyzing hidden import 'vtkmodules.libvtkRenderingCore'
+256802 INFO: Analyzing hidden import 'vtkmodules.libvtkRenderingExternal'
+256802 INFO: Analyzing hidden import 'vtkmodules.libvtkRenderingFreeType'
+256803 INFO: Analyzing hidden import 'vtkmodules.libvtkRenderingGL2PSOpenGL2'
+256803 INFO: Analyzing hidden import 'vtkmodules.libvtkRenderingGridAxes'
+256804 INFO: Analyzing hidden import 'vtkmodules.libvtkRenderingHyperTreeGrid'
+256804 INFO: Analyzing hidden import 'vtkmodules.libvtkRenderingImage'
+256805 INFO: Analyzing hidden import 'vtkmodules.libvtkRenderingLICOpenGL2'
+256805 INFO: Analyzing hidden import 'vtkmodules.libvtkRenderingLOD'
+256806 INFO: Analyzing hidden import 'vtkmodules.libvtkRenderingLabel'
+256806 INFO: Analyzing hidden import 'vtkmodules.libvtkRenderingMatplotlib'
+256807 INFO: Analyzing hidden import 'vtkmodules.libvtkRenderingOpenGL2'
+256807 INFO: Analyzing hidden import 'vtkmodules.libvtkRenderingParallel'
+256808 INFO: Analyzing hidden import 'vtkmodules.libvtkRenderingSceneGraph'
+256808 INFO: Analyzing hidden import 'vtkmodules.libvtkRenderingUI'
+256809 INFO: Analyzing hidden import 'vtkmodules.libvtkRenderingVR'
+256809 INFO: Analyzing hidden import 'vtkmodules.libvtkRenderingVRModels'
+256810 INFO: Analyzing hidden import 'vtkmodules.libvtkRenderingVolume'
+256810 INFO: Analyzing hidden import 'vtkmodules.libvtkRenderingVolumeAMR'
+256811 INFO: Analyzing hidden import 'vtkmodules.libvtkRenderingVolumeOpenGL2'
+256811 INFO: Analyzing hidden import 'vtkmodules.libvtkRenderingVtkJS'
+256812 INFO: Analyzing hidden import 'vtkmodules.libvtkRenderingWebXR'
+256812 INFO: Analyzing hidden import 'vtkmodules.libvtkSerializationManager'
+256813 INFO: Analyzing hidden import 'vtkmodules.libvtkTestingCore'
+256813 INFO: Analyzing hidden import 'vtkmodules.libvtkTestingDataModel'
+256814 INFO: Analyzing hidden import 'vtkmodules.libvtkTestingGenericBridge'
+256814 INFO: Analyzing hidden import 'vtkmodules.libvtkTestingIOSQL'
+256815 INFO: Analyzing hidden import 'vtkmodules.libvtkTestingRendering'
+256815 INFO: Analyzing hidden import 'vtkmodules.libvtkTestingSerialization'
+256815 INFO: Analyzing hidden import 'vtkmodules.libvtkUtilitiesBenchmarks'
+256816 INFO: Analyzing hidden import 'vtkmodules.libvtkViewsContext2D'
+256816 INFO: Analyzing hidden import 'vtkmodules.libvtkViewsCore'
+256817 INFO: Analyzing hidden import 'vtkmodules.libvtkViewsInfovis'
+256817 INFO: Analyzing hidden import 'vtkmodules.libvtkWebCore'
+256818 INFO: Analyzing hidden import 'vtkmodules.libvtkWebGLExporter'
+256818 INFO: Analyzing hidden import 'vtkmodules.libvtkWrappingTools'
+256819 INFO: Analyzing hidden import 'vtkmodules.libvtkcgns'
+256819 INFO: Analyzing hidden import 'vtkmodules.libvtkexodusII'
+256820 INFO: Analyzing hidden import 'vtkmodules.libvtkexpat'
+256820 INFO: Analyzing hidden import 'vtkmodules.libvtkfmt'
+256821 INFO: Analyzing hidden import 'vtkmodules.libvtkfreetype'
+256821 INFO: Analyzing hidden import 'vtkmodules.libvtkgl2ps'
+256822 INFO: Analyzing hidden import 'vtkmodules.libvtkglad'
+256823 INFO: Analyzing hidden import 'vtkmodules.libvtkh5hut'
+256823 INFO: Analyzing hidden import 'vtkmodules.libvtkhdf5'
+256824 INFO: Analyzing hidden import 'vtkmodules.libvtkhdf5_hl'
+256824 INFO: Analyzing hidden import 'vtkmodules.libvtkioss'
+256825 INFO: Analyzing hidden import 'vtkmodules.libvtkjpeg'
+256825 INFO: Analyzing hidden import 'vtkmodules.libvtkjsoncpp'
+256826 INFO: Analyzing hidden import 'vtkmodules.libvtkkissfft'
+256826 INFO: Analyzing hidden import 'vtkmodules.libvtklibharu'
+256827 INFO: Analyzing hidden import 'vtkmodules.libvtklibproj'
+256827 INFO: Analyzing hidden import 'vtkmodules.libvtklibxml2'
+256828 INFO: Analyzing hidden import 'vtkmodules.libvtkloguru'
+256828 INFO: Analyzing hidden import 'vtkmodules.libvtklz4'
+256829 INFO: Analyzing hidden import 'vtkmodules.libvtklzma'
+256829 INFO: Analyzing hidden import 'vtkmodules.libvtkmetaio'
+256830 INFO: Analyzing hidden import 'vtkmodules.libvtknetcdf'
+256830 INFO: Analyzing hidden import 'vtkmodules.libvtkogg'
+256831 INFO: Analyzing hidden import 'vtkmodules.libvtkpng'
+256831 INFO: Analyzing hidden import 'vtkmodules.libvtkpugixml'
+256832 INFO: Analyzing hidden import 'vtkmodules.libvtkscn'
+256832 INFO: Analyzing hidden import 'vtkmodules.libvtksqlite'
+256833 INFO: Analyzing hidden import 'vtkmodules.libvtksys'
+256833 INFO: Analyzing hidden import 'vtkmodules.libvtktheora'
+256834 INFO: Analyzing hidden import 'vtkmodules.libvtktiff'
+256835 INFO: Analyzing hidden import 'vtkmodules.libvtktoken'
+256835 INFO: Analyzing hidden import 'vtkmodules.libvtkverdict'
+256836 INFO: Analyzing hidden import 'vtkmodules.libvtkvpic'
+256836 INFO: Analyzing hidden import 'vtkmodules.libvtkx11'
+256837 INFO: Analyzing hidden import 'vtkmodules.libvtkxdmf2'
+256838 INFO: Analyzing hidden import 'vtkmodules.libvtkzlib'
+256838 INFO: Analyzing hidden import 'vtkmodules.numpy_interface._vtk_array_mixin'
+256850 INFO: Analyzing hidden import 'vtkmodules.numpy_interface.algorithms'
+256953 INFO: Analyzing hidden import 'vtkmodules.numpy_interface.array_overrides'
+257220 INFO: Analyzing hidden import 'vtkmodules.numpy_interface.utils'
+257234 INFO: Analyzing hidden import 'vtkmodules.numpy_interface.vtk_partitioned_array'
+257449 INFO: Analyzing hidden import 'vtkmodules.qt'
+257452 INFO: Analyzing hidden import 'vtkmodules.qt.QVTKRenderWindowInteractor'
+257494 INFO: Analyzing hidden import 'vtkmodules.test'
+257496 INFO: Analyzing hidden import 'vtkmodules.test.BlackBox'
+257964 INFO: Analyzing hidden import 'vtkmodules.test.ErrorObserver'
+257968 INFO: Analyzing hidden import 'vtkmodules.test.Testing'
+257987 INFO: Analyzing hidden import 'vtkmodules.test.rtImageTest'
+257995 INFO: Analyzing hidden import 'vtkmodules.tk'
+257997 INFO: Analyzing hidden import 'vtkmodules.tk.vtkLoadPythonTkWidgets'
+258002 INFO: Analyzing hidden import 'vtkmodules.tk.vtkTkImageViewerWidget'
+258021 INFO: Analyzing hidden import 'vtkmodules.tk.vtkTkPhotoImage'
+258023 INFO: Analyzing hidden import 'vtkmodules.tk.vtkTkRenderWidget'
+258045 INFO: Analyzing hidden import 'vtkmodules.tk.vtkTkRenderWindowInteractor'
+258070 INFO: Analyzing hidden import 'vtkmodules.util.colors'
+258086 INFO: Analyzing hidden import 'vtkmodules.util.data_array_selection'
+258091 INFO: Analyzing hidden import 'vtkmodules.util.execution_model'
+258107 INFO: Analyzing hidden import 'vtkmodules.util.keys'
+258111 INFO: Analyzing hidden import 'vtkmodules.util.vtkImageExportToArray'
+258117 INFO: Analyzing hidden import 'vtkmodules.util.vtkImageImportFromArray'
+258125 INFO: Analyzing hidden import 'vtkmodules.util.xarray_support'
+258150 INFO: Analyzing hidden import 'vtkmodules.web'
+258153 INFO: Analyzing hidden import 'vtkmodules.web.camera'
+258195 INFO: Analyzing hidden import 'vtkmodules.web.dataset_builder'
+258241 INFO: Analyzing hidden import 'vtkmodules.web.errors'
+258243 INFO: Analyzing hidden import 'vtkmodules.web.protocols'
+258346 INFO: Analyzing hidden import 'vtkmodules.web.testing'
+258369 INFO: Analyzing hidden import 'vtkmodules.web.utils'
+258380 INFO: Analyzing hidden import 'vtkmodules.web.venv'
+258383 INFO: Analyzing hidden import 'vtkmodules.web.vtkjs_helper'
+258400 INFO: Analyzing hidden import 'vtkmodules.web.wslink'
+258403 INFO: Analyzing hidden import 'vtkmodules.wx'
+258404 INFO: Analyzing hidden import 'vtkmodules.wx.wxVTKRenderWindow'
+258436 INFO: Analyzing hidden import 'vtkmodules.wx.wxVTKRenderWindowInteractor'
+258461 INFO: Processing module hooks (post-graph stage)...
+260970 WARNING: Hidden import "pycparser.lextab" not found!
+260970 WARNING: Hidden import "pycparser.yacctab" not found!
+265301 INFO: Processing pre-safe-import-module hook 'hook-tensorflow.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/pre_safe_import_module'
+279436 INFO: Processing standard module hook 'hook-_tkinter.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+279437 INFO: Processing standard module hook 'hook-matplotlib.backends.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+279437 INFO: Matplotlib backend selection method: automatic discovery of used backends
+279464 INFO: Discovered Matplotlib backend(s) via `matplotlib.use()` call in module 'sympy.testing.runtests': ['Agg', 'Agg']
+279492 INFO: Discovered Matplotlib backend(s) via `matplotlib.use()` call in module 'snapshots': ['Agg']
+279500 INFO: Discovered Matplotlib backend(s) via `matplotlib.use()` call in module 'sim_bench': ['Agg']
+279503 INFO: Discovered Matplotlib backend(s) via `matplotlib.use()` call in module 'har_sim_bench': ['Agg', 'Agg']
+279511 INFO: Discovered Matplotlib backend(s) via `matplotlib.use()` call in module '/home/cj/AIDisco/JetsonCA/simbench/src/multimodalhar/ci/sim_bench/sim_bench.py': ['Agg']
+279538 INFO: Discovered Matplotlib backend(s) via `matplotlib.use()` call in module 'discosim.avatar.autorig': ['Agg']
+279541 INFO: Discovered Matplotlib backend(s) via `matplotlib.use()` call in module 'discosim.ci.smoke': ['Agg']
+279542 INFO: Discovered Matplotlib backend(s) via `matplotlib.use()` call in module 'discosim.sionna.plot_result': ['Agg']
+279543 INFO: Discovered Matplotlib backend(s) via `matplotlib.use()` call in module 'discosim.tools.timing_check': ['Agg']
+279545 INFO: Discovered Matplotlib backend(s) via `matplotlib.use()` call in module 'discosim.tools.fit_timing': ['Agg']
+279545 INFO: Discovered Matplotlib backend(s) via `matplotlib.use()` call in module 'discosim.tools.clip_sheet': ['Agg']
+279546 INFO: Discovered Matplotlib backend(s) via `matplotlib.use()` call in module 'pyvista.conftest': ['Agg']
+279572 INFO: Discovered Matplotlib backend(s) via `matplotlib.use()` call in module 'imageio.plugins._tifffile': ['TkAgg']
+279572 INFO: The following Matplotlib backends were discovered by scanning for `matplotlib.use()` calls: ['Agg', 'TkAgg']. If your backend of choice is not in this list, either add a `matplotlib.use()` call to your code, or configure the backend collection via hook options (see: https://pyinstaller.org/en/stable/hooks-config.html#matplotlib-hooks).
+280248 INFO: Selected matplotlib backends: ['Agg', 'TkAgg']
+280249 INFO: Extra dists for selected matplotlib backends: []
+281332 INFO: Processing standard module hook 'hook-PIL.SpiderImagePlugin.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+286963 INFO: Performing binary vs. data reclassification (1677 entries)
+290212 INFO: Looking for ctypes DLLs
+290380 WARNING: Library user32 required via ctypes not found
+290515 WARNING: Library libhiprtc.so required via ctypes not found
+290538 WARNING: Library libamdhip64.so required via ctypes not found
+290664 WARNING: Library shell32 required via ctypes not found
+290686 WARNING: Library ole32 required via ctypes not found
+290759 WARNING: Ignoring /usr/lib64/libgomp.so.1 imported from /home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/torch/_inductor/codecache.py - only basenames are supported with ctypes imports!
+290870 WARNING: Library ntdll required via ctypes not found
+291114 INFO: Analyzing run-time hooks ...
+291199 INFO: Including run-time hook 'pyi_rth_inspect.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks/rthooks'
+291204 INFO: Including run-time hook 'pyi_rth_pkgutil.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks/rthooks'
+291208 INFO: Including run-time hook 'pyi_rth_setuptools.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks/rthooks'
+291210 INFO: Including run-time hook 'pyi_rth_traitlets.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/rthooks'
+291215 INFO: Including run-time hook 'pyi_rth_multiprocessing.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks/rthooks'
+291220 INFO: Including run-time hook 'pyi_rth_mplconfig.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks/rthooks'
+291222 INFO: Processing pre-find-module-path hook 'hook-_pyi_rth_utils.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks/pre_find_module_path'
+291224 INFO: Processing standard module hook 'hook-_pyi_rth_utils.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+291228 INFO: Including run-time hook 'pyi_rth__tkinter.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks/rthooks'
+291654 INFO: Creating base_library.zip...
+291717 INFO: Looking for dynamic libraries
+307011 INFO: Missing dependency handling: skipping symbolic link from 'torch/lib/libc10.so' to top-level application directory due to source path matching one of symlink suppression path patterns.
+307011 INFO: Missing dependency handling: skipping symbolic link from 'torch/lib/libtorch_cpu.so' to top-level application directory due to source path matching one of symlink suppression path patterns.
+307011 INFO: Missing dependency handling: skipping symbolic link from 'torch/lib/libc10.so' to top-level application directory due to source path matching one of symlink suppression path patterns.
+307012 INFO: Missing dependency handling: skipping symbolic link from 'torch/lib/libtorch_cpu.so' to top-level application directory due to source path matching one of symlink suppression path patterns.
+307012 INFO: Missing dependency handling: skipping symbolic link from 'torch/lib/libtorch_cuda.so' to top-level application directory due to source path matching one of symlink suppression path patterns.
+307012 INFO: Missing dependency handling: skipping symbolic link from 'torch/lib/libc10_cuda.so' to top-level application directory due to source path matching one of symlink suppression path patterns.
+307529 INFO: Warnings written to /home/cj/AIDisco/JetsonCA/simbench/src/multimodalhar/build/multimodalhar-simbench-linux-arm64/sim_bench/warn-sim_bench.txt
+308564 INFO: Graph cross-reference written to /home/cj/AIDisco/JetsonCA/simbench/src/multimodalhar/build/multimodalhar-simbench-linux-arm64/sim_bench/xref-sim_bench.html
+309151 INFO: checking PYZ
+309151 INFO: Building PYZ because PYZ-00.toc is non existent
+309151 INFO: Building PYZ (ZlibArchive) /home/cj/AIDisco/JetsonCA/simbench/src/multimodalhar/build/multimodalhar-simbench-linux-arm64/sim_bench/PYZ-00.pyz
+316725 INFO: Building PYZ (ZlibArchive) /home/cj/AIDisco/JetsonCA/simbench/src/multimodalhar/build/multimodalhar-simbench-linux-arm64/sim_bench/PYZ-00.pyz completed successfully.
+317008 INFO: checking PKG
+317008 INFO: Building PKG because PKG-00.toc is non existent
+317008 INFO: Building PKG (CArchive) sim_bench.pkg
+317116 INFO: Building PKG (CArchive) sim_bench.pkg completed successfully.
+317118 INFO: Bootloader /home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/bootloader/Linux-64bit-arm/run
+317118 INFO: checking EXE
+317118 INFO: Building EXE because EXE-00.toc is non existent
+317118 INFO: Building EXE from EXE-00.toc
+317118 INFO: Copying bootloader EXE to /home/cj/AIDisco/JetsonCA/simbench/src/multimodalhar/build/multimodalhar-simbench-linux-arm64/sim_bench/sim_bench
+317118 INFO: Appending PKG archive to custom ELF section in EXE
+317251 INFO: Building EXE from EXE-00.toc completed successfully.
+317349 INFO: checking COLLECT
+317350 INFO: Building COLLECT because COLLECT-00.toc is non existent
+317350 INFO: Building COLLECT COLLECT-00.toc
+443009 INFO: Building COLLECT COLLECT-00.toc completed successfully.
+443226 INFO: Build complete! The results are available in: /home/cj/AIDisco/JetsonCA/simbench/src/multimodalhar/dist/multimodalhar-simbench-linux-arm64
+warning: person detector weights not bundled (RuntimeError: operator torchvision::nms does not exist); the har_sim bench downloads them on first run
+DiscoSim profile: scope multimodal, features ['optical', 'render']
+PyInstaller --noconfirm --clean --onedir --console --name sim_bench --distpath /home/cj/AIDisco/JetsonCA/simbench/src/multimodalhar/dist/multimodalhar-simbench-linux-arm64 --workpath /home/cj/AIDisco/JetsonCA/simbench/src/multimodalhar/build/multimodalhar-simbench-linux-arm64 --specpath /home/cj/AIDisco/JetsonCA/simbench/src/multimodalhar/build ...
+bundle /home/cj/AIDisco/JetsonCA/simbench/src/multimodalhar/dist/multimodalhar-simbench-linux-arm64/sim_bench
+-- build gestureedge
+1767 INFO: PyInstaller: 6.22.3, contrib hooks: 2026.10
+1767 INFO: Python: 3.10.20 (conda)
+1770 INFO: Platform: Linux-5.15.148-tegra-aarch64-with-glibc2.35
+1771 INFO: Python environment: /home/cj/miniforge3/envs/lecture_radar_systems
+1771 INFO: wrote /home/cj/AIDisco/JetsonCA/simbench/src/gestureedge/build/sim_bench.spec
+1774 INFO: Removing temporary files and cleaning cache in /home/cj/.cache/pyinstaller
+3818 INFO: Module search paths (PYTHONPATH):
+['/home/cj/AIDisco/JetsonCA/simbench/src/DiscoSim',
+ '/home/cj/AIDisco/JetsonCA/simbench/src/gestureedge/ci/sim_bench',
+ '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python310.zip',
+ '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10',
+ '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/lib-dynload',
+ '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages',
+ '/home/cj/AIDisco/JetsonCA/simbench/src/gestureedge/ci/sim_bench',
+ '/home/cj/AIDisco/JetsonCA/simbench/src/gestureedge',
+ '/home/cj/AIDisco/JetsonCA/simbench/src/DiscoSim']
+6044 INFO: Appending 'datas' from .spec
+6080 INFO: checking Analysis
+6081 INFO: Building Analysis because Analysis-00.toc is non existent
+6081 INFO: Looking for Python shared library...
+6081 INFO: Using Python shared library: /home/cj/miniforge3/envs/lecture_radar_systems/lib/libpython3.10.so.1.0
+6081 INFO: Running Analysis Analysis-00.toc
+6081 INFO: Target bytecode optimization level: 0
+6082 INFO: Initializing module dependency graph...
+6083 INFO: Initializing module graph hook caches...
+6108 INFO: Analyzing modules for base_library.zip ...
+10455 INFO: Processing standard module hook 'hook-heapq.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+10601 INFO: Processing standard module hook 'hook-encodings.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+14358 INFO: Processing standard module hook 'hook-math.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+14844 INFO: Processing standard module hook 'hook-pickle.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+17438 INFO: Caching module dependency graph...
+17544 INFO: Analyzing /home/cj/AIDisco/JetsonCA/simbench/src/gestureedge/ci/sim_bench/sim_bench.py
+17994 INFO: Processing standard module hook 'hook-platform.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+18012 INFO: Processing standard module hook 'hook-numpy.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+18054 WARNING: Conda distribution '__unix', dependency of 'numpy', was not found. If you installed this distribution with pip then you may ignore this warning.
+19109 INFO: Processing standard module hook 'hook-difflib.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+19531 INFO: Processing standard module hook 'hook-multiprocessing.util.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+19992 INFO: Processing standard module hook 'hook-xml.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+20295 INFO: Processing standard module hook 'hook-_ctypes.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+21070 INFO: Processing standard module hook 'hook-sysconfig.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+21917 INFO: Processing standard module hook 'hook-webbrowser.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+22001 INFO: Processing standard module hook 'hook-psutil.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+25616 INFO: Processing standard module hook 'hook-torch.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+5525 WARNING: Failed to collect submodules for 'torch.utils.tensorboard' because importing 'torch.utils.tensorboard' raised: ModuleNotFoundError: No module named 'tensorboard'
+/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/utils/hooks/__init__.py:665: DeprecationWarning: `torch.distributed._sharding_spec` will be deprecated, use `torch.distributed._shard.sharding_spec` instead
+  __import__(name)
+/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/utils/hooks/__init__.py:665: DeprecationWarning: `torch.distributed._sharded_tensor` will be deprecated, use `torch.distributed._shard.sharded_tensor` instead
+  __import__(name)
+/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/utils/hooks/__init__.py:665: DeprecationWarning: `torch.distributed._shard.checkpoint` will be deprecated, use `torch.distributed.checkpoint` instead
+  __import__(name)
+45937 INFO: hook-torch: inferred hidden imports for CUDA libraries: []
+45945 INFO: Processing pre-safe-import-module hook 'hook-typing_extensions.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks/pre_safe_import_module'
+45947 INFO: SetuptoolsInfo: initializing cached setuptools info...
+51393 INFO: Processing standard module hook 'hook-matplotlib.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+52024 INFO: Processing pre-safe-import-module hook 'hook-packaging.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks/pre_safe_import_module'
+52468 INFO: Processing pre-safe-import-module hook 'hook-gi.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks/pre_safe_import_module'
+52875 INFO: Processing standard module hook 'hook-matplotlib.backend_bases.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+53415 INFO: Processing standard module hook 'hook-PIL.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+53579 INFO: Processing standard module hook 'hook-PIL.Image.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+55606 INFO: Processing standard module hook 'hook-xml.etree.cElementTree.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+55735 INFO: Processing standard module hook 'hook-xml.dom.domreg.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+56721 INFO: Processing standard module hook 'hook-PIL.ImageFilter.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+58269 INFO: Processing standard module hook 'hook-jinja2.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+59454 INFO: Processing standard module hook 'hook-matplotlib.backends.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+59604 INFO: Processing standard module hook 'hook-matplotlib.pyplot.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+60133 INFO: Processing standard module hook 'hook-matplotlib.figure.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+62073 INFO: Processing standard module hook 'hook-dateutil.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+62202 INFO: Processing pre-safe-import-module hook 'hook-six.moves.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks/pre_safe_import_module'
+64920 INFO: Processing standard module hook 'hook-certifi.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+84507 INFO: Processing standard module hook 'hook-scipy.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+84707 INFO: Processing standard module hook 'hook-pycparser.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+84947 INFO: Processing standard module hook 'hook-setuptools.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+84969 INFO: Processing pre-safe-import-module hook 'hook-distutils.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks/pre_safe_import_module'
+84970 INFO: Processing pre-find-module-path hook 'hook-distutils.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks/pre_find_module_path'
+85380 INFO: Processing standard module hook 'hook-distutils.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+85417 INFO: Processing standard module hook 'hook-distutils.util.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+85482 INFO: Processing standard module hook 'hook-_osx_support.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+87104 INFO: Processing pre-safe-import-module hook 'hook-jaraco.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks/pre_safe_import_module'
+87106 INFO: Setuptools: 'jaraco' appears to be a full setuptools-vendored copy - creating alias to 'setuptools._vendor.jaraco'!
+87122 INFO: Processing standard module hook 'hook-setuptools._vendor.jaraco.text.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+87125 INFO: Processing pre-safe-import-module hook 'hook-importlib_resources.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks/pre_safe_import_module'
+87139 INFO: Processing pre-safe-import-module hook 'hook-backports.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks/pre_safe_import_module'
+87140 INFO: Setuptools: 'backports' appears to be a partial setuptools-vendored copy - extending search paths to ['/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/setuptools/_vendor/backports', '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/backports']!
+87141 INFO: Processing pre-safe-import-module hook 'hook-backports.tarfile.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks/pre_safe_import_module'
+87142 INFO: Setuptools: 'backports.tarfile' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.backports.tarfile'!
+87278 INFO: Processing standard module hook 'hook-backports.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+87296 INFO: Processing pre-safe-import-module hook 'hook-more_itertools.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks/pre_safe_import_module'
+87297 INFO: Setuptools: 'more_itertools' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.more_itertools'!
+87934 INFO: Processing pre-safe-import-module hook 'hook-tomli.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks/pre_safe_import_module'
+88826 INFO: Processing pre-safe-import-module hook 'hook-wheel.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks/pre_safe_import_module'
+89354 INFO: Processing standard module hook 'hook-scipy.linalg.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+91953 INFO: Processing standard module hook 'hook-scipy.sparse.csgraph.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+92086 INFO: Processing standard module hook 'hook-scipy.special._ufuncs.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+92239 INFO: Processing standard module hook 'hook-scipy.special._ellip_harm_2.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+93776 INFO: Processing standard module hook 'hook-scipy.spatial._ckdtree.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+94327 INFO: Processing standard module hook 'hook-scipy.spatial.transform.rotation.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+96945 INFO: Processing standard module hook 'hook-scipy.stats._stats.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+108912 INFO: Processing pre-safe-import-module hook 'hook-win32com.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/pre_safe_import_module'
+109691 INFO: Processing standard module hook 'hook-sqlite3.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+119916 INFO: Processing standard module hook 'hook-zmq.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+123080 INFO: Processing pre-safe-import-module hook 'hook-platformdirs.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks/pre_safe_import_module'
+123101 INFO: Processing standard module hook 'hook-platformdirs.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+125083 INFO: Processing pre-safe-import-module hook 'hook-importlib_metadata.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks/pre_safe_import_module'
+125124 INFO: Processing standard module hook 'hook-importlib_metadata.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+125164 INFO: Processing pre-safe-import-module hook 'hook-zipp.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks/pre_safe_import_module'
+125266 INFO: Processing pre-find-module-path hook 'hook-tkinter.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks/pre_find_module_path'
+125268 INFO: TclTkInfo: initializing cached Tcl/Tk info...
+125570 INFO: Processing standard module hook 'hook-_tkinter.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+150471 INFO: Processing standard module hook 'hook-fsspec.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+153615 INFO: Processing standard module hook 'hook-urllib3.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+158612 INFO: Processing standard module hook 'hook-rich.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+161154 INFO: Processing standard module hook 'hook-pygments.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+179848 INFO: Processing standard module hook 'hook-torchvision.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+179950 INFO: Processing standard module hook 'hook-torchvision.io.image.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+182659 INFO: Processing standard module hook 'hook-scipy.io.matlab.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+184932 INFO: Processing standard module hook 'hook-h5py.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+193529 INFO: Processing standard module hook 'hook-cv2.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+197274 INFO: Processing standard module hook 'hook-pyvista.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+200294 INFO: Processing standard module hook 'hook-vtkmodules.vtkWebCore.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+200381 INFO: Processing standard module hook 'hook-vtkmodules.vtkCommonMath.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+200458 INFO: Processing standard module hook 'hook-vtkmodules.vtkCommonTransforms.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+202985 INFO: Processing standard module hook 'hook-vtkmodules.vtkCommonDataModel.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+203242 INFO: Processing standard module hook 'hook-vtkmodules.vtkCommonExecutionModel.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+203325 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOCore.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+203886 INFO: Processing standard module hook 'hook-vtkmodules.vtkImagingCore.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+204058 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOImage.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+204076 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOXMLParser.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+204184 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOXML.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+204218 INFO: Processing standard module hook 'hook-vtkmodules.vtkCommonMisc.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+205287 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersCore.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+206644 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingCore.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+206780 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingContext2D.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+206804 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingFreeType.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+206825 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingSceneGraph.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+206833 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingVtkJS.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+206930 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOExport.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+206956 INFO: Processing standard module hook 'hook-vtkmodules.vtkWebGLExporter.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+207811 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersGeneral.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+208073 INFO: Processing standard module hook 'hook-vtkmodules.vtkChartsCore.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+208184 INFO: Processing standard module hook 'hook-vtkmodules.vtkInteractionStyle.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+208806 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersSources.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+210265 INFO: Processing standard module hook 'hook-vtkmodules.vtkInteractionWidgets.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+210334 INFO: Processing standard module hook 'hook-vtkmodules.vtkViewsCore.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+210508 INFO: Processing standard module hook 'hook-vtkmodules.vtkViewsInfovis.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+210593 INFO: Processing standard module hook 'hook-vtkmodules.vtkCommonComputationalGeometry.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+210617 INFO: Processing standard module hook 'hook-vtkmodules.vtkCommonSystem.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+210711 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersCellGrid.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+210725 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOCellGrid.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+211196 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOLegacy.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+211236 INFO: Processing standard module hook 'hook-vtkmodules.vtkDomainsChemistry.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+211245 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingHyperTreeGrid.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+211313 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingLabel.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+211328 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingUI.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+211793 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingOpenGL2.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+211830 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingContextOpenGL2.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+212366 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingVolume.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+212394 INFO: Processing standard module hook 'hook-vtkmodules.vtkImagingMath.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+212434 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingVolumeOpenGL2.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+212443 INFO: Processing standard module hook 'hook-vtkmodules.vtkViewsContext2D.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+212452 INFO: Processing standard module hook 'hook-vtkmodules.vtkSerializationManager.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+212462 INFO: Processing standard module hook 'hook-vtkmodules.vtkTestingSerialization.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+212484 INFO: Processing standard module hook 'hook-vtkmodules.vtkImagingColor.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+212498 INFO: Processing standard module hook 'hook-vtkmodules.vtkTestingRendering.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+212507 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingVRModels.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+212561 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingVR.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+212588 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingVolumeAMR.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+212593 INFO: Processing standard module hook 'hook-vtkmodules.vtkPythonContext2D.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+212690 INFO: Processing standard module hook 'hook-vtkmodules.vtkParallelCore.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+212748 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingParallel.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+212756 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingMatplotlib.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+212767 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingLOD.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+212812 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingLICOpenGL2.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+212834 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingImage.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+212876 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingGridAxes.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+212896 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingExternal.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+212905 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingCellGrid.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+212924 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOXdmf2.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+212929 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOVeraOut.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+212936 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOVPIC.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+212942 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOTecplotTable.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+212948 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOTRUCHAS.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+212955 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOSegY.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+212989 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOParallelXML.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+213014 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOLSDyna.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+213019 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOParallelLSDyna.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+213108 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOExodus.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+213119 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOParallelExodus.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+213137 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOPLY.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+213145 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOPIO.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+213150 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOMovie.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+213155 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOOggTheora.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+213160 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOOMF.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+213217 INFO: Processing standard module hook 'hook-vtkmodules.vtkIONetCDF.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+213224 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOMotionFX.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+213343 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOGeometry.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+213385 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOParallel.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+213422 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOMINC.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+213428 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOLANLX3D.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+213452 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOImport.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+213496 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOIOSS.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+213510 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOHDF.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+213519 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOH5part.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+213524 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOH5Rage.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+213536 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOGeoJSON.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+213543 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOFLUENTCFF.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+213554 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOVideo.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+213560 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOFDS.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+213609 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOInfovis.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+213623 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOExportPDF.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+213630 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingGL2PSOpenGL2.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+213645 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOExportGL2PS.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+213649 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOEngys.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+213679 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOEnSight.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+213687 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOERF.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+213694 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOCityGML.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+213712 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOChemistry.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+213726 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOCesium3DTiles.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+213731 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOCONVERGECFD.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+213753 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOCGNSReader.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+213759 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOAvmesh.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+213763 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOAsynchronous.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+214171 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOAMR.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+214197 INFO: Processing standard module hook 'hook-vtkmodules.vtkInteractionImage.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+214333 INFO: Processing standard module hook 'hook-vtkmodules.vtkInfovisLayout.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+214362 INFO: Processing standard module hook 'hook-vtkmodules.vtkImagingStencil.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+214381 INFO: Processing standard module hook 'hook-vtkmodules.vtkImagingStatistics.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+214442 INFO: Processing standard module hook 'hook-vtkmodules.vtkImagingGeneral.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+214450 INFO: Processing standard module hook 'hook-vtkmodules.vtkImagingOpenGL2.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+214490 INFO: Processing standard module hook 'hook-vtkmodules.vtkImagingMorphological.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+214511 INFO: Processing standard module hook 'hook-vtkmodules.vtkImagingFourier.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+214556 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOSQL.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+214924 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingAnnotation.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+215007 INFO: Processing standard module hook 'hook-vtkmodules.vtkImagingHybrid.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+215019 INFO: Processing standard module hook 'hook-vtkmodules.vtkGeovisCore.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+215024 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersTopology.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+215031 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersTensor.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+215049 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersTemporal.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+215063 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersSelection.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+215069 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersSMP.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+215073 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersPython.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+215084 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersProgrammable.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+215623 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersModeling.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+215796 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersPoints.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+215874 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersStatistics.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+215900 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersParallelStatistics.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+215920 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersImaging.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+216007 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersExtraction.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+216099 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersGeometry.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+216204 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersHybrid.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+216274 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersHyperTree.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+216306 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersTexture.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+216450 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersParallel.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+216467 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersParallelImaging.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+216511 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersParallelDIY2.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+217019 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersGeometryPreview.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+217139 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersFlowPaths.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+217175 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersAMR.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+217229 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersGeneric.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+217236 INFO: Processing standard module hook 'hook-vtkmodules.vtkDomainsChemistryOpenGL2.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+217240 INFO: Processing standard module hook 'hook-vtkmodules.vtkCommonPython.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+217256 INFO: Processing standard module hook 'hook-vtkmodules.vtkCommonColor.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+217295 INFO: Processing standard module hook 'hook-vtkmodules.vtkImagingSources.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+217418 INFO: Processing standard module hook 'hook-vtkmodules.vtkInfovisCore.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+217426 INFO: Processing standard module hook 'hook-vtkmodules.vtkAcceleratorsVTKmCore.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+217435 INFO: Processing standard module hook 'hook-vtkmodules.vtkAcceleratorsVTKmDataModel.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+217476 INFO: Processing standard module hook 'hook-vtkmodules.vtkAcceleratorsVTKmFilters.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+217535 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersVerdict.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+217551 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersReduction.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+218985 INFO: Processing standard module hook 'hook-imageio.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+222942 INFO: Processing standard module hook 'hook-charset_normalizer.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+230236 INFO: Analyzing hidden import 'discosim.__main__'
+231714 INFO: Analyzing hidden import 'discosim.avatar.autorig'
+231756 INFO: Analyzing hidden import 'discosim.avatar.bvh'
+231769 INFO: Analyzing hidden import 'discosim.ci'
+231770 INFO: Analyzing hidden import 'discosim.ci.seed'
+231791 INFO: Analyzing hidden import 'discosim.ci.smoke'
+231855 INFO: Analyzing hidden import 'discosim.har.classifier'
+231859 INFO: Analyzing hidden import 'discosim.har.session_app'
+231887 INFO: Analyzing hidden import 'discosim.ifx.stats'
+231904 INFO: Analyzing hidden import 'discosim.io.ros2_bridge'
+231913 INFO: Analyzing hidden import 'discosim.sionna.plot_result'
+231931 INFO: Analyzing hidden import 'discosim.sionna.sim_radar'
+231967 INFO: Analyzing hidden import 'discosim.tests.__main__'
+231974 INFO: Analyzing hidden import 'discosim.tests.test_characters'
+232004 INFO: Analyzing hidden import 'discosim.tests.test_config_registry'
+232012 INFO: Analyzing hidden import 'discosim.tests.test_dsp_parity'
+232016 INFO: Analyzing hidden import 'discosim.tests.test_engine'
+232021 INFO: Analyzing hidden import 'discosim.tests.test_features'
+232033 INFO: Analyzing hidden import 'discosim.tests.test_gesture'
+232049 INFO: Analyzing hidden import 'discosim.tests.test_gizmo_geom'
+232058 INFO: Analyzing hidden import 'discosim.tests.test_hand_gestures'
+232067 INFO: Analyzing hidden import 'discosim.tests.test_har'
+232147 INFO: Analyzing hidden import 'discosim.tests.test_idle'
+232153 INFO: Analyzing hidden import 'discosim.tests.test_ifx'
+232653 INFO: Analyzing hidden import 'discosim.tests.test_model_link'
+232662 INFO: Analyzing hidden import 'discosim.tests.test_radar_presets'
+232669 INFO: Analyzing hidden import 'discosim.tests.test_random_walk'
+232675 INFO: Analyzing hidden import 'discosim.tests.test_scene_editor'
+232694 INFO: Analyzing hidden import 'discosim.tests.test_sim_api'
+232706 INFO: Analyzing hidden import 'discosim.tests.test_sionna_export'
+232711 INFO: Analyzing hidden import 'discosim.tests.test_timing'
+232783 INFO: Analyzing hidden import 'discosim.tools.bench_devices'
+232816 INFO: Analyzing hidden import 'discosim.tools.bench_live'
+232823 INFO: Analyzing hidden import 'discosim.tools.check_depth'
+232835 INFO: Analyzing hidden import 'discosim.tools.check_depth_process'
+232841 INFO: Analyzing hidden import 'discosim.tools.clip_sheet'
+232850 INFO: Analyzing hidden import 'discosim.tools.export_har_model'
+232861 INFO: Analyzing hidden import 'discosim.tools.foot_diag'
+232868 INFO: Analyzing hidden import 'discosim.tools.foot_slide'
+232875 INFO: Analyzing hidden import 'discosim.tools.gesture_batch'
+232892 INFO: Analyzing hidden import 'discosim.tools.har_offline'
+232898 INFO: Analyzing hidden import 'discosim.tools.ifx_info'
+232909 INFO: Analyzing hidden import 'discosim.tools.ifx_real'
+232917 INFO: Analyzing hidden import 'discosim.tools.ifx_verify'
+232930 INFO: Analyzing hidden import 'discosim.tools.make_couch'
+232942 INFO: Analyzing hidden import 'discosim.tools.make_har_rooms'
+232952 INFO: Analyzing hidden import 'discosim.tools.render_env_check'
+232960 INFO: Analyzing hidden import 'discosim.tools.render_motion_strip'
+232965 INFO: Analyzing hidden import 'discosim.tools.replay_link'
+232973 INFO: Analyzing hidden import 'discosim.tools.test_engine'
+232979 INFO: Analyzing hidden import 'discosim.tools.test_v2'
+232988 INFO: Processing module hooks (post-graph stage)...
+234349 INFO: Processing standard module hook 'hook-imageio_ffmpeg.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+236082 WARNING: Hidden import "pycparser.lextab" not found!
+236082 WARNING: Hidden import "pycparser.yacctab" not found!
+240410 INFO: Processing pre-safe-import-module hook 'hook-tensorflow.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/pre_safe_import_module'
+254506 INFO: Processing standard module hook 'hook-_tkinter.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+254507 INFO: Processing standard module hook 'hook-matplotlib.backends.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+254507 INFO: Matplotlib backend selection method: automatic discovery of used backends
+254534 INFO: Discovered Matplotlib backend(s) via `matplotlib.use()` call in module 'sympy.testing.runtests': ['Agg', 'Agg']
+254562 INFO: Discovered Matplotlib backend(s) via `matplotlib.use()` call in module 'snapshots': ['Agg']
+254570 INFO: Discovered Matplotlib backend(s) via `matplotlib.use()` call in module '/home/cj/AIDisco/JetsonCA/simbench/src/gestureedge/ci/sim_bench/sim_bench.py': ['Agg']
+254577 INFO: Discovered Matplotlib backend(s) via `matplotlib.use()` call in module 'sim_bench': ['Agg']
+254581 INFO: Discovered Matplotlib backend(s) via `matplotlib.use()` call in module 'ifx_bench': ['Agg']
+254584 INFO: Discovered Matplotlib backend(s) via `matplotlib.use()` call in module 'token_bench': ['Agg']
+254610 INFO: Discovered Matplotlib backend(s) via `matplotlib.use()` call in module 'discosim.avatar.autorig': ['Agg']
+254613 INFO: Discovered Matplotlib backend(s) via `matplotlib.use()` call in module 'discosim.ci.smoke': ['Agg']
+254614 INFO: Discovered Matplotlib backend(s) via `matplotlib.use()` call in module 'discosim.sionna.plot_result': ['Agg']
+254615 INFO: Discovered Matplotlib backend(s) via `matplotlib.use()` call in module 'discosim.tools.timing_check': ['Agg']
+254617 INFO: Discovered Matplotlib backend(s) via `matplotlib.use()` call in module 'discosim.tools.fit_timing': ['Agg']
+254617 INFO: Discovered Matplotlib backend(s) via `matplotlib.use()` call in module 'discosim.tools.clip_sheet': ['Agg']
+254642 INFO: Discovered Matplotlib backend(s) via `matplotlib.use()` call in module 'imageio.plugins._tifffile': ['TkAgg']
+254642 INFO: The following Matplotlib backends were discovered by scanning for `matplotlib.use()` calls: ['Agg', 'TkAgg']. If your backend of choice is not in this list, either add a `matplotlib.use()` call to your code, or configure the backend collection via hook options (see: https://pyinstaller.org/en/stable/hooks-config.html#matplotlib-hooks).
+255295 INFO: Selected matplotlib backends: ['Agg', 'TkAgg']
+255296 INFO: Extra dists for selected matplotlib backends: []
+255889 INFO: Processing standard module hook 'hook-PIL.SpiderImagePlugin.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+261478 INFO: Performing binary vs. data reclassification (1028 entries)
+263261 INFO: Looking for ctypes DLLs
+263459 WARNING: Library user32 required via ctypes not found
+263631 WARNING: Library libhiprtc.so required via ctypes not found
+263653 WARNING: Library libamdhip64.so required via ctypes not found
+263736 WARNING: Library shell32 required via ctypes not found
+263758 WARNING: Library ole32 required via ctypes not found
+263830 WARNING: Ignoring /usr/lib64/libgomp.so.1 imported from /home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/torch/_inductor/codecache.py - only basenames are supported with ctypes imports!
+263939 WARNING: Library ntdll required via ctypes not found
+264168 INFO: Analyzing run-time hooks ...
+264245 INFO: Including run-time hook 'pyi_rth_inspect.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks/rthooks'
+264250 INFO: Including run-time hook 'pyi_rth_pkgutil.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks/rthooks'
+264254 INFO: Including run-time hook 'pyi_rth_setuptools.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks/rthooks'
+264256 INFO: Including run-time hook 'pyi_rth_traitlets.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/_pyinstaller_hooks_contrib/rthooks'
+264259 INFO: Including run-time hook 'pyi_rth_multiprocessing.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks/rthooks'
+264263 INFO: Including run-time hook 'pyi_rth_mplconfig.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks/rthooks'
+264264 INFO: Processing pre-find-module-path hook 'hook-_pyi_rth_utils.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks/pre_find_module_path'
+264268 INFO: Processing standard module hook 'hook-_pyi_rth_utils.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks'
+264272 INFO: Including run-time hook 'pyi_rth__tkinter.py' from '/home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/hooks/rthooks'
+264621 INFO: Creating base_library.zip...
+264682 INFO: Looking for dynamic libraries
+277318 INFO: Missing dependency handling: skipping symbolic link from 'torch/lib/libtorch_cpu.so' to top-level application directory due to source path matching one of symlink suppression path patterns.
+277318 INFO: Missing dependency handling: skipping symbolic link from 'torch/lib/libc10.so' to top-level application directory due to source path matching one of symlink suppression path patterns.
+277318 INFO: Missing dependency handling: skipping symbolic link from 'torch/lib/libtorch_cuda.so' to top-level application directory due to source path matching one of symlink suppression path patterns.
+277319 INFO: Missing dependency handling: skipping symbolic link from 'torch/lib/libtorch_cpu.so' to top-level application directory due to source path matching one of symlink suppression path patterns.
+277319 INFO: Missing dependency handling: skipping symbolic link from 'torch/lib/libc10.so' to top-level application directory due to source path matching one of symlink suppression path patterns.
+277319 INFO: Missing dependency handling: skipping symbolic link from 'torch/lib/libc10_cuda.so' to top-level application directory due to source path matching one of symlink suppression path patterns.
+277758 INFO: Warnings written to /home/cj/AIDisco/JetsonCA/simbench/src/gestureedge/build/gestureedge-simbench-linux-arm64/sim_bench/warn-sim_bench.txt
+278732 INFO: Graph cross-reference written to /home/cj/AIDisco/JetsonCA/simbench/src/gestureedge/build/gestureedge-simbench-linux-arm64/sim_bench/xref-sim_bench.html
+279255 INFO: checking PYZ
+279255 INFO: Building PYZ because PYZ-00.toc is non existent
+279255 INFO: Building PYZ (ZlibArchive) /home/cj/AIDisco/JetsonCA/simbench/src/gestureedge/build/gestureedge-simbench-linux-arm64/sim_bench/PYZ-00.pyz
+286640 INFO: Building PYZ (ZlibArchive) /home/cj/AIDisco/JetsonCA/simbench/src/gestureedge/build/gestureedge-simbench-linux-arm64/sim_bench/PYZ-00.pyz completed successfully.
+286912 INFO: checking PKG
+286912 INFO: Building PKG because PKG-00.toc is non existent
+286912 INFO: Building PKG (CArchive) sim_bench.pkg
+287022 INFO: Building PKG (CArchive) sim_bench.pkg completed successfully.
+287024 INFO: Bootloader /home/cj/miniforge3/envs/lecture_radar_systems/lib/python3.10/site-packages/PyInstaller/bootloader/Linux-64bit-arm/run
+287024 INFO: checking EXE
+287024 INFO: Building EXE because EXE-00.toc is non existent
+287024 INFO: Building EXE from EXE-00.toc
+287024 INFO: Copying bootloader EXE to /home/cj/AIDisco/JetsonCA/simbench/src/gestureedge/build/gestureedge-simbench-linux-arm64/sim_bench/sim_bench
+287027 INFO: Appending PKG archive to custom ELF section in EXE
+287167 INFO: Building EXE from EXE-00.toc completed successfully.
+287282 INFO: checking COLLECT
+287282 INFO: Building COLLECT because COLLECT-00.toc is non existent
+287283 INFO: Building COLLECT COLLECT-00.toc
+391288 INFO: Building COLLECT COLLECT-00.toc completed successfully.
+391485 INFO: Build complete! The results are available in: /home/cj/AIDisco/JetsonCA/simbench/src/gestureedge/dist/gestureedge-simbench-linux-arm64
+DiscoSim profile: scope gesture, features ['optical', 'render']
+PyInstaller --noconfirm --clean --onedir --console --name sim_bench --distpath /home/cj/AIDisco/JetsonCA/simbench/src/gestureedge/dist/gestureedge-simbench-linux-arm64 --workpath /home/cj/AIDisco/JetsonCA/simbench/src/gestureedge/build/gestureedge-simbench-linux-arm64 --specpath /home/cj/AIDisco/JetsonCA/simbench/src/gestureedge/build ...
+bundle /home/cj/AIDisco/JetsonCA/simbench/src/gestureedge/dist/gestureedge-simbench-linux-arm64/sim_bench
+
+== 5. run the benchmarks on the GPU
+-- run multimodalhar (crossattention + har_sim): /home/cj/AIDisco/JetsonCA/simbench/src/multimodalhar/dist/multimodalhar-simbench-linux-arm64/sim_bench/sim_bench --device cuda --minutes 3 --torch-profile 
+== benchmark 1/2: Crossattention model (walking_bg_audio_v1, GUI inference path)
+roots {'repo': '/home/cj/AIDisco/JetsonCA/simbench/src/multimodalhar/dist/multimodalhar-simbench-linux-arm64/sim_bench/_internal', 'discosim': '/home/cj/AIDisco/JetsonCA/simbench/src/multimodalhar/dist/multimodalhar-simbench-linux-arm64/sim_bench/_internal'}
+ERROR at boot: PyInstallerImportError: Failed to load dynlib/dll '/home/cj/AIDisco/JetsonCA/simbench/src/multimodalhar/dist/multimodalhar-simbench-linux-arm64/sim_bench/_internal/ifxradarsdk/lib/libsdk_base.so'. Most likely this dynlib/dll was not found when the application was frozen.
+SIM BENCH FAIL -> /home/cj/AIDisco/JetsonCA/simbench/reports/2026-12-01_jetson-orin/multimodalhar/sim_bench_out/bench_20261201_190545
+== benchmark 2/2: simulated-HAR model (har_sim_v3_Cdet_s2)
+har_sim bench: har_sim_v3_Cdet_s2 on cuda; people ['rb_female_adult_07', 'rb_male_adult_02']; scene lab_room; clocks sync; out /home/cj/AIDisco/JetsonCA/simbench/reports/2026-12-01_jetson-orin/multimodalhar/sim_bench_out/har_sim/har_sim_20261201_190600
+har_clips --out /home/cj/AIDisco/JetsonCA/simbench/reports/2026-12-01_jetson-orin/multimodalhar/sim_bench_out/har_sim/har_sim_20261201_190600/clips --characters all --only-characters rb_female_adult_07,rb_male_adult_02 --only-scenes lab_room --clocks sync --reps 2 --no-bundle --activities walk_slow,walk_fast,sit_floor,stand_up,wave,exercise,stand_idle
+HAR set: 7 activities x 40 characters (18 female, 22 male) x 2 repeats = 14 takes, scenes raum241,lab_room, variation on (rig jitter 1.0, occluder p 0.35), clocks ['sync'], 12 s, optical ['rgb', 'depth', 'thermal'] at 6 Hz; to do 14; about 0.3 GB -> /home/cj/AIDisco/JetsonCA/simbench/reports/2026-12-01_jetson-orin/multimodalhar/sim_bench_out/har_sim/har_sim_20261201_190600/clips
+14 takes selected, 14 to do (shard 0/1)
+1/14 walk_slow  rb_male_adult_02         @lab_room rep 1  (74 s per take, about 16 min left)
+2/14 walk_fast  rb_male_adult_02         @lab_room rep 1  (58 s per take, about 12 min left)
+3/14 sit_floor  rb_male_adult_02         @lab_room rep 1 +box  (55 s per take, about 10 min left)
+4/14 stand_up   rb_male_adult_02         @lab_room rep 1 +box  (54 s per take, about 9 min left)
+5/14 wave       rb_male_adult_02         @lab_room rep 1  (53 s per take, about 8 min left)
+6/14 exercise   rb_male_adult_02         @lab_room rep 1  (55 s per take, about 7 min left)
+7/14 stand_idle rb_male_adult_02         @lab_room rep 1  (53 s per take, about 6 min left)
+8/14 walk_slow  rb_female_adult_07       @lab_room rep 0 +box  (54 s per take, about 5 min left)
+9/14 walk_fast  rb_female_adult_07       @lab_room rep 0  (59 s per take, about 5 min left)
+10/14 sit_floor  rb_female_adult_07       @lab_room rep 0  (58 s per take, about 4 min left)
+11/14 stand_up   rb_female_adult_07       @lab_room rep 0  (57 s per take, about 3 min left)
+12/14 wave       rb_female_adult_07       @lab_room rep 0 +box  (56 s per take, about 2 min left)
+13/14 exercise   rb_female_adult_07       @lab_room rep 0  (55 s per take, about 1 min left)
+14/14 stand_idle rb_female_adult_07       @lab_room rep 0 +box  (55 s per take, about 0 min left)
+done: /home/cj/AIDisco/JetsonCA/simbench/reports/2026-12-01_jetson-orin/multimodalhar/sim_bench_out/har_sim/har_sim_20261201_190600/clips
+Traceback (most recent call last):
+  File "har_sim_bench.py", line 366, in main
+  File "har_sim_bench.py", line 112, in detect
+  File "person_boxes.py", line 18, in load_detector
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1006, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 688, in _load_unlocked
+  File "pyimod02_importers.py", line 457, in exec_module
+  File "torchvision/__init__.py", line 8, in <module>
+    from torchvision import _meta_registrations, datasets, io, models, ops, transforms, utils  # usort:skip
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1006, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 688, in _load_unlocked
+  File "pyimod02_importers.py", line 457, in exec_module
+  File "torchvision/_meta_registrations.py", line 164, in <module>
+    def meta_nms(dets, scores, iou_threshold):
+  File "torch/library.py", line 1073, in register
+    use_lib._register_fake(
+  File "torch/library.py", line 203, in _register_fake
+    handle = entry.fake_impl.register(
+  File "torch/_library/fake_impl.py", line 50, in register
+    if torch._C._dispatch_has_kernel_for_dispatch_key(self.qualname, "Meta"):
+RuntimeError: operator torchvision::nms does not exist
+
+# Simulated-HAR model benchmark (fail)
+
+model `None` | 0.00 M params | device cuda | people rb_female_adult_07, rb_male_adult_02 | scene lab_room | clocks sync
+
+
+## Profile per stage
+
+| stage | wall s | per item | CPU (% of one core) | peak RSS MB | GPU peak MB | top packages (own time) |
+|---|---|---|---|---|---|---|
+| simulate | 772.22 | 55.2 s / take | 291.0 | 1429.6 | 21.6 | builtin 76.8%, other 23.2%, numpy/scipy 0.0%, har_sim 0.0% |
+
+## Latency
+
+- simulation: 55.16 s per take (14 takes, all sensors, 12.0 s each)
+- detector: None ms / frame batched; single frame None; recall@IoU0.5 None, mean IoU None
+- model forward (batch 1, one None-step window): None
+- model compute per window: None MMAC (None GFLOP), achieved None GFLOP/s; by block (MMAC) None
+- detector compute per frame: None MMAC, achieved None GFLOP/s
+- data preparation per clip (load + crop + resize): None
+
+**error at detect:** RuntimeError: operator torchvision::nms does not exist
+
+report: /home/cj/AIDisco/JetsonCA/simbench/reports/2026-12-01_jetson-orin/multimodalhar/sim_bench_out/har_sim/latest/index.html
+start page: /home/cj/AIDisco/JetsonCA/simbench/reports/2026-12-01_jetson-orin/multimodalhar/sim_bench_out/index.html
+-- run gestureedge (bgt + tokens + ifx): /home/cj/AIDisco/JetsonCA/simbench/src/gestureedge/dist/gestureedge-simbench-linux-arm64/sim_bench/sim_bench --device cuda --minutes 2 --torch-profile 
+
+==================== bench bgt: --device cuda --minutes 2 --torch-profile --out /home/cj/AIDisco/JetsonCA/simbench/reports/2026-12-01_jetson-orin/gestureedge/sim_bench_out
+roots {'gestureedge': '/home/cj/AIDisco/JetsonCA/simbench/src/gestureedge/dist/gestureedge-simbench-linux-arm64/sim_bench/_internal', 'discosim': '/home/cj/AIDisco/JetsonCA/simbench/src/gestureedge/dist/gestureedge-simbench-linux-arm64/sim_bench/_internal'}
+== preset
+[sim] {'preset': 'configs/presets/gesture_table_colocated.yaml', 'profile': 'bgt60tr13c_gesture', 'fps': 5.0, 'chirps': 256, 'samples': 128, 'rx': 3, 'radars': ['radar1', 'radar2'], 'character': 'assets/dad_bod/dad_bod.glb', 'classes': ['Push', 'Pull', 'Hold'], 'reps': 4, 'seed': 0, 'protocol': 'sweep', 'scenario_s': 143.16, 'bench_s': 120.0, 'frames': 600, 'takes': 11, 'build_s': 90.77}
+== run: 600 frames (120 s simulated), pace virtual, sense lockstep
+infer calibrator skipped: No module named 'numpy._core'
+   model ['Push', 'Pull', 'Palm Hold', 'Palm Tilt'] window 40 backend gesture_edge on cuda
+   radar1=sim/live radar2=sim/live t=0.4s k=3/600  inferences 0  wall 16 s
+   radar1=sim/live radar2=sim/live t=10.0s k=51/600  inferences 12  wall 31 s
+NvMapMemAllocInternalTagged: 1075072515 error 12
+NvMapMemHandleAlloc: error 0
+   radar1=sim/live radar2=sim/live t=20.0s k=101/600  inferences 62  wall 46 s
+   radar1=sim/live radar2=sim/live t=30.0s k=151/600  inferences 112  wall 61 s
+   radar1=sim/live radar2=sim/live t=40.0s k=201/600  inferences 162  wall 76 s
+   radar1=sim/live radar2=sim/live t=50.0s k=251/600  inferences 212  wall 91 s
+   radar1=sim/live radar2=sim/live t=60.2s k=302/600  inferences 263  wall 106 s
+   radar1=sim/live radar2=sim/live t=70.4s k=353/600  inferences 314  wall 121 s
+   radar1=sim/live radar2=sim/live t=81.4s k=408/600  inferences 369  wall 136 s
+   radar1=sim/live radar2=sim/live t=91.8s k=460/600  inferences 421  wall 151 s
+   radar1=sim/live radar2=sim/live t=102.0s k=511/600  inferences 472  wall 166 s
+   radar1=sim/live radar2=sim/live t=112.0s k=561/600  inferences 522  wall 181 s
+== bench
+torch/profiler/profiler.py:217: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.
+  _warn_once(
+WARNING:2026-12-01 19:23:54 24827:24827 init.cpp:115] function cbapi->getCuptiStatus() failed with error CUPTI_ERROR_INSUFFICIENT_PRIVILEGES (35)
+WARNING:2026-12-01 19:23:54 24827:24827 init.cpp:116] CUPTI initialization failed - CUDA profiler activities will be missing
+INFO:2026-12-01 19:23:54 24827:24827 init.cpp:118] If you see CUPTI_ERROR_INSUFFICIENT_PRIVILEGES, refer to https://developer.nvidia.com/nvidia-development-tools-solutions-err-nvgpuctrperm-cupti
+   micro {'n': 50, 'mean': 8.098, 'p50': 8.09, 'p95': 8.247, 'max': 8.277} params 950148
+   takes 11: net acc 0.364  dsp acc 0.909  per class {'Palm_Hold': {'n': 4, 'net_acc': 0.0, 'dsp_acc': 0.75}, 'Pull': {'n': 4, 'net_acc': 1.0, 'dsp_acc': 1.0}, 'Push': {'n': 3, 'net_acc': 0.0, 'dsp_acc': 1.0}}
+   memory / performance {"sim_rss_mb": 11.0, "sim_working_set_mb": 618.5, "sim_frame_ms": 184.519, "sim_frame_cpu_ms": 167.332, "model_rss_mb": 148.5, "model_params_mb": 3.62, "model_infer_ms": 10.31, "model_infer_cpu_ms": 12.831, "process_rss_peak_mb": 1699.8}
+   sim {'frames': 600, 'wall_s': 125.07, 'rtf_end_to_end': 0.959, 'rtf_sim_only': 1.081} frame {'n': 600, 'mean': 185.074, 'p50': 184.519, 'p95': 192.8, 'max': 706.062}
+SIM BENCH PASS -> /home/cj/AIDisco/JetsonCA/simbench/reports/2026-12-01_jetson-orin/gestureedge/sim_bench_out/bench_20261201_191858
+
+==================== bench tokens: --device cuda --minutes 2 --torch-profile --out /home/cj/AIDisco/JetsonCA/simbench/reports/2026-12-01_jetson-orin/gestureedge/sim_bench_out
+roots {'gestureedge': '/home/cj/AIDisco/JetsonCA/simbench/src/gestureedge/dist/gestureedge-simbench-linux-arm64/sim_bench/_internal', 'discosim': '/home/cj/AIDisco/JetsonCA/simbench/src/gestureedge/dist/gestureedge-simbench-linux-arm64/sim_bench/_internal'}
+[tokens] best_token_hybrid.pt: labels ['Push', 'Pull', 'Palm Hold', 'Palm Tilt', 'Idle'], span 4.0 s, device cuda
+[sim] {'preset': 'configs/presets/gesture_table_colocated.yaml', 'profile': 'bgt60tr13c_gesture', 'fps': 5.0, 'chirps': 256, 'samples': 128, 'rx': 3, 'radars': ['radar1', 'radar2'], 'character': 'assets/dad_bod/dad_bod.glb', 'classes': ['Push', 'Pull', 'Hold'], 'reps': 4, 'seed': 0, 'protocol': 'sweep', 'scenario_s': 143.16, 'bench_s': 120.0, 'frames': 600, 'takes': 11, 'build_s': 91.28}
+[tokens] encode p50 1.922 ms, forward p50 8.146 ms, MMAC encode 10.4 / forward 14.8
+[tokens] sync             take acc 0.818 (11 takes), idle FP 1.0, forward p50 10.188 ms, 1200 new renders, 137 s
+[tokens] bench_pair       take acc 0.909 (11 takes), idle FP 0.877, forward p50 10.214 ms, 1200 new renders, 138 s
+[tokens] independent_usb  take acc 0.909 (11 takes), idle FP 1.0, forward p50 10.24 ms, 1201 new renders, 162 s
+[tokens] stress           take acc 0.909 (11 takes), idle FP 1.0, forward p50 10.21 ms, 1182 new renders, 160 s
+[tokens] radar2_missing   take acc 0.909 (11 takes), idle FP 0.96, forward p50 9.311 ms, 0 new renders, 11 s
+[tokens] radar1_junk      take acc 0.727 (11 takes), idle FP 0.842, forward p50 9.348 ms, 0 new renders, 23 s
+[tokens] radar2_junk      take acc 0.909 (11 takes), idle FP 0.93, forward p50 9.349 ms, 0 new renders, 23 s
+TOKEN BENCH PASS -> /home/cj/AIDisco/JetsonCA/simbench/reports/2026-12-01_jetson-orin/gestureedge/sim_bench_out/tokens/tokens_20261201_192402
+
+==================== bench ifx: --device cuda --torch-profile --out /home/cj/AIDisco/JetsonCA/simbench/reports/2026-12-01_jetson-orin/gestureedge/sim_bench_out
+roots {'gestureedge': '/home/cj/AIDisco/JetsonCA/simbench/src/gestureedge/dist/gestureedge-simbench-linux-arm64/sim_bench/_internal', 'discosim': '/home/cj/AIDisco/JetsonCA/simbench/src/gestureedge/dist/gestureedge-simbench-linux-arm64/sim_bench/_internal'}
+[ifx] models: cnn x5, tcn x5, judge
+[ifx] take 1/30: Push       rb_female_adult_02       seed 1111281 9.5 s
+[ifx] take 2/30: SwipeLeft  rb_female_adult_02       seed 896731 8.2 s
+[ifx] take 3/30: SwipeRight rb_female_adult_02       seed 734270 8.1 s
+[ifx] take 4/30: SwipeUp    rb_female_adult_02       seed 1160909 8.3 s
+[ifx] take 5/30: SwipeDown  rb_female_adult_02       seed 1331467 8.1 s
+[ifx] take 6/30: SwipeLeft  rb_female_adult_03       seed 1224570 11.2 s
+[ifx] take 7/30: SwipeRight rb_female_adult_03       seed 1476915 8.4 s
+[ifx] take 8/30: SwipeUp    rb_female_adult_03       seed 1264556 8.4 s
+[ifx] take 9/30: SwipeDown  rb_female_adult_03       seed 1016927 8.4 s
+[ifx] take 10/30: Push       rb_female_adult_03       seed 781705 8.4 s
+[ifx] take 11/30: SwipeRight rb_female_adult_10       seed 990105 10.0 s
+[ifx] take 12/30: SwipeUp    rb_female_adult_10       seed 1222634 7.7 s
+[ifx] take 13/30: SwipeDown  rb_female_adult_10       seed 1483509 7.8 s
+[ifx] take 14/30: Push       rb_female_adult_10       seed 1454371 7.8 s
+[ifx] take 15/30: SwipeLeft  rb_female_adult_10       seed 978825 7.6 s
+[ifx] take 16/30: SwipeUp    rb_male_adult_04         seed 715891 11.0 s
+[ifx] take 17/30: SwipeDown  rb_male_adult_04         seed 1019542 8.3 s
+[ifx] take 18/30: Push       rb_male_adult_04         seed 879609 8.3 s
+[ifx] take 19/30: SwipeLeft  rb_male_adult_04         seed 570070 8.1 s
+[ifx] take 20/30: SwipeRight rb_male_adult_04         seed 1344234 8.4 s
+[ifx] take 21/30: SwipeDown  rb_male_adult_05         seed 618359 10.6 s
+[ifx] take 22/30: Push       rb_male_adult_05         seed 995416 7.9 s
+[ifx] take 23/30: SwipeLeft  rb_male_adult_05         seed 1261826 8.1 s
+[ifx] take 24/30: SwipeRight rb_male_adult_05         seed 1129675 8.1 s
+[ifx] take 25/30: SwipeUp    rb_male_adult_05         seed 659467 8.2 s
+[ifx] take 26/30: Push       rb_male_adult_21         seed 730485 10.4 s
+[ifx] take 27/30: SwipeLeft  rb_male_adult_21         seed 1139715 7.7 s
+[ifx] take 28/30: SwipeRight rb_male_adult_21         seed 1131967 7.7 s
+[ifx] take 29/30: SwipeUp    rb_male_adult_21         seed 823242 7.6 s
+[ifx] take 30/30: SwipeDown  rb_male_adult_21         seed 666351 7.7 s
+NvMapMemAllocInternalTagged: 1075072515 error 12
+NvMapMemHandleAlloc: error 0
+[ifx] sim_pretrained_cnn   macro-F1 0.966 acc 0.967 recall {'Push': 0.833, 'SwipeLeft': 1.0, 'SwipeRight': 1.0, 'SwipeUp': 1.0, 'SwipeDown': 1.0}
+[ifx] sim_pretrained_tcn   macro-F1 1.0 acc 1.0 recall {'Push': 1.0, 'SwipeLeft': 1.0, 'SwipeRight': 1.0, 'SwipeUp': 1.0, 'SwipeDown': 1.0}
+[ifx] judge                macro-F1 0.369 acc 0.433 recall {'Push': 0.833, 'SwipeLeft': 0.167, 'SwipeRight': 0.5, 'SwipeUp': 0.0, 'SwipeDown': 0.667}
+IFX BENCH PASS -> /home/cj/AIDisco/JetsonCA/simbench/reports/2026-12-01_jetson-orin/gestureedge/sim_bench_out/ifx/ifx_20261201_193633
+
+benchmarks: {'bgt': 0, 'tokens': 0, 'ifx': 0} -> /home/cj/AIDisco/JetsonCA/simbench/reports/2026-12-01_jetson-orin/gestureedge/sim_bench_out/index.html
+
+== 6. collect
+22M	/home/cj/AIDisco/JetsonCA/simbench/reports/2026-12-01_jetson-orin
+
+== summary
+ok    build multimodalhar
+ok    build gestureedge
+FAIL  multimodalhar
+ok    gestureedge
+reports: /home/cj/AIDisco/JetsonCA/simbench/reports/2026-12-01_jetson-orin/<repo>/sim_bench_out/index.html     log: /home/cj/AIDisco/JetsonCA/simbench/reports/2026-12-01_jetson-orin_run.log
+send back:  cd /home/cj/AIDisco/JetsonCA && git add simbench/reports && git commit -m 'Jetson DiscoSim benchmarks 2026-12-01_jetson-orin' && git push

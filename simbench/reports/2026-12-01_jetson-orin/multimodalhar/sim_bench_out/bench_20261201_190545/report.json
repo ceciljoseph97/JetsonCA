@@ -1,0 +1,90 @@
+{
+ "status": "fail",
+ "stage": "boot",
+ "run_id": "bench_20261201_190545",
+ "kind": "multimodal_har",
+ "args": {
+  "minutes": 3.0,
+  "repo_root": null,
+  "discosim_root": null,
+  "checkpoint": "artifacts/walking_bg_audio_v1/best_multimodal_crossattention.pt",
+  "device": "cuda",
+  "frame_rate": 5.0,
+  "camera": "auto",
+  "camera_size": "640x480",
+  "warmup_frames": null,
+  "audio": "absent",
+  "walk_range": "1.3,2.4",
+  "radars": "both",
+  "preset": "configs/presets/241randomwalk.yaml",
+  "profile": "bgt60tr13c_safe",
+  "character": null,
+  "seed": 0,
+  "walk_s": "10,16",
+  "still_s": "8,12",
+  "empty_s": "8,12",
+  "gui_args": "",
+  "sim_only": false,
+  "require": false,
+  "no_cprofile": false,
+  "torch_profile": true,
+  "micro_iters": 30,
+  "screenshots_every": 2.0,
+  "gif_speed": 4.0,
+  "min_activity_acc": null,
+  "min_presence_acc": null,
+  "max_infer_p95_ms": null,
+  "min_rtf": null,
+  "baseline": null,
+  "tolerance": 0.25,
+  "timeout_min": 90.0,
+  "out": "/home/cj/AIDisco/JetsonCA/simbench/reports/2026-12-01_jetson-orin/multimodalhar/sim_bench_out"
+ },
+ "gates": [],
+ "regressions": [],
+ "error": {
+  "type": "PyInstallerImportError",
+  "message": "Failed to load dynlib/dll '/home/cj/AIDisco/JetsonCA/simbench/src/multimodalhar/dist/multimodalhar-simbench-linux-arm64/sim_bench/_internal/ifxradarsdk/lib/libsdk_base.so'. Most likely this dynlib/dll was not found when the application was frozen.",
+  "stage": "boot",
+  "traceback": "Traceback (most recent call last):\n  File \"pyimod03_ctypes.py\", line 53, in __init__\n  File \"ctypes/__init__.py\", line 374, in __init__\nOSError: /home/cj/AIDisco/JetsonCA/simbench/src/multimodalhar/dist/multimodalhar-simbench-linux-arm64/sim_bench/_internal/ifxradarsdk/lib/libsdk_base.so: cannot open shared object file: No such file or directory\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"sim_bench.py\", line 571, in main_crossattention\n  File \"<frozen importlib._bootstrap>\", line 1027, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1006, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 688, in _load_unlocked\n  File \"pyimod02_importers.py\", line 457, in exec_module\n  File \"gui_app.py\", line 52, in <module>\n    from radar_utils import (\n  File \"<frozen importlib._bootstrap>\", line 1027, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1006, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 688, in _load_unlocked\n  File \"pyimod02_importers.py\", line 457, in exec_module\n  File \"radar_utils.py\", line 22, in <module>\n    from ifxradarsdk.common.exceptions import ErrorFrameAcquisitionFailed\n  File \"<frozen importlib._bootstrap>\", line 1027, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1006, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 688, in _load_unlocked\n  File \"pyimod02_importers.py\", line 457, in exec_module\n  File \"ifxradarsdk/__init__.py\", line 8, in <module>\n  File \"<frozen importlib._bootstrap>\", line 1027, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1006, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 688, in _load_unlocked\n  File \"pyimod02_importers.py\", line 457, in exec_module\n  File \"ifxradarsdk/common/sdk_base.py\", line 97, in <module>\n  File \"ifxradarsdk/common/sdk_base.py\", line 69, in __load_cdll\n  File \"ifxradarsdk/common/cdll_helper.py\", line 60, in load_library\n  File \"pyimod03_ctypes.py\", line 55, in __init__\npyimod03_ctypes.install.<locals>.PyInstallerImportError: Failed to load dynlib/dll '/home/cj/AIDisco/JetsonCA/simbench/src/multimodalhar/dist/multimodalhar-simbench-linux-arm64/sim_bench/_internal/ifxradarsdk/lib/libsdk_base.so'. Most likely this dynlib/dll was not found when the application was frozen.\n"
+ },
+ "env": {
+  "python": "3.10.20",
+  "os": "Linux-5.15.148-tegra-aarch64-with-glibc2.35",
+  "cpu_count": 6,
+  "ci": false,
+  "commit": null,
+  "pipeline": null,
+  "torch": "2.10.0",
+  "cuda": true,
+  "gpu": "Orin",
+  "tk": "tkinter"
+ },
+ "roots": {
+  "repo": "/home/cj/AIDisco/JetsonCA/simbench/src/multimodalhar/dist/multimodalhar-simbench-linux-arm64/sim_bench/_internal",
+  "discosim": "/home/cj/AIDisco/JetsonCA/simbench/src/multimodalhar/dist/multimodalhar-simbench-linux-arm64/sim_bench/_internal"
+ },
+ "resources": {
+  "rss_mb": {
+   "mean": 381.3,
+   "max": 423.4
+  },
+  "cpu_proc_pct": {
+   "mean": 50.4,
+   "max": 84.4
+  },
+  "cpu_sys_pct": {
+   "mean": 4.0,
+   "max": 7.9
+  },
+  "gpu_alloc_mb": {
+   "mean": 0.0,
+   "max": 0.0
+  },
+  "gpu_peak_mb": {
+   "mean": 0.0,
+   "max": 0.0
+  }
+ },
+ "total_wall_s": 7.8
+}

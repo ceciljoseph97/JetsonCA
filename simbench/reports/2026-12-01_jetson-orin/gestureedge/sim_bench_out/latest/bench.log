@@ -1,0 +1,23 @@
+roots {'gestureedge': '/home/cj/AIDisco/JetsonCA/simbench/src/gestureedge/dist/gestureedge-simbench-linux-arm64/sim_bench/_internal', 'discosim': '/home/cj/AIDisco/JetsonCA/simbench/src/gestureedge/dist/gestureedge-simbench-linux-arm64/sim_bench/_internal'}
+== preset
+[sim] {'preset': 'configs/presets/gesture_table_colocated.yaml', 'profile': 'bgt60tr13c_gesture', 'fps': 5.0, 'chirps': 256, 'samples': 128, 'rx': 3, 'radars': ['radar1', 'radar2'], 'character': 'assets/dad_bod/dad_bod.glb', 'classes': ['Push', 'Pull', 'Hold'], 'reps': 4, 'seed': 0, 'protocol': 'sweep', 'scenario_s': 143.16, 'bench_s': 120.0, 'frames': 600, 'takes': 11, 'build_s': 90.77}
+== run: 600 frames (120 s simulated), pace virtual, sense lockstep
+   model ['Push', 'Pull', 'Palm Hold', 'Palm Tilt'] window 40 backend gesture_edge on cuda
+   radar1=sim/live radar2=sim/live t=0.4s k=3/600  inferences 0  wall 16 s
+   radar1=sim/live radar2=sim/live t=10.0s k=51/600  inferences 12  wall 31 s
+   radar1=sim/live radar2=sim/live t=20.0s k=101/600  inferences 62  wall 46 s
+   radar1=sim/live radar2=sim/live t=30.0s k=151/600  inferences 112  wall 61 s
+   radar1=sim/live radar2=sim/live t=40.0s k=201/600  inferences 162  wall 76 s
+   radar1=sim/live radar2=sim/live t=50.0s k=251/600  inferences 212  wall 91 s
+   radar1=sim/live radar2=sim/live t=60.2s k=302/600  inferences 263  wall 106 s
+   radar1=sim/live radar2=sim/live t=70.4s k=353/600  inferences 314  wall 121 s
+   radar1=sim/live radar2=sim/live t=81.4s k=408/600  inferences 369  wall 136 s
+   radar1=sim/live radar2=sim/live t=91.8s k=460/600  inferences 421  wall 151 s
+   radar1=sim/live radar2=sim/live t=102.0s k=511/600  inferences 472  wall 166 s
+   radar1=sim/live radar2=sim/live t=112.0s k=561/600  inferences 522  wall 181 s
+== bench
+   micro {'n': 50, 'mean': 8.098, 'p50': 8.09, 'p95': 8.247, 'max': 8.277} params 950148
+   takes 11: net acc 0.364  dsp acc 0.909  per class {'Palm_Hold': {'n': 4, 'net_acc': 0.0, 'dsp_acc': 0.75}, 'Pull': {'n': 4, 'net_acc': 1.0, 'dsp_acc': 1.0}, 'Push': {'n': 3, 'net_acc': 0.0, 'dsp_acc': 1.0}}
+   memory / performance {"sim_rss_mb": 11.0, "sim_working_set_mb": 618.5, "sim_frame_ms": 184.519, "sim_frame_cpu_ms": 167.332, "model_rss_mb": 148.5, "model_params_mb": 3.62, "model_infer_ms": 10.31, "model_infer_cpu_ms": 12.831, "process_rss_peak_mb": 1699.8}
+   sim {'frames': 600, 'wall_s': 125.07, 'rtf_end_to_end': 0.959, 'rtf_sim_only': 1.081} frame {'n': 600, 'mean': 185.074, 'p50': 184.519, 'p95': 192.8, 'max': 706.062}
+SIM BENCH PASS -> /home/cj/AIDisco/JetsonCA/simbench/reports/2026-12-01_jetson-orin/gestureedge/sim_bench_out/bench_20261201_191858

@@ -1,0 +1,89 @@
+{
+ "status": "fail",
+ "stage": "detect",
+ "run_id": "har_sim_20261201_190600",
+ "device": "cuda",
+ "people": [
+  "rb_female_adult_07",
+  "rb_male_adult_02"
+ ],
+ "scene": "lab_room",
+ "clocks": "sync",
+ "torch": "2.10.0",
+ "cuda": true,
+ "args": {
+  "checkpoint": "artifacts/har_sim_v3_Cdet_s2/best_har_sim.pt",
+  "device": "cuda",
+  "people": 2,
+  "clocks": "sync",
+  "scene": "lab_room",
+  "activities": "walk_slow,walk_fast,sit_floor,stand_up,wave,exercise,stand_idle",
+  "data": null,
+  "keep_data": false,
+  "micro_iters": 20,
+  "torch_profile": true,
+  "no_cprofile": false,
+  "out": "/home/cj/AIDisco/JetsonCA/simbench/reports/2026-12-01_jetson-orin/multimodalhar/sim_bench_out"
+ },
+ "stages": [
+  {
+   "name": "simulate",
+   "wall_s": 772.22,
+   "cpu_s": 2245.14,
+   "cpu_pct_of_one_core": 291.0,
+   "rss_peak_mb": 1429.6,
+   "t_start_s": 0.5,
+   "t_end_s": 772.22,
+   "gpu_peak_mb": 21.6,
+   "by_package": {
+    "builtin": {
+     "s": 593.31,
+     "pct": 76.8
+    },
+    "other": {
+     "s": 178.87,
+     "pct": 23.2
+    },
+    "numpy/scipy": {
+     "s": 0.0,
+     "pct": 0.0
+    },
+    "har_sim": {
+     "s": 0.0,
+     "pct": 0.0
+    }
+   },
+   "per_item": "55.2 s / take"
+  }
+ ],
+ "error": "RuntimeError: operator torchvision::nms does not exist",
+ "sim": {
+  "takes": 14,
+  "s_per_take": 55.16,
+  "take_s": 12.0
+ },
+ "sheet": null,
+ "resources_png": "resources.png",
+ "resources": {
+  "rss_mb": {
+   "mean": 1353.9,
+   "max": 1429.6
+  },
+  "cpu_proc_pct": {
+   "mean": 293.7,
+   "max": 600.3
+  },
+  "cpu_sys_pct": {
+   "mean": 49.8,
+   "max": 100.0
+  },
+  "gpu_alloc_mb": {
+   "mean": 7.7,
+   "max": 14.3
+  },
+  "gpu_peak_mb": {
+   "mean": 20.0,
+   "max": 21.6
+  }
+ }
+}

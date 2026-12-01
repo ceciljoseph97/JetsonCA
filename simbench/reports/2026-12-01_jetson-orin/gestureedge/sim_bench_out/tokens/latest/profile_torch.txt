@@ -1,0 +1,35 @@
+----------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                    Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg       CPU Mem  Self CPU Mem      CUDA Mem  Self CUDA Mem    # of Calls  
+----------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                             aten::addmm        15.62%      13.460ms        16.18%      13.949ms      82.053us           0 B           0 B       1.93 MB       1.93 MB           170  
+                 aten::cudnn_convolution         4.72%       4.067ms         4.72%       4.067ms     135.570us           0 B           0 B       2.19 MB       2.19 MB            30  
+                               aten::add         4.38%       3.773ms         4.38%       3.773ms      41.917us           0 B           0 B     675.00 KB     675.00 KB            90  
+                             aten::empty         3.93%       3.385ms         3.93%       3.385ms       9.404us           0 B           0 B       5.06 MB       5.06 MB           360  
+                  aten::cudnn_batch_norm         3.26%       2.809ms         4.61%       3.973ms     132.446us           0 B           0 B       2.19 MB           0 B            30  
+                             aten::copy_         3.24%       2.793ms         3.24%       2.793ms      34.907us           0 B           0 B           0 B           0 B            80  
+                              aten::view         3.24%       2.792ms         3.24%       2.792ms       3.446us           0 B           0 B           0 B           0 B           810  
+                               aten::mul         3.21%       2.767ms         3.21%       2.767ms      46.115us           0 B           0 B      75.00 KB      75.00 KB            60  
+      aten::_native_multi_head_attention         3.09%       2.663ms        15.47%      13.333ms     666.644us           0 B           0 B     410.00 KB      -3.85 MB            20  
+                               aten::bmm         2.75%       2.373ms         2.75%       2.373ms      47.453us           0 B           0 B     535.00 KB     535.00 KB            50  
+                              aten::add_         2.69%       2.316ms         2.69%       2.316ms      33.086us           0 B           0 B           0 B           0 B            70  
+                 aten::native_layer_norm         2.67%       2.298ms         4.53%       3.908ms      78.160us           0 B           0 B     875.00 KB           0 B            50  
+                               aten::cat         2.18%       1.880ms         2.18%       1.880ms      47.011us           0 B           0 B     265.00 KB     265.00 KB            40  
+                        aten::clamp_min_         1.98%       1.709ms         1.98%       1.709ms      34.178us           0 B           0 B           0 B           0 B            50  
+                            aten::linear         1.97%       1.702ms        18.29%      15.766ms     121.278us           0 B           0 B       1.13 MB           0 B           130  
+                        aten::as_strided         1.95%       1.677ms         1.95%       1.677ms       2.123us           0 B           0 B           0 B           0 B           790  
+                         aten::transpose         1.91%       1.643ms         2.86%       2.468ms       6.495us           0 B           0 B           0 B           0 B           380  
+    aten::_transformer_encoder_layer_fwd         1.82%       1.569ms        26.06%      22.462ms       1.123ms           0 B           0 B     410.00 KB      -2.00 MB            20  
+                             aten::fill_         1.71%       1.473ms         1.71%       1.473ms      29.450us           0 B           0 B           0 B           0 B            50  
+           aten::max_pool2d_with_indices         1.67%       1.442ms         1.67%       1.442ms      48.076us           0 B           0 B       1.64 MB       1.64 MB            30  
+                               aten::div         1.62%       1.394ms         1.62%       1.394ms      46.465us           0 B           0 B      25.00 KB      25.00 KB            30  
+                 aten::_addmm_activation         1.61%       1.387ms         1.61%       1.387ms      69.369us           0 B           0 B     820.00 KB     820.00 KB            20  
+                                aten::mm         1.51%       1.303ms         1.51%       1.303ms      65.129us           0 B           0 B       1.20 MB       1.20 MB            20  
+                              aten::mean         1.33%       1.147ms         1.36%       1.170ms      58.500us           0 B           0 B      10.00 KB      10.00 KB            20  
+                               aten::sum         1.33%       1.145ms         1.36%       1.170ms      58.513us           0 B           0 B      10.00 KB      10.00 KB            20  
+                               aten::any         1.07%     926.410us         1.62%       1.394ms      69.712us           0 B           0 B      10.00 KB      10.00 KB            20  
+                               aten::sub         1.07%     921.641us         1.07%     921.641us      46.082us           0 B           0 B      20.00 KB      20.00 KB            20  
+                      aten::_convolution         1.06%     916.487us         7.30%       6.296ms     209.859us           0 B           0 B       2.19 MB           0 B            30  
+                              aten::gelu         1.06%     910.312us         1.06%     910.312us      45.516us           0 B           0 B     105.00 KB     105.00 KB            20  
+                       aten::bitwise_not         1.04%     893.031us         1.04%     893.031us      44.652us           0 B           0 B      10.00 KB      10.00 KB            20  
+----------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 86.187ms

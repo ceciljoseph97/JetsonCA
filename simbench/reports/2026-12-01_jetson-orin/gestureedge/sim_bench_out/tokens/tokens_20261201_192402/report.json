@@ -1,0 +1,2253 @@
+{
+ "status": "pass",
+ "stage": "done",
+ "run_id": "tokens_20261201_192402",
+ "args": {
+  "minutes": 2.0,
+  "conditions": "sync,bench_pair,independent_usb,stress,radar2_missing,radar1_junk,radar2_junk",
+  "checkpoint": "artifacts/gesture_edge_tokens_idle/best_token_hybrid.pt",
+  "span": null,
+  "device": "cuda",
+  "gestureedge_root": null,
+  "discosim_root": null,
+  "preset": "configs/presets/gesture_table_colocated.yaml",
+  "profile": "bgt60tr13c_gesture",
+  "classes": "Push,Pull,Hold",
+  "protocol": "sweep",
+  "character": null,
+  "seed": 0,
+  "micro_iters": 100,
+  "torch_profile": true,
+  "no_cprofile": false,
+  "min_acc": null,
+  "out": "/home/cj/AIDisco/JetsonCA/simbench/reports/2026-12-01_jetson-orin/gestureedge/sim_bench_out"
+ },
+ "error": null,
+ "gates": [],
+ "env": {
+  "python": "3.10.20",
+  "os": "Linux-5.15.148-tegra-aarch64-with-glibc2.35",
+  "cpu": "aarch64",
+  "cpu_count": 6,
+  "commit": null,
+  "torch": "2.10.0",
+  "cuda": true,
+  "gpu": "Orin"
+ },
+ "roots": {
+  "gestureedge": "/home/cj/AIDisco/JetsonCA/simbench/src/gestureedge/dist/gestureedge-simbench-linux-arm64/sim_bench/_internal",
+  "discosim": "/home/cj/AIDisco/JetsonCA/simbench/src/gestureedge/dist/gestureedge-simbench-linux-arm64/sim_bench/_internal"
+ },
+ "model_info": {
+  "labels": [
+   "Push",
+   "Pull",
+   "Palm Hold",
+   "Palm Tilt",
+   "Idle"
+  ],
+  "span_s": 4.0,
+  "config": {
+   "arch": "time_token_transformer",
+   "num_classes": 5,
+   "cnn_features": 256,
+   "d_model": 128,
+   "max_sensors": 4,
+   "n_layers": 2,
+   "track_dim": 8,
+   "fused_dim": 8,
+   "use_time": true,
+   "variant": "hybrid",
+   "bgt_period_s": 0.2,
+   "span_s": 4.0,
+   "mix_p": 0.4,
+   "recent_s": 2.0,
+   "soli_data": "C:\\CecilPersonal\\Work\\NextCloud\\Gemeinsame Dateien\\forschung\\AI-DISCO\\5_data\\Gesture\\SoliData"
+  }
+ },
+ "sim": {
+  "preset": "configs/presets/gesture_table_colocated.yaml",
+  "profile": "bgt60tr13c_gesture",
+  "fps": 5.0,
+  "chirps": 256,
+  "samples": 128,
+  "rx": 3,
+  "radars": [
+   "radar1",
+   "radar2"
+  ],
+  "character": "assets/dad_bod/dad_bod.glb",
+  "classes": [
+   "Push",
+   "Pull",
+   "Hold"
+  ],
+  "reps": 4,
+  "seed": 0,
+  "protocol": "sweep",
+  "scenario_s": 143.16,
+  "bench_s": 120.0,
+  "frames": 600,
+  "takes": 11,
+  "build_s": 91.28,
+  "discosim": "0.16.0"
+ },
+ "model": {
+  "tokens_in_window": 40,
+  "params": 530885,
+  "params_mb": 2.03,
+  "device": "cuda",
+  "torch": "2.10.0",
+  "threads": 6,
+  "track_dim": 8,
+  "encode_frame": {
+   "latency_ms": {
+    "n": 100,
+    "mean": 1.923,
+    "p50": 1.922,
+    "p95": 1.982,
+    "max": 2.009
+   },
+   "compute": {
+    "mmacs": 10.4,
+    "gflops": 0.021,
+    "achieved_gflops_per_s": 10.8,
+    "mmacs_by_block": {
+     "cnn": 10.35
+    },
+    "mmacs_by_op": {
+     "conv2d": 10.32,
+     "linear": 0.03
+    },
+    "counted": "conv1d/2d/3d, linear, multihead_attention (Tq,Tk), transformer_encoder_layer, lstm/gru/rnn",
+    "excluded": "norm, activation, pooling, softmax, elementwise"
+   }
+  },
+  "forward_window": {
+   "latency_ms": {
+    "n": 100,
+    "mean": 8.197,
+    "p50": 8.146,
+    "p95": 8.421,
+    "max": 9.657
+   },
+   "compute": {
+    "mmacs": 14.8,
+    "gflops": 0.03,
+    "achieved_gflops_per_s": 3.6,
+    "mmacs_by_block": {
+     "encoder": 11.61,
+     "pool": 1.39,
+     "proj": 1.31,
+     "track_mlp": 0.35,
+     "time_proj": 0.17,
+     "head": 0.02,
+     "fused_mlp": 0.01
+    },
+    "mmacs_by_op": {
+     "linear": 7.23,
+     "multihead_attention": 7.62
+    },
+    "counted": "conv1d/2d/3d, linear, multihead_attention (Tq,Tk), transformer_encoder_layer, lstm/gru/rnn",
+    "excluded": "norm, activation, pooling, softmax, elementwise"
+   }
+  }
+ },
+ "conditions": {
+  "sync": {
+   "condition": "sync",
+   "timing_block": {
+    "global_sync": true
+   },
+   "effect": null,
+   "events": 1200,
+   "predictions": 1193,
+   "gesture": {
+    "takes": 11,
+    "net_take_acc": 0.818,
+    "per_class": {
+     "Palm_Hold": {
+      "n": 4,
+      "net_acc": 0.5
+     },
+     "Pull": {
+      "n": 4,
+      "net_acc": 1.0
+     },
+     "Push": {
+      "n": 3,
+      "net_acc": 1.0
+     }
+    },
+    "net_first_correct_s": {
+     "n": 11,
+     "mean": 2.404,
+     "p50": 2.27,
+     "p95": 4.315,
+     "max": 5.05
+    },
+    "net_pred_on_idle_windows": {
+     "Push": 44,
+     "Palm Tilt": 11
+    },
+    "confusion_net": {
+     "Palm_Hold -> Palm Hold": 2,
+     "Palm_Hold -> Palm Tilt": 1,
+     "Palm_Hold -> Pull": 1,
+     "Pull -> Pull": 4,
+     "Push -> Push": 3
+    },
+    "take_list": [
+     {
+      "label": "Palm_Hold",
+      "model_label": "Palm Hold",
+      "stroke": [
+       2.52,
+       10.01
+      ],
+      "net_pred": "Palm Hold",
+      "net_ok": true,
+      "net_windows": 36,
+      "net_p_true": 0.914,
+      "net_first_correct_s": 3.28
+     },
+     {
+      "label": "Palm_Hold",
+      "model_label": "Palm Hold",
+      "stroke": [
+       12.87,
+       19.95
+      ],
+      "net_pred": "Pull",
+      "net_ok": false,
+      "net_windows": 30,
+      "net_p_true": 0.07,
+      "net_first_correct_s": 0.13
+     },
+     {
+      "label": "Pull",
+      "model_label": "Pull",
+      "stroke": [
+       23.83,
+       30.05
+      ],
+      "net_pred": "Pull",
+      "net_ok": true,
+      "net_windows": 22,
+      "net_p_true": 0.918,
+      "net_first_correct_s": 2.97
+     },
+     {
+      "label": "Pull",
+      "model_label": "Pull",
+      "stroke": [
+       33.26,
+       40.58
+      ],
+      "net_pred": "Pull",
+      "net_ok": true,
+      "net_windows": 32,
+      "net_p_true": 0.864,
+      "net_first_correct_s": 2.95
+     },
+     {
+      "label": "Pull",
+      "model_label": "Pull",
+      "stroke": [
+       43.96,
+       50.58
+      ],
+      "net_pred": "Pull",
+      "net_ok": true,
+      "net_windows": 26,
+      "net_p_true": 0.934,
+      "net_first_correct_s": 2.24
+     },
+     {
+      "label": "Push",
+      "model_label": "Push",
+      "stroke": [
+       53.73,
+       60.29
+      ],
+      "net_pred": "Push",
+      "net_ok": true,
+      "net_windows": 26,
+      "net_p_true": 0.894,
+      "net_first_correct_s": 1.27
+     },
+     {
+      "label": "Push",
+      "model_label": "Push",
+      "stroke": [
+       63.34,
+       70.63
+      ],
+      "net_pred": "Push",
+      "net_ok": true,
+      "net_windows": 34,
+      "net_p_true": 0.837,
+      "net_first_correct_s": 1.46
+     },
+     {
+      "label": "Palm_Hold",
+      "model_label": "Palm Hold",
+      "stroke": [
+       73.75,
+       81.47
+      ],
+      "net_pred": "Palm Tilt",
+      "net_ok": false,
+      "net_windows": 38,
+      "net_p_true": 0.157,
+      "net_first_correct_s": 5.05
+     },
+     {
+      "label": "Push",
+      "model_label": "Push",
+      "stroke": [
+       85.16,
+       91.94
+      ],
+      "net_pred": "Push",
+      "net_ok": true,
+      "net_windows": 28,
+      "net_p_true": 0.852,
+      "net_first_correct_s": 1.24
+     },
+     {
+      "label": "Palm_Hold",
+      "model_label": "Palm Hold",
+      "stroke": [
+       95.42,
+       102.87
+      ],
+      "net_pred": "Palm Hold",
+      "net_ok": true,
+      "net_windows": 34,
+      "net_p_true": 0.61,
+      "net_first_correct_s": 3.58
+     },
+     {
+      "label": "Pull",
+      "model_label": "Pull",
+      "stroke": [
+       105.73,
+       112.23
+      ],
+      "net_pred": "Pull",
+      "net_ok": true,
+      "net_windows": 26,
+      "net_p_true": 0.923,
+      "net_first_correct_s": 2.27
+     }
+    ],
+    "net_idle_false_pos_rate": 1.0
+   },
+   "timing": {
+    "radar1": {
+     "preset": null,
+     "clock": "system",
+     "rate_hz": 5.0,
+     "drift_ppm": 0.0,
+     "offset_ms": 0.0,
+     "frames": 600,
+     "dropped": 0,
+     "delivered": 600,
+     "latency_ms": {
+      "n": 600,
+      "mean": 0.0,
+      "p50": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     }
+    },
+    "radar2": {
+     "preset": null,
+     "clock": "system",
+     "rate_hz": 5.0,
+     "drift_ppm": 0.0,
+     "offset_ms": 0.0,
+     "frames": 600,
+     "dropped": 0,
+     "delivered": 600,
+     "latency_ms": {
+      "n": 600,
+      "mean": 0.0,
+      "p50": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+     }
+    },
+    "radar2_minus_radar1_capture_ms": {
+     "n": 600,
+     "mean": 0.0,
+     "p50": 0.0,
+     "p95": 0.0,
+     "max": 0.0
+    }
+   },
+   "reliance_mean": [
+    0.505,
+    0.495
+   ],
+   "track_share_mean": 0.02,
+   "tokens_per_window": {
+    "n": 1193,
+    "mean": 40.305,
+    "p50": 41.0,
+    "p95": 42.0,
+    "max": 42.0
+   },
+   "ms": {
+    "push_encode_track": {
+     "n": 1200,
+     "mean": 9.197,
+     "p50": 9.198,
+     "p95": 9.444,
+     "max": 10.705
+    },
+    "forward": {
+     "n": 1193,
+     "mean": 10.291,
+     "p50": 10.188,
+     "p95": 10.433,
+     "max": 83.957
+    },
+    "predict_wall": {
+     "n": 1193,
+     "mean": 13.321,
+     "p50": 13.207,
+     "p95": 13.574,
+     "max": 87.026
+    },
+    "frame_fetch_or_render": {
+     "n": 1200,
+     "mean": 91.851,
+     "p50": 91.587,
+     "p95": 115.758,
+     "max": 122.907
+    }
+   },
+   "new_renders": 1200,
+   "wall_s": 137.2,
+   "real_ref": {
+    "condition": "clean",
+    "acc": 0.912
+   }
+  },
+  "bench_pair": {
+   "condition": "bench_pair",
+   "timing_block": {
+    "profile": "realistic"
+   },
+   "effect": null,
+   "events": 1200,
+   "predictions": 1193,
+   "gesture": {
+    "takes": 11,
+    "net_take_acc": 0.909,
+    "per_class": {
+     "Palm_Hold": {
+      "n": 4,
+      "net_acc": 0.75
+     },
+     "Pull": {
+      "n": 4,
+      "net_acc": 1.0
+     },
+     "Push": {
+      "n": 3,
+      "net_acc": 1.0
+     }
+    },
+    "net_first_correct_s": {
+     "n": 10,
+     "mean": 2.099,
+     "p50": 2.155,
+     "p95": 3.309,
+     "max": 3.84
+    },
+    "net_pred_on_idle_windows": {
+     "Pull": 1,
+     "Idle": 7,
+     "Palm Tilt": 16,
+     "Push": 33
+    },
+    "confusion_net": {
+     "Palm_Hold -> Palm Hold": 3,
+     "Palm_Hold -> Palm Tilt": 1,
+     "Pull -> Pull": 4,
+     "Push -> Push": 3
+    },
+    "take_list": [
+     {
+      "label": "Palm_Hold",
+      "model_label": "Palm Hold",
+      "stroke": [
+       2.52,
+       10.01
+      ],
+      "net_pred": "Palm Hold",
+      "net_ok": true,
+      "net_windows": 34,
+      "net_p_true": 0.927,
+      "net_first_correct_s": 2.18
+     },
+     {
+      "label": "Palm_Hold",
+      "model_label": "Palm Hold",
+      "stroke": [
+       12.87,
+       19.95
+      ],
+      "net_pred": "Palm Hold",
+      "net_ok": true,
+      "net_windows": 32,
+      "net_p_true": 0.471,
+      "net_first_correct_s": 0.03
+     },
+     {
+      "label": "Pull",
+      "model_label": "Pull",
+      "stroke": [
+       23.83,
+       30.05
+      ],
+      "net_pred": "Pull",
+      "net_ok": true,
+      "net_windows": 22,
+      "net_p_true": 0.918,
+      "net_first_correct_s": 2.66
+     },
+     {
+      "label": "Pull",
+      "model_label": "Pull",
+      "stroke": [
+       33.26,
+       40.58
+      ],
+      "net_pred": "Pull",
+      "net_ok": true,
+      "net_windows": 34,
+      "net_p_true": 0.875,
+      "net_first_correct_s": 2.64
+     },
+     {
+      "label": "Pull",
+      "model_label": "Pull",
+      "stroke": [
+       43.96,
+       50.58
+      ],
+      "net_pred": "Pull",
+      "net_ok": true,
+      "net_windows": 26,
+      "net_p_true": 0.932,
+      "net_first_correct_s": 2.13
+     },
+     {
+      "label": "Push",
+      "model_label": "Push",
+      "stroke": [
+       53.73,
+       60.29
+      ],
+      "net_pred": "Push",
+      "net_ok": true,
+      "net_windows": 26,
+      "net_p_true": 0.811,
+      "net_first_correct_s": 1.55
+     },
+     {
+      "label": "Push",
+      "model_label": "Push",
+      "stroke": [
+       63.34,
+       70.63
+      ],
+      "net_pred": "Push",
+      "net_ok": true,
+      "net_windows": 32,
+      "net_p_true": 0.803,
+      "net_first_correct_s": 1.94
+     },
+     {
+      "label": "Palm_Hold",
+      "model_label": "Palm Hold",
+      "stroke": [
+       73.75,
+       81.47
+      ],
+      "net_pred": "Palm Tilt",
+      "net_ok": false,
+      "net_windows": 36,
+      "net_p_true": 0.041,
+      "net_first_correct_s": null
+     },
+     {
+      "label": "Push",
+      "model_label": "Push",
+      "stroke": [
+       85.16,
+       91.94
+      ],
+      "net_pred": "Push",
+      "net_ok": true,
+      "net_windows": 28,
+      "net_p_true": 0.852,
+      "net_first_correct_s": 1.71
+     },
+     {
+      "label": "Palm_Hold",
+      "model_label": "Palm Hold",
+      "stroke": [
+       95.42,
+       102.87
+      ],
+      "net_pred": "Palm Hold",
+      "net_ok": true,
+      "net_windows": 36,
+      "net_p_true": 0.558,
+      "net_first_correct_s": 3.84
+     },
+     {
+      "label": "Pull",
+      "model_label": "Pull",
+      "stroke": [
+       105.73,
+       112.23
+      ],
+      "net_pred": "Pull",
+      "net_ok": true,
+      "net_windows": 24,
+      "net_p_true": 0.927,
+      "net_first_correct_s": 2.31
+     }
+    ],
+    "net_idle_false_pos_rate": 0.877
+   },
+   "timing": {
+    "radar1": {
+     "preset": "bgt60_usb",
+     "clock": "own",
+     "rate_hz": 5.0,
+     "drift_ppm": -456.6,
+     "offset_ms": 69.86,
+     "frames": 600,
+     "dropped": 0,
+     "delivered": 600,
+     "latency_ms": {
+      "n": 600,
+      "mean": 35.43,
+      "p50": 36.57,
+      "p95": 45.73,
+      "max": 57.143
+     }
+    },
+    "radar2": {
+     "preset": "bgt60_pair",
+     "clock": "follow",
+     "rate_hz": 5.0,
+     "drift_ppm": 0.0,
+     "offset_ms": 69.86,
+     "frames": 600,
+     "dropped": 0,
+     "delivered": 600,
+     "latency_ms": {
+      "n": 600,
+      "mean": 35.605,
+      "p50": 36.69,
+      "p95": 46.103,
+      "max": 65.444
+     }
+    },
+    "radar2_minus_radar1_capture_ms": {
+     "n": 600,
+     "mean": 0.0,
+     "p50": 0.0,
+     "p95": 0.0,
+     "max": 0.0
+    }
+   },
+   "reliance_mean": [
+    0.497,
+    0.503
+   ],
+   "track_share_mean": 0.02,
+   "tokens_per_window": {
+    "n": 1193,
+    "mean": 40.377,
+    "p50": 41.0,
+    "p95": 42.0,
+    "max": 42.0
+   },
+   "ms": {
+    "push_encode_track": {
+     "n": 1200,
+     "mean": 9.201,
+     "p50": 9.199,
+     "p95": 9.342,
+     "max": 17.105
+    },
+    "forward": {
+     "n": 1193,
+     "mean": 10.62,
+     "p50": 10.214,
+     "p95": 10.351,
+     "max": 449.134
+    },
+    "predict_wall": {
+     "n": 1193,
+     "mean": 13.657,
+     "p50": 13.24,
+     "p95": 13.482,
+     "max": 453.599
+    },
+    "frame_fetch_or_render": {
+     "n": 1200,
+     "mean": 91.926,
+     "p50": 90.361,
+     "p95": 117.794,
+     "max": 125.254
+    }
+   },
+   "new_renders": 1200,
+   "wall_s": 137.7,
+   "real_ref": {
+    "condition": "arrival_jitter_40ms",
+    "acc": 0.907
+   }
+  },
+  "independent_usb": {
+   "condition": "independent_usb",
+   "timing_block": {
+    "sensors": {
+     "radar1": {
+      "preset": "bgt60_usb",
+      "offset_ms": 20.0
+     },
+     "radar2": {
+      "preset": "bgt60_usb",
+      "offset_ms": 120.0
+     }
+    }
+   },
+   "effect": null,
+   "events": 1201,
+   "predictions": 1194,
+   "gesture": {
+    "takes": 11,
+    "net_take_acc": 0.909,
+    "per_class": {
+     "Palm_Hold": {
+      "n": 4,
+      "net_acc": 0.75
+     },
+     "Pull": {
+      "n": 4,
+      "net_acc": 1.0
+     },
+     "Push": {
+      "n": 3,
+      "net_acc": 1.0
+     }
+    },
+    "net_first_correct_s": {
+     "n": 11,
+     "mean": 2.258,
+     "p50": 2.38,
+     "p95": 3.685,
+     "max": 3.79
+    },
+    "net_pred_on_idle_windows": {
+     "Palm Tilt": 16,
+     "Push": 40
+    },
+    "confusion_net": {
+     "Palm_Hold -> Palm Hold": 3,
+     "Palm_Hold -> Pull": 1,
+     "Pull -> Pull": 4,
+     "Push -> Push": 3
+    },
+    "take_list": [
+     {
+      "label": "Palm_Hold",
+      "model_label": "Palm Hold",
+      "stroke": [
+       2.52,
+       10.01
+      ],
+      "net_pred": "Palm Hold",
+      "net_ok": true,
+      "net_windows": 35,
+      "net_p_true": 0.927,
+      "net_first_correct_s": 3.23
+     },
+     {
+      "label": "Palm_Hold",
+      "model_label": "Palm Hold",
+      "stroke": [
+       12.87,
+       19.95
+      ],
+      "net_pred": "Pull",
+      "net_ok": false,
+      "net_windows": 30,
+      "net_p_true": 0.433,
+      "net_first_correct_s": 0.06
+     },
+     {
+      "label": "Pull",
+      "model_label": "Pull",
+      "stroke": [
+       23.83,
+       30.05
+      ],
+      "net_pred": "Pull",
+      "net_ok": true,
+      "net_windows": 23,
+      "net_p_true": 0.921,
+      "net_first_correct_s": 2.51
+     },
+     {
+      "label": "Pull",
+      "model_label": "Pull",
+      "stroke": [
+       33.26,
+       40.58
+      ],
+      "net_pred": "Pull",
+      "net_ok": true,
+      "net_windows": 33,
+      "net_p_true": 0.886,
+      "net_first_correct_s": 2.48
+     },
+     {
+      "label": "Pull",
+      "model_label": "Pull",
+      "stroke": [
+       43.96,
+       50.58
+      ],
+      "net_pred": "Pull",
+      "net_ok": true,
+      "net_windows": 26,
+      "net_p_true": 0.937,
+      "net_first_correct_s": 2.38
+     },
+     {
+      "label": "Push",
+      "model_label": "Push",
+      "stroke": [
+       53.73,
+       60.29
+      ],
+      "net_pred": "Push",
+      "net_ok": true,
+      "net_windows": 25,
+      "net_p_true": 0.841,
+      "net_first_correct_s": 1.29
+     },
+     {
+      "label": "Push",
+      "model_label": "Push",
+      "stroke": [
+       63.34,
+       70.63
+      ],
+      "net_pred": "Push",
+      "net_ok": true,
+      "net_windows": 32,
+      "net_p_true": 0.791,
+      "net_first_correct_s": 1.89
+     },
+     {
+      "label": "Palm_Hold",
+      "model_label": "Palm Hold",
+      "stroke": [
+       73.75,
+       81.47
+      ],
+      "net_pred": "Palm Hold",
+      "net_ok": true,
+      "net_windows": 37,
+      "net_p_true": 0.493,
+      "net_first_correct_s": 3.58
+     },
+     {
+      "label": "Push",
+      "model_label": "Push",
+      "stroke": [
+       85.16,
+       91.94
+      ],
+      "net_pred": "Push",
+      "net_ok": true,
+      "net_windows": 28,
+      "net_p_true": 0.908,
+      "net_first_correct_s": 1.25
+     },
+     {
+      "label": "Palm_Hold",
+      "model_label": "Palm Hold",
+      "stroke": [
+       95.42,
+       102.87
+      ],
+      "net_pred": "Palm Hold",
+      "net_ok": true,
+      "net_windows": 34,
+      "net_p_true": 0.67,
+      "net_first_correct_s": 3.79
+     },
+     {
+      "label": "Pull",
+      "model_label": "Pull",
+      "stroke": [
+       105.73,
+       112.23
+      ],
+      "net_pred": "Pull",
+      "net_ok": true,
+      "net_windows": 25,
+      "net_p_true": 0.931,
+      "net_first_correct_s": 2.38
+     }
+    ],
+    "net_idle_false_pos_rate": 1.0
+   },
+   "timing": {
+    "radar1": {
+     "preset": "bgt60_usb",
+     "clock": "own",
+     "rate_hz": 5.0,
+     "drift_ppm": -456.6,
+     "offset_ms": 20.0,
+     "frames": 601,
+     "dropped": 0,
+     "delivered": 601,
+     "latency_ms": {
+      "n": 601,
+      "mean": 35.426,
+      "p50": 36.558,
+      "p95": 45.726,
+      "max": 57.143
+     }
+    },
+    "radar2": {
+     "preset": "bgt60_usb",
+     "clock": "own",
+     "rate_hz": 5.0,
+     "drift_ppm": -454.3,
+     "offset_ms": 120.0,
+     "frames": 600,
+     "dropped": 0,
+     "delivered": 600,
+     "latency_ms": {
+      "n": 600,
+      "mean": 35.329,
+      "p50": 36.48,
+      "p95": 45.344,
+      "max": 58.908
+     }
+    },
+    "radar2_minus_radar1_capture_ms": {
+     "n": 601,
+     "mean": -99.44,
+     "p50": -99.773,
+     "p95": -99.65,
+     "max": 100.0
+    }
+   },
+   "reliance_mean": [
+    0.498,
+    0.502
+   ],
+   "track_share_mean": 0.02,
+   "tokens_per_window": {
+    "n": 1194,
+    "mean": 40.197,
+    "p50": 41.0,
+    "p95": 41.0,
+    "max": 41.0
+   },
+   "ms": {
+    "push_encode_track": {
+     "n": 1201,
+     "mean": 9.214,
+     "p50": 9.221,
+     "p95": 9.327,
+     "max": 10.673
+    },
+    "forward": {
+     "n": 1194,
+     "mean": 10.281,
+     "p50": 10.24,
+     "p95": 10.374,
+     "max": 13.356
+    },
+    "predict_wall": {
+     "n": 1194,
+     "mean": 13.324,
+     "p50": 13.273,
+     "p95": 13.498,
+     "max": 16.48
+    },
+    "frame_fetch_or_render": {
+     "n": 1201,
+     "mean": 112.763,
+     "p50": 114.364,
+     "p95": 118.574,
+     "max": 125.376
+    }
+   },
+   "new_renders": 1201,
+   "wall_s": 162.5,
+   "real_ref": {
+    "condition": "interleaved_half_rate",
+    "acc": 0.883
+   }
+  },
+  "stress": {
+   "condition": "stress",
+   "timing_block": {
+    "sensors": {
+     "radar1": {
+      "preset": "bgt60_usb_stress",
+      "offset_ms": 20.0
+     },
+     "radar2": {
+      "preset": "bgt60_usb_stress",
+      "offset_ms": 120.0
+     }
+    }
+   },
+   "effect": null,
+   "events": 1184,
+   "predictions": 1177,
+   "gesture": {
+    "takes": 11,
+    "net_take_acc": 0.909,
+    "per_class": {
+     "Palm_Hold": {
+      "n": 4,
+      "net_acc": 0.75
+     },
+     "Pull": {
+      "n": 4,
+      "net_acc": 1.0
+     },
+     "Push": {
+      "n": 3,
+      "net_acc": 1.0
+     }
+    },
+    "net_first_correct_s": {
+     "n": 10,
+     "mean": 2.149,
+     "p50": 2.39,
+     "p95": 3.355,
+     "max": 3.72
+    },
+    "net_pred_on_idle_windows": {
+     "Palm Tilt": 19,
+     "Push": 37
+    },
+    "confusion_net": {
+     "Palm_Hold -> Palm Hold": 3,
+     "Palm_Hold -> Palm Tilt": 1,
+     "Pull -> Pull": 4,
+     "Push -> Push": 3
+    },
+    "take_list": [
+     {
+      "label": "Palm_Hold",
+      "model_label": "Palm Hold",
+      "stroke": [
+       2.52,
+       10.01
+      ],
+      "net_pred": "Palm Hold",
+      "net_ok": true,
+      "net_windows": 35,
+      "net_p_true": 0.932,
+      "net_first_correct_s": 2.82
+     },
+     {
+      "label": "Palm_Hold",
+      "model_label": "Palm Hold",
+      "stroke": [
+       12.87,
+       19.95
+      ],
+      "net_pred": "Palm Hold",
+      "net_ok": true,
+      "net_windows": 31,
+      "net_p_true": 0.469,
+      "net_first_correct_s": 0.07
+     },
+     {
+      "label": "Pull",
+      "model_label": "Pull",
+      "stroke": [
+       23.83,
+       30.05
+      ],
+      "net_pred": "Pull",
+      "net_ok": true,
+      "net_windows": 23,
+      "net_p_true": 0.917,
+      "net_first_correct_s": 2.91
+     },
+     {
+      "label": "Pull",
+      "model_label": "Pull",
+      "stroke": [
+       33.26,
+       40.58
+      ],
+      "net_pred": "Pull",
+      "net_ok": true,
+      "net_windows": 33,
+      "net_p_true": 0.898,
+      "net_first_correct_s": 2.49
+     },
+     {
+      "label": "Pull",
+      "model_label": "Pull",
+      "stroke": [
+       43.96,
+       50.58
+      ],
+      "net_pred": "Pull",
+      "net_ok": true,
+      "net_windows": 26,
+      "net_p_true": 0.936,
+      "net_first_correct_s": 2.38
+     },
+     {
+      "label": "Push",
+      "model_label": "Push",
+      "stroke": [
+       53.73,
+       60.29
+      ],
+      "net_pred": "Push",
+      "net_ok": true,
+      "net_windows": 26,
+      "net_p_true": 0.847,
+      "net_first_correct_s": 1.3
+     },
+     {
+      "label": "Push",
+      "model_label": "Push",
+      "stroke": [
+       63.34,
+       70.63
+      ],
+      "net_pred": "Push",
+      "net_ok": true,
+      "net_windows": 33,
+      "net_p_true": 0.76,
+      "net_first_correct_s": 1.92
+     },
+     {
+      "label": "Palm_Hold",
+      "model_label": "Palm Hold",
+      "stroke": [
+       73.75,
+       81.47
+      ],
+      "net_pred": "Palm Tilt",
+      "net_ok": false,
+      "net_windows": 34,
+      "net_p_true": 0.041,
+      "net_first_correct_s": null
+     },
+     {
+      "label": "Push",
+      "model_label": "Push",
+      "stroke": [
+       85.16,
+       91.94
+      ],
+      "net_pred": "Push",
+      "net_ok": true,
+      "net_windows": 27,
+      "net_p_true": 0.779,
+      "net_first_correct_s": 1.48
+     },
+     {
+      "label": "Palm_Hold",
+      "model_label": "Palm Hold",
+      "stroke": [
+       95.42,
+       102.87
+      ],
+      "net_pred": "Palm Hold",
+      "net_ok": true,
+      "net_windows": 35,
+      "net_p_true": 0.387,
+      "net_first_correct_s": 3.72
+     },
+     {
+      "label": "Pull",
+      "model_label": "Pull",
+      "stroke": [
+       105.73,
+       112.23
+      ],
+      "net_pred": "Pull",
+      "net_ok": true,
+      "net_windows": 25,
+      "net_p_true": 0.931,
+      "net_first_correct_s": 2.4
+     }
+    ],
+    "net_idle_false_pos_rate": 1.0
+   },
+   "timing": {
+    "radar1": {
+     "preset": "bgt60_usb_stress",
+     "clock": "own",
+     "rate_hz": 5.0,
+     "drift_ppm": -9.3,
+     "offset_ms": 20.0,
+     "frames": 600,
+     "dropped": 7,
+     "delivered": 593,
+     "latency_ms": {
+      "n": 593,
+      "mean": 20.154,
+      "p50": 18.837,
+      "p95": 31.738,
+      "max": 53.633
+     }
+    },
+    "radar2": {
+     "preset": "bgt60_usb_stress",
+     "clock": "own",
+     "rate_hz": 5.0,
+     "drift_ppm": 28.5,
+     "offset_ms": 120.0,
+     "frames": 600,
+     "dropped": 9,
+     "delivered": 591,
+     "latency_ms": {
+      "n": 591,
+      "mean": 20.296,
+      "p50": 18.698,
+      "p95": 31.744,
+      "max": 88.078
+     }
+    },
+    "radar2_minus_radar1_capture_ms": {
+     "n": 600,
+     "mean": -97.409,
+     "p50": -97.734,
+     "p95": -95.697,
+     "max": 100.0
+    }
+   },
+   "reliance_mean": [
+    0.498,
+    0.502
+   ],
+   "track_share_mean": 0.02,
+   "tokens_per_window": {
+    "n": 1177,
+    "mean": 39.49,
+    "p50": 40.0,
+    "p95": 41.0,
+    "max": 41.0
+   },
+   "ms": {
+    "push_encode_track": {
+     "n": 1184,
+     "mean": 9.22,
+     "p50": 9.211,
+     "p95": 9.495,
+     "max": 10.839
+    },
+    "forward": {
+     "n": 1177,
+     "mean": 10.252,
+     "p50": 10.21,
+     "p95": 10.395,
+     "max": 13.228
+    },
+    "predict_wall": {
+     "n": 1177,
+     "mean": 13.287,
+     "p50": 13.236,
+     "p95": 13.536,
+     "max": 16.363
+    },
+    "frame_fetch_or_render": {
+     "n": 1184,
+     "mean": 112.85,
+     "p50": 114.612,
+     "p95": 118.914,
+     "max": 127.125
+    }
+   },
+   "new_renders": 1182,
+   "wall_s": 160.2,
+   "real_ref": {
+    "condition": "interleaved_plus_jitter_20ms",
+    "acc": 0.883
+   }
+  },
+  "radar2_missing": {
+   "condition": "radar2_missing",
+   "timing_block": {
+    "profile": "realistic"
+   },
+   "effect": [
+    "missing",
+    1
+   ],
+   "events": 600,
+   "predictions": 593,
+   "gesture": {
+    "takes": 11,
+    "net_take_acc": 0.909,
+    "per_class": {
+     "Palm_Hold": {
+      "n": 4,
+      "net_acc": 0.75
+     },
+     "Pull": {
+      "n": 4,
+      "net_acc": 1.0
+     },
+     "Push": {
+      "n": 3,
+      "net_acc": 1.0
+     }
+    },
+    "net_first_correct_s": {
+     "n": 10,
+     "mean": 2.723,
+     "p50": 2.805,
+     "p95": 3.789,
+     "max": 4.23
+    },
+    "net_pred_on_idle_windows": {
+     "Palm Tilt": 4,
+     "Idle": 1,
+     "Push": 20
+    },
+    "confusion_net": {
+     "Palm_Hold -> Palm Hold": 3,
+     "Palm_Hold -> Palm Tilt": 1,
+     "Pull -> Pull": 4,
+     "Push -> Push": 3
+    },
+    "take_list": [
+     {
+      "label": "Palm_Hold",
+      "model_label": "Palm Hold",
+      "stroke": [
+       2.52,
+       10.01
+      ],
+      "net_pred": "Palm Hold",
+      "net_ok": true,
+      "net_windows": 17,
+      "net_p_true": 0.894,
+      "net_first_correct_s": 3.18
+     },
+     {
+      "label": "Palm_Hold",
+      "model_label": "Palm Hold",
+      "stroke": [
+       12.87,
+       19.95
+      ],
+      "net_pred": "Palm Hold",
+      "net_ok": true,
+      "net_windows": 16,
+      "net_p_true": 0.816,
+      "net_first_correct_s": 4.23
+     },
+     {
+      "label": "Pull",
+      "model_label": "Pull",
+      "stroke": [
+       23.83,
+       30.05
+      ],
+      "net_pred": "Pull",
+      "net_ok": true,
+      "net_windows": 11,
+      "net_p_true": 0.886,
+      "net_first_correct_s": 2.88
+     },
+     {
+      "label": "Pull",
+      "model_label": "Pull",
+      "stroke": [
+       33.26,
+       40.58
+      ],
+      "net_pred": "Pull",
+      "net_ok": true,
+      "net_windows": 17,
+      "net_p_true": 0.802,
+      "net_first_correct_s": 3.23
+     },
+     {
+      "label": "Pull",
+      "model_label": "Pull",
+      "stroke": [
+       43.96,
+       50.58
+      ],
+      "net_pred": "Pull",
+      "net_ok": true,
+      "net_windows": 13,
+      "net_p_true": 0.914,
+      "net_first_correct_s": 2.31
+     },
+     {
+      "label": "Push",
+      "model_label": "Push",
+      "stroke": [
+       53.73,
+       60.29
+      ],
+      "net_pred": "Push",
+      "net_ok": true,
+      "net_windows": 13,
+      "net_p_true": 0.935,
+      "net_first_correct_s": 1.35
+     },
+     {
+      "label": "Push",
+      "model_label": "Push",
+      "stroke": [
+       63.34,
+       70.63
+      ],
+      "net_pred": "Push",
+      "net_ok": true,
+      "net_windows": 16,
+      "net_p_true": 0.915,
+      "net_first_correct_s": 1.94
+     },
+     {
+      "label": "Palm_Hold",
+      "model_label": "Palm Hold",
+      "stroke": [
+       73.75,
+       81.47
+      ],
+      "net_pred": "Palm Tilt",
+      "net_ok": false,
+      "net_windows": 18,
+      "net_p_true": 0.047,
+      "net_first_correct_s": null
+     },
+     {
+      "label": "Push",
+      "model_label": "Push",
+      "stroke": [
+       85.16,
+       91.94
+      ],
+      "net_pred": "Push",
+      "net_ok": true,
+      "net_windows": 14,
+      "net_p_true": 0.888,
+      "net_first_correct_s": 2.13
+     },
+     {
+      "label": "Palm_Hold",
+      "model_label": "Palm Hold",
+      "stroke": [
+       95.42,
+       102.87
+      ],
+      "net_pred": "Palm Hold",
+      "net_ok": true,
+      "net_windows": 18,
+      "net_p_true": 0.826,
+      "net_first_correct_s": 3.25
+     },
+     {
+      "label": "Pull",
+      "model_label": "Pull",
+      "stroke": [
+       105.73,
+       112.23
+      ],
+      "net_pred": "Pull",
+      "net_ok": true,
+      "net_windows": 12,
+      "net_p_true": 0.911,
+      "net_first_correct_s": 2.73
+     }
+    ],
+    "net_idle_false_pos_rate": 0.96
+   },
+   "timing": {
+    "radar1": {
+     "preset": "bgt60_usb",
+     "clock": "own",
+     "rate_hz": 5.0,
+     "drift_ppm": -456.6,
+     "offset_ms": 69.86,
+     "frames": 600,
+     "dropped": 0,
+     "delivered": 600,
+     "latency_ms": {
+      "n": 600,
+      "mean": 35.43,
+      "p50": 36.57,
+      "p95": 45.73,
+      "max": 57.143
+     }
+    },
+    "radar2": {
+     "preset": "bgt60_pair",
+     "clock": "follow",
+     "rate_hz": 5.0,
+     "drift_ppm": 0.0,
+     "offset_ms": 69.86,
+     "frames": 600,
+     "dropped": 0,
+     "delivered": 0,
+     "latency_ms": {
+      "n": 600,
+      "mean": 35.605,
+      "p50": 36.69,
+      "p95": 46.103,
+      "max": 65.444
+     }
+    },
+    "radar2_minus_radar1_capture_ms": {
+     "n": 600,
+     "mean": 0.0,
+     "p50": 0.0,
+     "p95": 0.0,
+     "max": 0.0
+    }
+   },
+   "reliance_mean": [
+    1.0,
+    0.0
+   ],
+   "track_share_mean": 0.038,
+   "tokens_per_window": {
+    "n": 593,
+    "mean": 20.523,
+    "p50": 21.0,
+    "p95": 21.0,
+    "max": 21.0
+   },
+   "ms": {
+    "push_encode_track": {
+     "n": 600,
+     "mean": 6.708,
+     "p50": 6.661,
+     "p95": 7.438,
+     "max": 8.275
+    },
+    "forward": {
+     "n": 593,
+     "mean": 9.351,
+     "p50": 9.311,
+     "p95": 9.549,
+     "max": 11.578
+    },
+    "predict_wall": {
+     "n": 593,
+     "mean": 11.721,
+     "p50": 11.666,
+     "p95": 11.997,
+     "max": 13.983
+    },
+    "frame_fetch_or_render": {
+     "n": 600,
+     "mean": 0.021,
+     "p50": 0.021,
+     "p95": 0.024,
+     "max": 0.051
+    }
+   },
+   "new_renders": 0,
+   "wall_s": 11.0,
+   "real_ref": {
+    "condition": "radar2_missing",
+    "acc": 0.852
+   }
+  },
+  "radar1_junk": {
+   "condition": "radar1_junk",
+   "timing_block": {
+    "profile": "realistic"
+   },
+   "effect": [
+    "junk",
+    0
+   ],
+   "events": 1200,
+   "predictions": 1193,
+   "gesture": {
+    "takes": 11,
+    "net_take_acc": 0.727,
+    "per_class": {
+     "Palm_Hold": {
+      "n": 4,
+      "net_acc": 0.25
+     },
+     "Pull": {
+      "n": 4,
+      "net_acc": 1.0
+     },
+     "Push": {
+      "n": 3,
+      "net_acc": 1.0
+     }
+    },
+    "net_first_correct_s": {
+     "n": 9,
+     "mean": 2.814,
+     "p50": 2.53,
+     "p95": 5.15,
+     "max": 6.43
+    },
+    "net_pred_on_idle_windows": {
+     "Idle": 9,
+     "Push": 17,
+     "Palm Tilt": 31
+    },
+    "confusion_net": {
+     "Palm_Hold -> Palm Hold": 1,
+     "Palm_Hold -> Palm Tilt": 3,
+     "Pull -> Pull": 4,
+     "Push -> Push": 3
+    },
+    "take_list": [
+     {
+      "label": "Palm_Hold",
+      "model_label": "Palm Hold",
+      "stroke": [
+       2.52,
+       10.01
+      ],
+      "net_pred": "Palm Hold",
+      "net_ok": true,
+      "net_windows": 34,
+      "net_p_true": 0.866,
+      "net_first_correct_s": 2.59
+     },
+     {
+      "label": "Palm_Hold",
+      "model_label": "Palm Hold",
+      "stroke": [
+       12.87,
+       19.95
+      ],
+      "net_pred": "Palm Tilt",
+      "net_ok": false,
+      "net_windows": 32,
+      "net_p_true": 0.101,
+      "net_first_correct_s": 6.43
+     },
+     {
+      "label": "Pull",
+      "model_label": "Pull",
+      "stroke": [
+       23.83,
+       30.05
+      ],
+      "net_pred": "Pull",
+      "net_ok": true,
+      "net_windows": 22,
+      "net_p_true": 0.893,
+      "net_first_correct_s": 2.88
+     },
+     {
+      "label": "Pull",
+      "model_label": "Pull",
+      "stroke": [
+       33.26,
+       40.58
+      ],
+      "net_pred": "Pull",
+      "net_ok": true,
+      "net_windows": 34,
+      "net_p_true": 0.578,
+      "net_first_correct_s": 3.23
+     },
+     {
+      "label": "Pull",
+      "model_label": "Pull",
+      "stroke": [
+       43.96,
+       50.58
+      ],
+      "net_pred": "Pull",
+      "net_ok": true,
+      "net_windows": 26,
+      "net_p_true": 0.811,
+      "net_first_correct_s": 2.5
+     },
+     {
+      "label": "Push",
+      "model_label": "Push",
+      "stroke": [
+       53.73,
+       60.29
+      ],
+      "net_pred": "Push",
+      "net_ok": true,
+      "net_windows": 26,
+      "net_p_true": 0.563,
+      "net_first_correct_s": 1.55
+     },
+     {
+      "label": "Push",
+      "model_label": "Push",
+      "stroke": [
+       63.34,
+       70.63
+      ],
+      "net_pred": "Push",
+      "net_ok": true,
+      "net_windows": 32,
+      "net_p_true": 0.587,
+      "net_first_correct_s": 2.13
+     },
+     {
+      "label": "Palm_Hold",
+      "model_label": "Palm Hold",
+      "stroke": [
+       73.75,
+       81.47
+      ],
+      "net_pred": "Palm Tilt",
+      "net_ok": false,
+      "net_windows": 36,
+      "net_p_true": 0.035,
+      "net_first_correct_s": null
+     },
+     {
+      "label": "Push",
+      "model_label": "Push",
+      "stroke": [
+       85.16,
+       91.94
+      ],
+      "net_pred": "Push",
+      "net_ok": true,
+      "net_windows": 28,
+      "net_p_true": 0.795,
+      "net_first_correct_s": 1.49
+     },
+     {
+      "label": "Palm_Hold",
+      "model_label": "Palm Hold",
+      "stroke": [
+       95.42,
+       102.87
+      ],
+      "net_pred": "Palm Tilt",
+      "net_ok": false,
+      "net_windows": 36,
+      "net_p_true": 0.129,
+      "net_first_correct_s": null
+     },
+     {
+      "label": "Pull",
+      "model_label": "Pull",
+      "stroke": [
+       105.73,
+       112.23
+      ],
+      "net_pred": "Pull",
+      "net_ok": true,
+      "net_windows": 24,
+      "net_p_true": 0.869,
+      "net_first_correct_s": 2.53
+     }
+    ],
+    "net_idle_false_pos_rate": 0.842
+   },
+   "timing": {
+    "radar1": {
+     "preset": "bgt60_usb",
+     "clock": "own",
+     "rate_hz": 5.0,
+     "drift_ppm": -456.6,
+     "offset_ms": 69.86,
+     "frames": 600,
+     "dropped": 0,
+     "delivered": 600,
+     "latency_ms": {
+      "n": 600,
+      "mean": 35.43,
+      "p50": 36.57,
+      "p95": 45.73,
+      "max": 57.143
+     }
+    },
+    "radar2": {
+     "preset": "bgt60_pair",
+     "clock": "follow",
+     "rate_hz": 5.0,
+     "drift_ppm": 0.0,
+     "offset_ms": 69.86,
+     "frames": 600,
+     "dropped": 0,
+     "delivered": 600,
+     "latency_ms": {
+      "n": 600,
+      "mean": 35.605,
+      "p50": 36.69,
+      "p95": 46.103,
+      "max": 65.444
+     }
+    },
+    "radar2_minus_radar1_capture_ms": {
+     "n": 600,
+     "mean": 0.0,
+     "p50": 0.0,
+     "p95": 0.0,
+     "max": 0.0
+    }
+   },
+   "reliance_mean": [
+    0.276,
+    0.724
+   ],
+   "track_share_mean": 0.022,
+   "tokens_per_window": {
+    "n": 1193,
+    "mean": 40.377,
+    "p50": 41.0,
+    "p95": 42.0,
+    "max": 42.0
+   },
+   "ms": {
+    "push_encode_track": {
+     "n": 1200,
+     "mean": 6.683,
+     "p50": 6.675,
+     "p95": 6.872,
+     "max": 8.777
+    },
+    "forward": {
+     "n": 1193,
+     "mean": 9.381,
+     "p50": 9.348,
+     "p95": 9.569,
+     "max": 14.752
+    },
+    "predict_wall": {
+     "n": 1193,
+     "mean": 12.135,
+     "p50": 12.085,
+     "p95": 12.452,
+     "max": 17.729
+    },
+    "frame_fetch_or_render": {
+     "n": 1200,
+     "mean": 0.017,
+     "p50": 0.02,
+     "p95": 0.026,
+     "max": 0.054
+    }
+   },
+   "new_renders": 0,
+   "wall_s": 22.6,
+   "real_ref": {
+    "condition": "radar1_junk",
+    "acc": 0.677
+   }
+  },
+  "radar2_junk": {
+   "condition": "radar2_junk",
+   "timing_block": {
+    "profile": "realistic"
+   },
+   "effect": [
+    "junk",
+    1
+   ],
+   "events": 1200,
+   "predictions": 1193,
+   "gesture": {
+    "takes": 11,
+    "net_take_acc": 0.909,
+    "per_class": {
+     "Palm_Hold": {
+      "n": 4,
+      "net_acc": 0.75
+     },
+     "Pull": {
+      "n": 4,
+      "net_acc": 1.0
+     },
+     "Push": {
+      "n": 3,
+      "net_acc": 1.0
+     }
+    },
+    "net_first_correct_s": {
+     "n": 11,
+     "mean": 2.9,
+     "p50": 2.38,
+     "p95": 5.78,
+     "max": 7.33
+    },
+    "net_pred_on_idle_windows": {
+     "Pull": 1,
+     "Idle": 4,
+     "Push": 39,
+     "Palm Tilt": 13
+    },
+    "confusion_net": {
+     "Palm_Hold -> Palm Hold": 3,
+     "Palm_Hold -> Palm Tilt": 1,
+     "Pull -> Pull": 4,
+     "Push -> Push": 3
+    },
+    "take_list": [
+     {
+      "label": "Palm_Hold",
+      "model_label": "Palm Hold",
+      "stroke": [
+       2.52,
+       10.01
+      ],
+      "net_pred": "Palm Hold",
+      "net_ok": true,
+      "net_windows": 34,
+      "net_p_true": 0.801,
+      "net_first_correct_s": 2.38
+     },
+     {
+      "label": "Palm_Hold",
+      "model_label": "Palm Hold",
+      "stroke": [
+       12.87,
+       19.95
+      ],
+      "net_pred": "Palm Hold",
+      "net_ok": true,
+      "net_windows": 32,
+      "net_p_true": 0.776,
+      "net_first_correct_s": 4.23
+     },
+     {
+      "label": "Pull",
+      "model_label": "Pull",
+      "stroke": [
+       23.83,
+       30.05
+      ],
+      "net_pred": "Pull",
+      "net_ok": true,
+      "net_windows": 22,
+      "net_p_true": 0.887,
+      "net_first_correct_s": 2.66
+     },
+     {
+      "label": "Pull",
+      "model_label": "Pull",
+      "stroke": [
+       33.26,
+       40.58
+      ],
+      "net_pred": "Pull",
+      "net_ok": true,
+      "net_windows": 34,
+      "net_p_true": 0.79,
+      "net_first_correct_s": 3.01
+     },
+     {
+      "label": "Pull",
+      "model_label": "Pull",
+      "stroke": [
+       43.96,
+       50.58
+      ],
+      "net_pred": "Pull",
+      "net_ok": true,
+      "net_windows": 26,
+      "net_p_true": 0.905,
+      "net_first_correct_s": 2.31
+     },
+     {
+      "label": "Push",
+      "model_label": "Push",
+      "stroke": [
+       53.73,
+       60.29
+      ],
+      "net_pred": "Push",
+      "net_ok": true,
+      "net_windows": 26,
+      "net_p_true": 0.915,
+      "net_first_correct_s": 1.35
+     },
+     {
+      "label": "Push",
+      "model_label": "Push",
+      "stroke": [
+       63.34,
+       70.63
+      ],
+      "net_pred": "Push",
+      "net_ok": true,
+      "net_windows": 32,
+      "net_p_true": 0.883,
+      "net_first_correct_s": 1.54
+     },
+     {
+      "label": "Palm_Hold",
+      "model_label": "Palm Hold",
+      "stroke": [
+       73.75,
+       81.47
+      ],
+      "net_pred": "Palm Tilt",
+      "net_ok": false,
+      "net_windows": 36,
+      "net_p_true": 0.142,
+      "net_first_correct_s": 7.33
+     },
+     {
+      "label": "Push",
+      "model_label": "Push",
+      "stroke": [
+       85.16,
+       91.94
+      ],
+      "net_pred": "Push",
+      "net_ok": true,
+      "net_windows": 28,
+      "net_p_true": 0.881,
+      "net_first_correct_s": 2.13
+     },
+     {
+      "label": "Palm_Hold",
+      "model_label": "Palm Hold",
+      "stroke": [
+       95.42,
+       102.87
+      ],
+      "net_pred": "Palm Hold",
+      "net_ok": true,
+      "net_windows": 36,
+      "net_p_true": 0.755,
+      "net_first_correct_s": 2.65
+     },
+     {
+      "label": "Pull",
+      "model_label": "Pull",
+      "stroke": [
+       105.73,
+       112.23
+      ],
+      "net_pred": "Pull",
+      "net_ok": true,
+      "net_windows": 24,
+      "net_p_true": 0.9,
+      "net_first_correct_s": 2.31
+     }
+    ],
+    "net_idle_false_pos_rate": 0.93
+   },
+   "timing": {
+    "radar1": {
+     "preset": "bgt60_usb",
+     "clock": "own",
+     "rate_hz": 5.0,
+     "drift_ppm": -456.6,
+     "offset_ms": 69.86,
+     "frames": 600,
+     "dropped": 0,
+     "delivered": 600,
+     "latency_ms": {
+      "n": 600,
+      "mean": 35.43,
+      "p50": 36.57,
+      "p95": 45.73,
+      "max": 57.143
+     }
+    },
+    "radar2": {
+     "preset": "bgt60_pair",
+     "clock": "follow",
+     "rate_hz": 5.0,
+     "drift_ppm": 0.0,
+     "offset_ms": 69.86,
+     "frames": 600,
+     "dropped": 0,
+     "delivered": 600,
+     "latency_ms": {
+      "n": 600,
+      "mean": 35.605,
+      "p50": 36.69,
+      "p95": 46.103,
+      "max": 65.444
+     }
+    },
+    "radar2_minus_radar1_capture_ms": {
+     "n": 600,
+     "mean": 0.0,
+     "p50": 0.0,
+     "p95": 0.0,
+     "max": 0.0
+    }
+   },
+   "reliance_mean": [
+    0.721,
+    0.279
+   ],
+   "track_share_mean": 0.025,
+   "tokens_per_window": {
+    "n": 1193,
+    "mean": 40.377,
+    "p50": 41.0,
+    "p95": 42.0,
+    "max": 42.0
+   },
+   "ms": {
+    "push_encode_track": {
+     "n": 1200,
+     "mean": 6.686,
+     "p50": 6.679,
+     "p95": 6.831,
+     "max": 8.894
+    },
+    "forward": {
+     "n": 1193,
+     "mean": 9.39,
+     "p50": 9.349,
+     "p95": 9.542,
+     "max": 15.852
+    },
+    "predict_wall": {
+     "n": 1193,
+     "mean": 12.145,
+     "p50": 12.087,
+     "p95": 12.392,
+     "max": 19.547
+    },
+    "frame_fetch_or_render": {
+     "n": 1200,
+     "mean": 0.017,
+     "p50": 0.016,
+     "p95": 0.026,
+     "max": 0.058
+    }
+   },
+   "new_renders": 0,
+   "wall_s": 22.6,
+   "real_ref": {
+    "condition": "radar2_junk",
+    "acc": 0.871
+   }
+  }
+ },
+ "simulator": {
+  "renders": {
+   "radar1": 2393,
+   "radar2": 2390
+  },
+  "cache_hits": 1802,
+  "body_ms": {
+   "n": 3583,
+   "mean": 41.971,
+   "p50": 42.436,
+   "p95": 44.232,
+   "max": 53.211
+  },
+  "radar_ms": {
+   "radar1": {
+    "n": 2393,
+    "mean": 47.366,
+    "p50": 46.556,
+    "p95": 54.066,
+    "max": 65.39
+   },
+   "radar2": {
+    "n": 2390,
+    "mean": 54.499,
+    "p50": 54.517,
+    "p95": 55.681,
+    "max": 63.003
+   }
+  },
+  "dsp_ms": {
+   "radar1": {
+    "n": 2393,
+    "mean": 19.78,
+    "p50": 19.723,
+    "p95": 20.155,
+    "max": 26.555
+   },
+   "radar2": {
+    "n": 2390,
+    "mean": 19.798,
+    "p50": 19.74,
+    "p95": 20.25,
+    "max": 24.655
+   }
+  },
+  "radar_plus_dsp_ms_per_map": {
+   "n": 4783,
+   "mean": 70.719,
+   "p50": 73.415,
+   "p95": 75.306,
+   "max": 88.563
+  },
+  "both_radars_ms": {
+   "n": 2390,
+   "mean": 101.872,
+   "p50": 101.26,
+   "p95": 108.775,
+   "max": 128.393
+  },
+  "rtf_pair": 1.39
+ },
+ "resources": {
+  "rss_mb": {
+   "mean": 1960.9,
+   "max": 2047.9
+  },
+  "cpu_proc_pct": {
+   "mean": 93.9,
+   "max": 101.4
+  },
+  "cpu_sys_pct": {
+   "mean": 16.1,
+   "max": 29.1
+  },
+  "gpu_alloc_mb": {
+   "mean": 15.1,
+   "max": 92.7
+  },
+  "gpu_peak_mb": {
+   "mean": 102.5,
+   "max": 103.5
+  }
+ },
+ "total_wall_s": 749.1,
+ "cprofile_buckets": {
+  "other": {
+   "s": 406.41,
+   "pct": 62.1
+  },
+  "builtin": {
+   "s": 248.36,
+   "pct": 37.9
+  }
+ }
+}

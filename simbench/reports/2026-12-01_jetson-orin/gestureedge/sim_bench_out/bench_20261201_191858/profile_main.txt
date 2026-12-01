@@ -1,0 +1,99 @@
+         6306492 function calls (6251436 primitive calls) in 124.423 seconds
+
+   Ordered by: cumulative time
+   List reduced from 559 to 40 due to restriction <40>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+      600    0.219    0.000  111.216    0.185 sim_source.py:110(render)
+      601    0.070    0.000  100.241    0.167 sim_source.py:247(read_tensors)
+     1200    1.012    0.001   61.814    0.052 discosim/sensors/radar/fast.py:204(frame)
+     1202   10.927    0.009   36.978    0.031 discosim/sensors/radar/fast.py:100(scatterers)
+      600    0.008    0.000   25.237    0.042 discosim/engine.py:258(body)
+      600    0.155    0.000   25.229    0.042 discosim/avatar/skinned.py:263(surface_and_velocity)
+     1200    0.032    0.000   25.074    0.021 discosim/avatar/skinned.py:260(surface)
+     2402    4.770    0.002   21.352    0.009 discosim/sensors/radar/fast.py:181(_synth)
+     1200    0.071    0.000   19.998    0.017 discosim/avatar/skinned.py:207(pose_source)
+     1200    0.081    0.000   18.309    0.015 sim_source.py:117(<listcomp>)
+     3600    3.694    0.001   18.105    0.005 discosim/sensors/radar/bgt_dsp.py:32(compute_doppler_map)
+     1200   10.536    0.009   16.830    0.014 discosim/sensors/radar/fast.py:68(transmission)
+     8312   10.726    0.001   10.726    0.001 {method 'cpu' of 'torch._C.TensorBase' objects}
+      561    0.013    0.000    9.740    0.017 sim_bench.py:187(_infer)
+      561    0.022    0.000    9.663    0.017 torch/utils/_contextlib.py:120(decorate_context)
+      561    0.264    0.000    9.602    0.017 gestureEdge/gui.py:326(_infer)
+    89760    8.538    0.000    8.538    0.000 {method 'reduce' of 'numpy.ufunc' objects}
+     3600    3.284    0.001    8.136    0.002 discosim/sensors/radar/bgt_dsp.py:43(fft_spectrum)
+27489/561    0.185    0.000    7.840    0.014 torch/nn/modules/module.py:1772(_wrapped_call_impl)
+27489/561    0.242    0.000    7.829    0.014 torch/nn/modules/module.py:1780(_call_impl)
+      561    0.465    0.001    7.790    0.014 gestureEdge/model.py:130(forward)
+     5996    7.147    0.001    7.290    0.001 discosim/avatar/skinned.py:169(joint_world)
+     1200    0.040    0.000    7.110    0.006 discosim/avatar/motion.py:277(pose)
+     1202    4.688    0.004    6.353    0.005 discosim/sensors/radar/fast.py:83(_facets)
+     7200    0.042    0.000    6.323    0.001 numpy/fft/_pocketfft.py:122(fft)
+     7200    0.045    0.000    6.270    0.001 numpy/fft/_pocketfft.py:49(_raw_fft)
+     7200    6.219    0.001    6.219    0.001 {built-in method numpy.fft._pocketfft_internal.execute}
+     1200    2.966    0.002    5.543    0.005 discosim/sensors/radar/bgt_dsp.py:54(do_preprocessing)
+     1198    0.204    0.000    5.468    0.005 discosim/avatar/gesture.py:327(apply)
+     1200    3.584    0.003    5.044    0.004 discosim/avatar/skinned.py:197(skin)
+     2805    0.133    0.000    4.990    0.002 torch/nn/modules/container.py:248(forward)
+     1122    0.022    0.000    4.668    0.004 gestureEdge/model.py:123(encode_frames)
+     1122    0.021    0.000    4.582    0.004 gestureEdge/model.py:48(forward)
+     1198    0.490    0.000    3.694    0.003 discosim/avatar/gesture.py:171(body_motion)
+2401/1203    0.104    0.000    3.338    0.003 discosim/avatar/motion.py:252(_eval)
+   179194    1.552    0.000    3.338    0.000 numpy/linalg/linalg.py:2383(norm)
+    63636    1.724    0.000    3.311    0.000 discosim/avatar/gesture.py:272(axis_angle)
+     1200    0.066    0.000    3.259    0.003 discosim/avatar/ik.py:81(apply)
+    21588    0.051    0.000    3.147    0.000 {method 'max' of 'numpy.ndarray' objects}
+    21588    0.029    0.000    3.096    0.000 numpy/core/_methods.py:39(_amax)
+
+
+
+
+==== by own time ====
+         6306492 function calls (6251436 primitive calls) in 124.423 seconds
+
+   Ordered by: internal time
+   List reduced from 559 to 40 due to restriction <40>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+     1202   10.927    0.009   36.978    0.031 discosim/sensors/radar/fast.py:100(scatterers)
+     8312   10.726    0.001   10.726    0.001 {method 'cpu' of 'torch._C.TensorBase' objects}
+     1200   10.536    0.009   16.830    0.014 discosim/sensors/radar/fast.py:68(transmission)
+    89760    8.538    0.000    8.538    0.000 {method 'reduce' of 'numpy.ufunc' objects}
+     5996    7.147    0.001    7.290    0.001 discosim/avatar/skinned.py:169(joint_world)
+     7200    6.219    0.001    6.219    0.001 {built-in method numpy.fft._pocketfft_internal.execute}
+     2402    4.770    0.002   21.352    0.009 discosim/sensors/radar/fast.py:181(_synth)
+     1202    4.688    0.004    6.353    0.005 discosim/sensors/radar/fast.py:83(_facets)
+     3600    3.694    0.001   18.105    0.005 discosim/sensors/radar/bgt_dsp.py:32(compute_doppler_map)
+     1200    3.584    0.003    5.044    0.004 discosim/avatar/skinned.py:197(skin)
+     3600    3.284    0.001    8.136    0.002 discosim/sensors/radar/bgt_dsp.py:43(fft_spectrum)
+     1200    2.966    0.002    5.543    0.005 discosim/sensors/radar/bgt_dsp.py:54(do_preprocessing)
+     3366    2.303    0.001    2.303    0.001 {built-in method torch.conv2d}
+     1200    1.939    0.002    1.939    0.002 {method 'normal' of 'numpy.random._generator.Generator' objects}
+     7206    1.834    0.000    1.834    0.000 {built-in method torch.as_tensor}
+    63636    1.724    0.000    3.311    0.000 discosim/avatar/gesture.py:272(axis_angle)
+   179194    1.552    0.000    3.338    0.000 numpy/linalg/linalg.py:2383(norm)
+     8403    1.428    0.000    1.428    0.000 {built-in method numpy.core._multiarray_umath.c_einsum}
+    14572    1.354    0.000    2.803    0.000 numpy/core/numeric.py:1468(cross)
+     1200    1.315    0.001    1.315    0.001 {resize}
+     2402    1.164    0.000    1.171    0.000 numpy/lib/function_base.py:1606(angle)
+    26532    1.150    0.000    1.496    0.000 discosim/avatar/motion.py:45(q_to_mat)
+     2402    1.074    0.000    1.074    0.000 {built-in method torch.einsum}
+     1200    1.012    0.001   61.814    0.052 discosim/sensors/radar/fast.py:204(frame)
+     3600    0.982    0.000    1.038    0.000 numpy/core/numeric.py:1129(roll)
+      561    0.968    0.002    0.968    0.002 {built-in method torch.lstm}
+   322031    0.937    0.000    0.997    0.000 {built-in method numpy.asarray}
+     1202    0.701    0.001    0.701    0.001 {applyColorMap}
+     4804    0.695    0.000    0.695    0.000 {built-in method torch.arange}
+    57123    0.687    0.000    0.687    0.000 {method 'astype' of 'numpy.ndarray' objects}
+     7200    0.652    0.000    0.725    0.000 numpy/lib/arraypad.py:86(_pad_simple)
+   182842    0.650    0.000    0.650    0.000 {built-in method numpy.array}
+     2244    0.581    0.000    0.581    0.000 {built-in method torch.stack}
+     2244    0.556    0.000    0.556    0.000 {built-in method torch._C._nn.linear}
+    26532    0.534    0.000    0.863    0.000 discosim/avatar/motion.py:51(q_slerp)
+     1198    0.490    0.000    3.694    0.003 discosim/avatar/gesture.py:171(body_motion)
+      561    0.465    0.001    7.790    0.014 gestureEdge/model.py:130(forward)
+    70838    0.450    0.000    0.564    0.000 numpy/lib/twodim_base.py:158(eye)
+     3366    0.445    0.000    0.445    0.000 {built-in method torch.batch_norm}
+   176790    0.444    0.000    0.444    0.000 {method 'dot' of 'numpy.ndarray' objects}
+
+

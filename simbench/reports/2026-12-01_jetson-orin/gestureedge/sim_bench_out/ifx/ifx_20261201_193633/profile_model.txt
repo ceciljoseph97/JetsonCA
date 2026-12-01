@@ -1,0 +1,48 @@
+         18287 function calls (14727 primitive calls) in 4.246 seconds
+
+   Ordered by: cumulative time
+   List reduced from 113 to 40 due to restriction <40>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.001    0.001    4.246    4.246 ifx_bench.py:206(evaluate)
+       11    0.004    0.000    4.237    0.385 ifx_bench.py:209(run)
+       44    3.185    0.072    3.185    0.072 {method 'cpu' of 'torch._C.TensorBase' objects}
+  1784/44    0.010    0.000    0.902    0.020 torch/nn/modules/module.py:1772(_wrapped_call_impl)
+  1784/44    0.364    0.000    0.901    0.020 torch/nn/modules/module.py:1780(_call_impl)
+       40    0.003    0.000    0.548    0.014 ifx_bench.py:88(forward)
+  180/100    0.009    0.000    0.531    0.005 torch/nn/modules/container.py:248(forward)
+        4    0.000    0.000    0.352    0.088 ifx_bench.py:227(<lambda>)
+       80    0.006    0.000    0.197    0.002 ifx_bench.py:67(forward)
+      120    0.001    0.000    0.166    0.001 torch/nn/modules/conv.py:552(forward)
+      120    0.001    0.000    0.164    0.001 torch/nn/modules/conv.py:534(_conv_forward)
+      120    0.163    0.001    0.163    0.001 {built-in method torch.conv2d}
+       44    0.140    0.003    0.140    0.003 {method 'to' of 'torch._C.TensorBase' objects}
+      160    0.001    0.000    0.140    0.001 torch/nn/modules/conv.py:374(forward)
+      160    0.001    0.000    0.138    0.001 torch/nn/modules/conv.py:356(_conv_forward)
+      160    0.138    0.001    0.138    0.001 {built-in method torch.conv1d}
+      280    0.006    0.000    0.130    0.000 torch/nn/modules/batchnorm.py:160(forward)
+      280    0.002    0.000    0.120    0.000 torch/nn/functional.py:2811(batch_norm)
+      280    0.117    0.000    0.117    0.000 {built-in method torch.batch_norm}
+      360    0.001    0.000    0.019    0.000 torch/nn/modules/activation.py:139(forward)
+      360    0.001    0.000    0.018    0.000 torch/nn/functional.py:1710(relu)
+      360    0.017    0.000    0.017    0.000 {built-in method torch.relu_}
+      120    0.001    0.000    0.015    0.000 torch/nn/modules/linear.py:130(forward)
+      120    0.013    0.000    0.013    0.000 {built-in method torch._C._nn.linear}
+      120    0.001    0.000    0.009    0.000 torch/nn/modules/pooling.py:222(forward)
+      120    0.001    0.000    0.009    0.000 torch/_jit_internal.py:609(fn)
+      120    0.000    0.000    0.008    0.000 torch/nn/functional.py:810(_max_pool2d)
+      120    0.008    0.000    0.008    0.000 {built-in method torch.max_pool2d}
+      240    0.001    0.000    0.007    0.000 torch/nn/modules/dropout.py:69(forward)
+       13    0.002    0.000    0.007    0.001 ifx_bench.py:159(metrics)
+      240    0.004    0.000    0.006    0.000 torch/nn/functional.py:1417(dropout)
+       80    0.006    0.000    0.006    0.000 {method 'mean' of 'torch._C.TensorBase' objects}
+     2380    0.005    0.000    0.005    0.000 torch/nn/modules/module.py:1952(__getattr__)
+       40    0.001    0.000    0.004    0.000 ifx_bench.py:71(forward)
+     1784    0.004    0.000    0.004    0.000 {built-in method torch._C._get_tracing_state}
+       40    0.004    0.000    0.004    0.000 {method 'max' of 'torch._C.TensorBase' objects}
+       40    0.003    0.000    0.003    0.000 {built-in method torch.cat}
+       44    0.003    0.000    0.003    0.000 {built-in method torch.softmax}
+      120    0.002    0.000    0.002    0.000 {method 'reshape' of 'torch._C.TensorBase' objects}
+      338    0.000    0.000    0.002    0.000 {method 'sum' of 'numpy.ndarray' objects}
+
+

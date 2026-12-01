@@ -1,0 +1,152 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'><title>sim bench bench_20261201_191858</title><style>body{font-family:system-ui,sans-serif;margin:24px;max-width:1500px;color:#222}table{border-collapse:collapse}td{padding:3px 12px;border-bottom:1px solid #eee}.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px}.g figure{margin:0}.g img{width:100%;border:1px solid #ddd}.g figcaption{font-size:12px;color:#555}.ok{color:#1a7f37}.bad{color:#cf222e}pre{background:#f6f8fa;padding:12px;overflow:auto;font-size:12px}</style></head><body>
+<h1>gestureEdge × DiscoSim <span style='color:#1a7f37'>PASS</span></h1>
+<p>bench_20261201_191858 · commit None · 11 takes of [&#x27;Push&#x27;, &#x27;Pull&#x27;, &#x27;Hold&#x27;]</p>
+<table><tr><td>status</td><td><b>pass</b></td></tr><tr><td>network take accuracy</td><td><b>0.364</b></td></tr><tr><td>drive DSP take accuracy</td><td><b>0.909</b></td></tr><tr><td>inference in loop p50 / p95 ms</td><td><b>10.31 / 10.881</b></td></tr><tr><td>sim frame p50 ms</td><td><b>184.519</b></td></tr><tr><td>real-time factor (sim / end-to-end)</td><td><b>1.081 / 0.959</b></td></tr><tr><td>simulated / wall s</td><td><b>120.0 / 125.07</b></td></tr></table>
+<h2>Run (sped up)</h2><img src='run.gif' style='max-width:100%'>
+<h2>Memory &amp; performance: simulator vs model</h2><table><tr><td></td><td><b>simulator</b></td><td><b>model</b></td></tr><tr><td>RSS added when loaded (MB)</td><td>11.0</td><td>148.5</td></tr><tr><td>RSS added by the first frames (MB)</td><td>618.5</td><td>-</td></tr><tr><td>data held (MB)</td><td>7.35</td><td>3.62 params + 0.0 buffers</td></tr><tr><td>working memory per step (MB)</td><td>heap peak 10.88</td><td>RSS +0.0, GPU act. 10.56</td></tr><tr><td>wall ms p50 / p95</td><td>184.519 / 192.8</td><td>10.31 / 10.881</td></tr><tr><td>CPU ms p50 / p95</td><td>167.332 / 174.456</td><td>12.831 / 13.708</td></tr><tr><td>CPU cores busy</td><td>0.9</td><td>0.97</td></tr></table><p>process RSS peak 1699.8 MB</p>
+<h2>Memory and CPU over the run</h2><img src='memory.png' style='max-width:100%'>
+<h2>Ground truth vs predictions</h2><img src='timeline.png' style='max-width:100%'>
+<h2>Latency</h2><img src='latency.png' style='max-width:100%'>
+<h2>Screenshots</h2><div class='g'>
+<figure><a href='screenshots/shot_0000.png'><img src='screenshots/shot_0000.png' loading='lazy'></a><figcaption class=''>t=0.0 s · GT sit_stand · net None · DSP None</figcaption></figure>
+<figure><a href='screenshots/shot_0001.png'><img src='screenshots/shot_0001.png' loading='lazy'></a><figcaption class=''>t=2.0 s · GT Palm_Hold · net None · DSP Push</figcaption></figure>
+<figure><a href='screenshots/shot_0002.png'><img src='screenshots/shot_0002.png' loading='lazy'></a><figcaption class='bad'>t=4.0 s · GT Palm_Hold · net None · DSP Push</figcaption></figure>
+<figure><a href='screenshots/shot_0003.png'><img src='screenshots/shot_0003.png' loading='lazy'></a><figcaption class='bad'>t=6.0 s · GT Palm_Hold · net None · DSP Palm Hold</figcaption></figure>
+<figure><a href='screenshots/shot_0004.png'><img src='screenshots/shot_0004.png' loading='lazy'></a><figcaption class='bad'>t=8.0 s · GT Palm_Hold · net Pull · DSP Palm Hold</figcaption></figure>
+<figure><a href='screenshots/shot_0005.png'><img src='screenshots/shot_0005.png' loading='lazy'></a><figcaption class='bad'>t=10.0 s · GT Palm_Hold · net Pull · DSP Palm Hold</figcaption></figure>
+<figure><a href='screenshots/shot_0006.png'><img src='screenshots/shot_0006.png' loading='lazy'></a><figcaption class=''>t=12.0 s · GT Idle · net Pull · DSP Pull</figcaption></figure>
+<figure><a href='screenshots/shot_0007.png'><img src='screenshots/shot_0007.png' loading='lazy'></a><figcaption class='bad'>t=14.0 s · GT Palm_Hold · net Pull · DSP Pull</figcaption></figure>
+<figure><a href='screenshots/shot_0008.png'><img src='screenshots/shot_0008.png' loading='lazy'></a><figcaption class='bad'>t=16.0 s · GT Palm_Hold · net Pull · DSP Pull</figcaption></figure>
+<figure><a href='screenshots/shot_0009.png'><img src='screenshots/shot_0009.png' loading='lazy'></a><figcaption class='bad'>t=18.0 s · GT Palm_Hold · net Pull · DSP Pull</figcaption></figure>
+<figure><a href='screenshots/shot_0010.png'><img src='screenshots/shot_0010.png' loading='lazy'></a><figcaption class=''>t=20.0 s · GT Palm_Hold · net Pull · DSP Pull</figcaption></figure>
+<figure><a href='screenshots/shot_0011.png'><img src='screenshots/shot_0011.png' loading='lazy'></a><figcaption class=''>t=22.0 s · GT Idle · net Pull · DSP Pull</figcaption></figure>
+<figure><a href='screenshots/shot_0012.png'><img src='screenshots/shot_0012.png' loading='lazy'></a><figcaption class='ok'>t=24.0 s · GT Pull · net Pull · DSP Push</figcaption></figure>
+<figure><a href='screenshots/shot_0013.png'><img src='screenshots/shot_0013.png' loading='lazy'></a><figcaption class='ok'>t=26.0 s · GT Pull · net Pull · DSP Pull</figcaption></figure>
+<figure><a href='screenshots/shot_0014.png'><img src='screenshots/shot_0014.png' loading='lazy'></a><figcaption class='ok'>t=28.0 s · GT Pull · net Pull · DSP Pull</figcaption></figure>
+<figure><a href='screenshots/shot_0015.png'><img src='screenshots/shot_0015.png' loading='lazy'></a><figcaption class='ok'>t=30.0 s · GT Pull · net Pull · DSP Palm Hold</figcaption></figure>
+<figure><a href='screenshots/shot_0016.png'><img src='screenshots/shot_0016.png' loading='lazy'></a><figcaption class=''>t=32.0 s · GT Idle · net Pull · DSP Pull</figcaption></figure>
+<figure><a href='screenshots/shot_0017.png'><img src='screenshots/shot_0017.png' loading='lazy'></a><figcaption class='ok'>t=34.0 s · GT Pull · net Pull · DSP Push</figcaption></figure>
+<figure><a href='screenshots/shot_0018.png'><img src='screenshots/shot_0018.png' loading='lazy'></a><figcaption class='ok'>t=36.0 s · GT Pull · net Pull · DSP Palm Hold</figcaption></figure>
+<figure><a href='screenshots/shot_0019.png'><img src='screenshots/shot_0019.png' loading='lazy'></a><figcaption class='ok'>t=38.0 s · GT Pull · net Pull · DSP Pull</figcaption></figure>
+<figure><a href='screenshots/shot_0020.png'><img src='screenshots/shot_0020.png' loading='lazy'></a><figcaption class='ok'>t=40.0 s · GT Pull · net Pull · DSP Pull</figcaption></figure>
+<figure><a href='screenshots/shot_0021.png'><img src='screenshots/shot_0021.png' loading='lazy'></a><figcaption class=''>t=42.0 s · GT Idle · net Pull · DSP Palm Tilting</figcaption></figure>
+<figure><a href='screenshots/shot_0022.png'><img src='screenshots/shot_0022.png' loading='lazy'></a><figcaption class='ok'>t=44.0 s · GT Pull · net Pull · DSP Push</figcaption></figure>
+<figure><a href='screenshots/shot_0023.png'><img src='screenshots/shot_0023.png' loading='lazy'></a><figcaption class='ok'>t=46.0 s · GT Pull · net Pull · DSP Pull</figcaption></figure>
+<figure><a href='screenshots/shot_0024.png'><img src='screenshots/shot_0024.png' loading='lazy'></a><figcaption class='ok'>t=48.0 s · GT Pull · net Pull · DSP Pull</figcaption></figure>
+<figure><a href='screenshots/shot_0025.png'><img src='screenshots/shot_0025.png' loading='lazy'></a><figcaption class='ok'>t=50.0 s · GT Pull · net Pull · DSP Pull</figcaption></figure>
+<figure><a href='screenshots/shot_0026.png'><img src='screenshots/shot_0026.png' loading='lazy'></a><figcaption class=''>t=52.0 s · GT Idle · net Pull · DSP Pull</figcaption></figure>
+<figure><a href='screenshots/shot_0027.png'><img src='screenshots/shot_0027.png' loading='lazy'></a><figcaption class='bad'>t=54.0 s · GT Push · net Pull · DSP Palm Tilting</figcaption></figure>
+<figure><a href='screenshots/shot_0028.png'><img src='screenshots/shot_0028.png' loading='lazy'></a><figcaption class='bad'>t=56.0 s · GT Push · net Pull · DSP Push</figcaption></figure>
+<figure><a href='screenshots/shot_0029.png'><img src='screenshots/shot_0029.png' loading='lazy'></a><figcaption class='bad'>t=58.0 s · GT Push · net Pull · DSP Push</figcaption></figure>
+<figure><a href='screenshots/shot_0030.png'><img src='screenshots/shot_0030.png' loading='lazy'></a><figcaption class='bad'>t=60.0 s · GT Push · net Pull · DSP Push</figcaption></figure>
+<figure><a href='screenshots/shot_0031.png'><img src='screenshots/shot_0031.png' loading='lazy'></a><figcaption class=''>t=62.0 s · GT Idle · net Pull · DSP Pull</figcaption></figure>
+<figure><a href='screenshots/shot_0032.png'><img src='screenshots/shot_0032.png' loading='lazy'></a><figcaption class='bad'>t=64.0 s · GT Push · net Pull · DSP Palm Hold</figcaption></figure>
+<figure><a href='screenshots/shot_0033.png'><img src='screenshots/shot_0033.png' loading='lazy'></a><figcaption class='bad'>t=66.0 s · GT Push · net Pull · DSP Palm Hold</figcaption></figure>
+<figure><a href='screenshots/shot_0034.png'><img src='screenshots/shot_0034.png' loading='lazy'></a><figcaption class='bad'>t=68.0 s · GT Push · net Pull · DSP Push</figcaption></figure>
+<figure><a href='screenshots/shot_0035.png'><img src='screenshots/shot_0035.png' loading='lazy'></a><figcaption class='bad'>t=70.0 s · GT Push · net Pull · DSP Push</figcaption></figure>
+<figure><a href='screenshots/shot_0036.png'><img src='screenshots/shot_0036.png' loading='lazy'></a><figcaption class=''>t=72.0 s · GT Idle · net Pull · DSP Pull</figcaption></figure>
+<figure><a href='screenshots/shot_0037.png'><img src='screenshots/shot_0037.png' loading='lazy'></a><figcaption class='bad'>t=74.0 s · GT Palm_Hold · net Pull · DSP Push</figcaption></figure>
+<figure><a href='screenshots/shot_0038.png'><img src='screenshots/shot_0038.png' loading='lazy'></a><figcaption class='bad'>t=76.0 s · GT Palm_Hold · net Pull · DSP Palm Hold</figcaption></figure>
+<figure><a href='screenshots/shot_0039.png'><img src='screenshots/shot_0039.png' loading='lazy'></a><figcaption class='bad'>t=78.0 s · GT Palm_Hold · net Pull · DSP Palm Hold</figcaption></figure>
+<figure><a href='screenshots/shot_0040.png'><img src='screenshots/shot_0040.png' loading='lazy'></a><figcaption class='bad'>t=80.0 s · GT Palm_Hold · net Pull · DSP Palm Hold</figcaption></figure>
+<figure><a href='screenshots/shot_0041.png'><img src='screenshots/shot_0041.png' loading='lazy'></a><figcaption class=''>t=82.0 s · GT Palm_Hold · net Pull · DSP -</figcaption></figure>
+<figure><a href='screenshots/shot_0042.png'><img src='screenshots/shot_0042.png' loading='lazy'></a><figcaption class=''>t=84.0 s · GT Idle · net Pull · DSP Pull</figcaption></figure>
+<figure><a href='screenshots/shot_0043.png'><img src='screenshots/shot_0043.png' loading='lazy'></a><figcaption class='bad'>t=86.0 s · GT Push · net Pull · DSP Push</figcaption></figure>
+<figure><a href='screenshots/shot_0044.png'><img src='screenshots/shot_0044.png' loading='lazy'></a><figcaption class='bad'>t=88.0 s · GT Push · net Pull · DSP Palm Hold</figcaption></figure>
+<figure><a href='screenshots/shot_0045.png'><img src='screenshots/shot_0045.png' loading='lazy'></a><figcaption class='bad'>t=90.0 s · GT Push · net Pull · DSP Push</figcaption></figure>
+<figure><a href='screenshots/shot_0046.png'><img src='screenshots/shot_0046.png' loading='lazy'></a><figcaption class=''>t=92.0 s · GT Push · net Pull · DSP Palm Tilting</figcaption></figure>
+<figure><a href='screenshots/shot_0047.png'><img src='screenshots/shot_0047.png' loading='lazy'></a><figcaption class=''>t=94.0 s · GT Idle · net Pull · DSP Pull</figcaption></figure>
+<figure><a href='screenshots/shot_0048.png'><img src='screenshots/shot_0048.png' loading='lazy'></a><figcaption class='bad'>t=96.0 s · GT Palm_Hold · net Pull · DSP Push</figcaption></figure>
+<figure><a href='screenshots/shot_0049.png'><img src='screenshots/shot_0049.png' loading='lazy'></a><figcaption class='bad'>t=98.0 s · GT Palm_Hold · net Pull · DSP Push</figcaption></figure>
+<figure><a href='screenshots/shot_0050.png'><img src='screenshots/shot_0050.png' loading='lazy'></a><figcaption class='bad'>t=100.0 s · GT Palm_Hold · net Pull · DSP -</figcaption></figure>
+<figure><a href='screenshots/shot_0051.png'><img src='screenshots/shot_0051.png' loading='lazy'></a><figcaption class='bad'>t=102.0 s · GT Palm_Hold · net Pull · DSP Palm Hold</figcaption></figure>
+<figure><a href='screenshots/shot_0052.png'><img src='screenshots/shot_0052.png' loading='lazy'></a><figcaption class=''>t=104.0 s · GT Idle · net Pull · DSP Pull</figcaption></figure>
+<figure><a href='screenshots/shot_0053.png'><img src='screenshots/shot_0053.png' loading='lazy'></a><figcaption class='ok'>t=106.0 s · GT Pull · net Pull · DSP Push</figcaption></figure>
+<figure><a href='screenshots/shot_0054.png'><img src='screenshots/shot_0054.png' loading='lazy'></a><figcaption class='ok'>t=108.0 s · GT Pull · net Pull · DSP Pull</figcaption></figure>
+<figure><a href='screenshots/shot_0055.png'><img src='screenshots/shot_0055.png' loading='lazy'></a><figcaption class='ok'>t=110.0 s · GT Pull · net Pull · DSP Pull</figcaption></figure>
+<figure><a href='screenshots/shot_0056.png'><img src='screenshots/shot_0056.png' loading='lazy'></a><figcaption class='ok'>t=112.0 s · GT Pull · net Pull · DSP Palm Hold</figcaption></figure>
+<figure><a href='screenshots/shot_0057.png'><img src='screenshots/shot_0057.png' loading='lazy'></a><figcaption class=''>t=114.0 s · GT Idle · net Pull · DSP Palm Hold</figcaption></figure>
+<figure><a href='screenshots/shot_0058.png'><img src='screenshots/shot_0058.png' loading='lazy'></a><figcaption class=''>t=116.0 s · GT Push · net Pull · DSP Push</figcaption></figure>
+<figure><a href='screenshots/shot_0059.png'><img src='screenshots/shot_0059.png' loading='lazy'></a><figcaption class=''>t=118.0 s · GT Push · net Pull · DSP Palm Hold</figcaption></figure>
+</div>
+<h2>Report</h2><pre># gestureEdge x DiscoSim benchmark bench_20261201_191858: **PASS**
+
+Scene `configs/presets/gesture_table_colocated.yaml`, radar `bgt60tr13c_gesture` @ 5.0 Hz, 11 takes of [&#x27;Push&#x27;, &#x27;Pull&#x27;, &#x27;Hold&#x27;] (sweep), seed 0; 120.0 s simulated in 125.07 s wall (pace `virtual`, sense `lockstep`).
+
+## Gestures (vs simulator ground truth)
+
+| | network | drive DSP |
+|---|---|---|
+| take accuracy | 0.364 | 0.909 |
+| first correct after stroke start, p50 (s) | 0.14 | 1.71 |
+
+Per class: Palm_Hold net 0.0 / DSP 0.75 (n=4), Pull net 1.0 / DSP 1.0 (n=4), Push net 0.0 / DSP 1.0 (n=3)
+
+DSP Idle false-positive rate 0.727 (11 frames); network on Idle-only windows: {}
+
+Confusion (network): {&#x27;Palm_Hold -&gt; Pull&#x27;: 4, &#x27;Pull -&gt; Pull&#x27;: 4, &#x27;Push -&gt; Pull&#x27;: 3}
+
+Confusion (DSP): {&#x27;Palm_Hold -&gt; Palm Hold&#x27;: 3, &#x27;Palm_Hold -&gt; Pull&#x27;: 1, &#x27;Pull -&gt; Pull&#x27;: 4, &#x27;Push -&gt; Push&#x27;: 3}
+
+## Model
+
+`/home/cj/AIDisco/JetsonCA/simbench/src/gestureedge/dist/gestureedge-simbench-linux-arm64/sim_bench/_internal/artifacts/gesture_edge_bgt/best_gesture_edge.pt` (gesture_edge, window 40, 950148 params, 3.64 MB) on cuda (torch 2.10.0, 6 threads)
+
+| | n | p50 ms | p95 ms | max ms |
+|---|---|---|---|---|
+| in the GUI loop | 561 | 10.31 | 10.881 | 2162.508 |
+| isolated (batch 1) | 50 | 8.09 | 8.247 | 8.277 |
+
+Compute per forward: 870.4 MMAC (1.741 GFLOP), achieved 215.2 GFLOP/s at the isolated p50; by block (MMAC): {&#x27;cnn&#x27;: 828.38, &#x27;cross&#x27;: 21.05, &#x27;lstm&#x27;: 20.97, &#x27;head&#x27;: 0.03}
+
+Radar reliance (mean radar1 / radar2): [0.5, 0.5]
+
+## Simulation engine
+
+Budget 200.0 ms per frame; real-time factor sim-only **1.081**, end-to-end (sim + GUI worker) **0.959**
+
+| stage | p50 ms | p95 ms | max ms |
+|---|---|---|---|
+| frame (all) | 184.519 | 192.8 | 706.062 |
+| body pose | 42.574 | 44.667 | 50.373 |
+| radar synth radar1 | 47.195 | 54.526 | 494.608 |
+| radar synth radar2 | 54.548 | 56.055 | 104.874 |
+| BGT DSP radar1 | 19.747 | 21.989 | 70.779 |
+| BGT DSP radar2 | 19.723 | 20.759 | 22.953 |
+| GUI worker (preprocess + DSP + model + panels) | 18.877 | 19.833 | 2242.534 |
+
+## Memory &amp; performance: simulator vs model
+
+| | simulator instance | model | GUI worker (per frame) |
+|---|---|---|---|
+| RSS added when loaded (MB) | 11.0 | 148.5 | - |
+| RSS added by the first frames (working set, MB) | 618.5 (after 6 frames) | see RSS growth below | - |
+| data held (MB) | 7.35 (radars {&#x27;radar1&#x27;: 2.02, &#x27;radar2&#x27;: 2.02}, avatar 1.61, env 0.2) | params 3.62 + buffers 0.0 (950148 params; checkpoint 3.64) | - |
+| working memory per step (MB) | heap peak 10.88 per frame | input 0.938; RSS growth 0.0; GPU activations 10.56 | - |
+| wall ms p50 / p95 | 184.519 / 192.8 per frame (budget 200.0) | 10.31 / 10.881 per inference (isolated 8.09 / 8.247) | 18.877 / 19.833 |
+| CPU ms p50 / p95 | 167.332 / 174.456 | 12.831 / 13.708 | 18.415 / 19.389 |
+| CPU cores busy | 0.9 | 0.97 (6 torch threads, cuda) | - |
+
+Process: RSS peak 1699.8 MB (mean 1253.5), growth during the run 1016.5 MB, CPU 122.8 % mean, GPU peak 101.4 MB
+
+RSS by phase: start (python + numpy) 44.7 MB -&gt; torch + gestureEdge imported 496.9 MB -&gt; simulator built 507.9 MB -&gt; model loaded 656.4 MB -&gt; sim frame 0 rendered 897.2 MB -&gt; sim frame 5 rendered 1274.9 MB -&gt; run end 1672.9 MB
+
+![memory](memory.png)
+
+cProfile own time by package (main): other 60.9 %, builtin 38.9 %, radar_utils/cv2 0.2 %
+
+Resources: {&#x27;rss_mb&#x27;: {&#x27;mean&#x27;: 1263.9, &#x27;max&#x27;: 1782.6}, &#x27;cpu_proc_pct&#x27;: {&#x27;mean&#x27;: 122.3, &#x27;max&#x27;: 595.7}, &#x27;cpu_sys_pct&#x27;: {&#x27;mean&#x27;: 21.3, &#x27;max&#x27;: 100.0}, &#x27;gpu_alloc_mb&#x27;: {&#x27;mean&#x27;: 10.6, &#x27;max&#x27;: 89.5}, &#x27;gpu_peak_mb&#x27;: {&#x27;mean&#x27;: 67.5, &#x27;max&#x27;: 101.4}}
+
+## Screenshots
+
+60 screenshots in `screenshots/` (every 10 frames, 1118.5 ms each, camera render); open `index.html` for the gallery.
+
+![run](run.gif)
+
+![timeline](timeline.png)
+
+
+Environment: {&#x27;python&#x27;: &#x27;3.10.20&#x27;, &#x27;os&#x27;: &#x27;Linux-5.15.148-tegra-aarch64-with-glibc2.35&#x27;, &#x27;cpu_count&#x27;: 6, &#x27;ci&#x27;: False, &#x27;commit&#x27;: None, &#x27;pipeline&#x27;: None, &#x27;torch&#x27;: &#x27;2.10.0&#x27;, &#x27;cuda&#x27;: True, &#x27;gpu&#x27;: &#x27;Orin&#x27;, &#x27;tk&#x27;: &#x27;tkinter&#x27;}
+Roots: {&#x27;gestureedge&#x27;: &#x27;/home/cj/AIDisco/JetsonCA/simbench/src/gestureedge/dist/gestureedge-simbench-linux-arm64/sim_bench/_internal&#x27;, &#x27;discosim&#x27;: &#x27;/home/cj/AIDisco/JetsonCA/simbench/src/gestureedge/dist/gestureedge-simbench-linux-arm64/sim_bench/_internal&#x27;}
+</pre>
+</body></html>

@@ -1,0 +1,17 @@
+sim_bench_net_take_acc 0.364
+sim_bench_dsp_take_acc 0.909
+sim_bench_infer_loop_p50_ms 10.31
+sim_bench_infer_loop_p95_ms 10.881
+sim_bench_infer_micro_p50_ms 8.09
+sim_bench_sim_frame_p50_ms 184.519
+sim_bench_sim_rtf 1.081
+sim_bench_e2e_rtf 0.959
+sim_bench_rss_max_mb 1782.6
+sim_bench_sim_rss_mb 11.0
+sim_bench_sim_working_set_mb 618.5
+sim_bench_sim_frame_cpu_ms 167.332
+sim_bench_sim_frame_heap_peak_mb 10.88
+sim_bench_model_rss_mb 148.5
+sim_bench_model_params_mb 3.62
+sim_bench_model_infer_cpu_ms 12.831
+sim_bench_model_gpu_activation_mb 10.56

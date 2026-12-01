@@ -1,0 +1,910 @@
+{
+ "status": "pass",
+ "stage": "done",
+ "run_id": "ifx_20261201_193633",
+ "args": {
+  "takes_per_class": 6,
+  "characters": "test",
+  "seeds": "0,1,2,3,4",
+  "models": "cnn,tcn",
+  "seed0": 500000,
+  "batch": 8,
+  "device": "cuda",
+  "gestureedge_root": null,
+  "discosim_root": null,
+  "micro_iters": 30,
+  "torch_profile": true,
+  "no_cprofile": false,
+  "min_f1": null,
+  "out": "/home/cj/AIDisco/JetsonCA/simbench/reports/2026-12-01_jetson-orin/gestureedge/sim_bench_out"
+ },
+ "error": null,
+ "gates": [],
+ "env": {
+  "python": "3.10.20",
+  "os": "Linux-5.15.148-tegra-aarch64-with-glibc2.35",
+  "cpu_count": 6,
+  "torch": "2.10.0",
+  "cuda": true,
+  "gpu": "Orin"
+ },
+ "reference": {
+  "sim_pretrained_cnn": {
+   "sim_test_f1": 0.933,
+   "real_test_f1": 0.656,
+   "note": "100 % simulated (v4 data, 3 seeds): held-out simulated characters 0.933, real people u2 + u8 0.656"
+  },
+  "sim_pretrained_tcn": {
+   "sim_test_f1": 0.952,
+   "real_test_f1": 0.621,
+   "note": "100 % simulated: held-out simulated characters 0.952, real people u2 + u8 0.621"
+  },
+  "judge": {
+   "sim_test_f1": {
+    "cnn": 0.331,
+    "tcn": 0.274
+   },
+   "real_test_f1": {
+    "cnn": 0.997,
+    "tcn": 0.928
+   },
+   "note": "real-only models at export (judge.json), simulated test characters of IFX_60GHz_poc_v4"
+  }
+ },
+ "roots": {
+  "gestureedge": "/home/cj/AIDisco/JetsonCA/simbench/src/gestureedge/dist/gestureedge-simbench-linux-arm64/sim_bench/_internal",
+  "discosim": "/home/cj/AIDisco/JetsonCA/simbench/src/gestureedge/dist/gestureedge-simbench-linux-arm64/sim_bench/_internal"
+ },
+ "model_profile": {
+  "cnn": {
+   "params": 389509,
+   "latency_ms_batch1": {
+    "n": 30,
+    "mean": 10.667,
+    "p50": 10.663,
+    "p95": 10.7,
+    "max": 10.721
+   },
+   "compute": {
+    "mmacs": 2090.6,
+    "gflops": 4.181,
+    "achieved_gflops_per_s": 392.1,
+    "mmacs_by_block": {
+     "enc": 2090.6,
+     "head": 0.03
+    },
+    "mmacs_by_op": {
+     "conv2d": 2064.38,
+     "linear": 26.25
+    },
+    "counted": "conv1d/2d/3d, linear, multihead_attention (Tq,Tk), transformer_encoder_layer, lstm/gru/rnn",
+    "excluded": "norm, activation, pooling, softmax, elementwise"
+   }
+  },
+  "tcn": {
+   "params": 785797,
+   "latency_ms_batch1": {
+    "n": 30,
+    "mean": 11.746,
+    "p50": 11.721,
+    "p95": 11.924,
+    "max": 11.936
+   },
+   "compute": {
+    "mmacs": 2130.0,
+    "gflops": 4.26,
+    "achieved_gflops_per_s": 363.4,
+    "mmacs_by_block": {
+     "enc": 2090.6,
+     "temporal": 39.32,
+     "head": 0.03
+    },
+    "mmacs_by_op": {
+     "conv2d": 2064.38,
+     "linear": 26.25,
+     "conv1d": 39.32
+    },
+    "counted": "conv1d/2d/3d, linear, multihead_attention (Tq,Tk), transformer_encoder_layer, lstm/gru/rnn",
+    "excluded": "norm, activation, pooling, softmax, elementwise"
+   }
+  },
+  "judge": {
+   "params": 1175306,
+   "latency_ms_batch1": {
+    "n": 30,
+    "mean": 22.705,
+    "p50": 22.699,
+    "p95": 22.753,
+    "max": 22.868
+   },
+   "note": "TorchScript CNN + TCN ensemble (MACs = sum of the two sim-pretrained architectures)",
+   "mmacs_est": 4220.6
+  }
+ },
+ "characters": [
+  "rb_female_adult_02",
+  "rb_female_adult_03",
+  "rb_female_adult_10",
+  "rb_male_adult_04",
+  "rb_male_adult_05",
+  "rb_male_adult_21"
+ ],
+ "n_takes": 30,
+ "simulator": {
+  "takes": 30,
+  "wall_s": 256.1,
+  "take_s": {
+   "n": 30,
+   "mean": 8.534,
+   "p50": 8.192,
+   "p95": 10.841,
+   "max": 11.202
+  },
+  "setup_s": {
+   "n": 30,
+   "mean": 3.092,
+   "p50": 2.682,
+   "p95": 5.352,
+   "max": 5.497
+  },
+  "body_ms": {
+   "n": 3000,
+   "mean": 27.832,
+   "p50": 28.143,
+   "p95": 29.813,
+   "max": 44.611
+  },
+  "radar_ms": {
+   "n": 3000,
+   "mean": 22.645,
+   "p50": 22.905,
+   "p95": 24.823,
+   "max": 38.26
+  },
+  "dsp_ms": {
+   "n": 3000,
+   "mean": 3.92,
+   "p50": 3.889,
+   "p95": 4.037,
+   "max": 8.716
+  },
+  "rtf": 0.352
+ },
+ "results": {
+  "sim_pretrained_cnn": {
+   "ensemble": {
+    "acc": 0.967,
+    "macro_f1": 0.966,
+    "f1": {
+     "Push": 0.909,
+     "SwipeLeft": 1.0,
+     "SwipeRight": 0.923,
+     "SwipeUp": 1.0,
+     "SwipeDown": 1.0
+    },
+    "recall": {
+     "Push": 0.833,
+     "SwipeLeft": 1.0,
+     "SwipeRight": 1.0,
+     "SwipeUp": 1.0,
+     "SwipeDown": 1.0
+    },
+    "confusion": [
+     [
+      5,
+      0,
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      6,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      6,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      6,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      6
+     ]
+    ]
+   },
+   "per_seed": [
+    {
+     "seed": 0,
+     "acc": 0.9,
+     "macro_f1": 0.897
+    },
+    {
+     "seed": 1,
+     "acc": 0.933,
+     "macro_f1": 0.929
+    },
+    {
+     "seed": 2,
+     "acc": 1.0,
+     "macro_f1": 1.0
+    },
+    {
+     "seed": 3,
+     "acc": 0.967,
+     "macro_f1": 0.966
+    },
+    {
+     "seed": 4,
+     "acc": 0.9,
+     "macro_f1": 0.889
+    }
+   ],
+   "macro_f1_mean": 0.936,
+   "macro_f1_sd": 0.042,
+   "p_true_mean": 0.754,
+   "pred": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    1,
+    2,
+    3,
+    4,
+    0,
+    2,
+    3,
+    4,
+    0,
+    1,
+    3,
+    4,
+    0,
+    1,
+    2,
+    4,
+    2,
+    1,
+    2,
+    3,
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "sim_pretrained_tcn": {
+   "ensemble": {
+    "acc": 1.0,
+    "macro_f1": 1.0,
+    "f1": {
+     "Push": 1.0,
+     "SwipeLeft": 1.0,
+     "SwipeRight": 1.0,
+     "SwipeUp": 1.0,
+     "SwipeDown": 1.0
+    },
+    "recall": {
+     "Push": 1.0,
+     "SwipeLeft": 1.0,
+     "SwipeRight": 1.0,
+     "SwipeUp": 1.0,
+     "SwipeDown": 1.0
+    },
+    "confusion": [
+     [
+      6,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      6,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      6,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      6,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      6
+     ]
+    ]
+   },
+   "per_seed": [
+    {
+     "seed": 0,
+     "acc": 1.0,
+     "macro_f1": 1.0
+    },
+    {
+     "seed": 1,
+     "acc": 0.967,
+     "macro_f1": 0.966
+    },
+    {
+     "seed": 2,
+     "acc": 0.967,
+     "macro_f1": 0.966
+    },
+    {
+     "seed": 3,
+     "acc": 0.967,
+     "macro_f1": 0.966
+    },
+    {
+     "seed": 4,
+     "acc": 0.967,
+     "macro_f1": 0.966
+    }
+   ],
+   "macro_f1_mean": 0.973,
+   "macro_f1_sd": 0.014,
+   "p_true_mean": 0.883,
+   "pred": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    1,
+    2,
+    3,
+    4,
+    0,
+    2,
+    3,
+    4,
+    0,
+    1,
+    3,
+    4,
+    0,
+    1,
+    2,
+    4,
+    0,
+    1,
+    2,
+    3,
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "judge": {
+   "ensemble": {
+    "acc": 0.433,
+    "macro_f1": 0.369,
+    "f1": {
+     "Push": 0.5,
+     "SwipeLeft": 0.25,
+     "SwipeRight": 0.429,
+     "SwipeUp": 0.0,
+     "SwipeDown": 0.667
+    },
+    "recall": {
+     "Push": 0.833,
+     "SwipeLeft": 0.167,
+     "SwipeRight": 0.5,
+     "SwipeUp": 0.0,
+     "SwipeDown": 0.667
+    },
+    "confusion": [
+     [
+      5,
+      0,
+      1,
+      0,
+      0
+     ],
+     [
+      2,
+      1,
+      2,
+      0,
+      1
+     ],
+     [
+      3,
+      0,
+      3,
+      0,
+      0
+     ],
+     [
+      4,
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      2,
+      0,
+      4
+     ]
+    ]
+   },
+   "p_true_mean": 0.42,
+   "pred": [
+    0,
+    1,
+    0,
+    0,
+    4,
+    0,
+    2,
+    4,
+    4,
+    0,
+    2,
+    0,
+    4,
+    0,
+    2,
+    0,
+    2,
+    0,
+    2,
+    2,
+    2,
+    0,
+    4,
+    0,
+    0,
+    2,
+    0,
+    0,
+    1,
+    4
+   ]
+  }
+ },
+ "takes": [
+  {
+   "gesture": "Push",
+   "character": "rb_female_adult_02",
+   "seed": 1111281,
+   "stroke_s": [
+    0.5230470215789196,
+    0.8889089764013604
+   ],
+   "sim_pretrained_cnn": "Push",
+   "sim_pretrained_tcn": "Push",
+   "judge": "Push"
+  },
+  {
+   "gesture": "SwipeLeft",
+   "character": "rb_female_adult_02",
+   "seed": 896731,
+   "stroke_s": [
+    1.0417252714413234,
+    1.4625533142439022
+   ],
+   "sim_pretrained_cnn": "SwipeLeft",
+   "sim_pretrained_tcn": "SwipeLeft",
+   "judge": "SwipeLeft"
+  },
+  {
+   "gesture": "SwipeRight",
+   "character": "rb_female_adult_02",
+   "seed": 734270,
+   "stroke_s": [
+    0.6200422788298021,
+    1.0342350219354501
+   ],
+   "sim_pretrained_cnn": "SwipeRight",
+   "sim_pretrained_tcn": "SwipeRight",
+   "judge": "Push"
+  },
+  {
+   "gesture": "SwipeUp",
+   "character": "rb_female_adult_02",
+   "seed": 1160909,
+   "stroke_s": [
+    1.4025228869928579,
+    1.8356616532799046
+   ],
+   "sim_pretrained_cnn": "SwipeUp",
+   "sim_pretrained_tcn": "SwipeUp",
+   "judge": "Push"
+  },
+  {
+   "gesture": "SwipeDown",
+   "character": "rb_female_adult_02",
+   "seed": 1331467,
+   "stroke_s": [
+    0.5602957687954081,
+    0.9692827303298295
+   ],
+   "sim_pretrained_cnn": "SwipeDown",
+   "sim_pretrained_tcn": "SwipeDown",
+   "judge": "SwipeDown"
+  },
+  {
+   "gesture": "SwipeLeft",
+   "character": "rb_female_adult_03",
+   "seed": 1224570,
+   "stroke_s": [
+    0.6084944079784602,
+    1.0367743427648761
+   ],
+   "sim_pretrained_cnn": "SwipeLeft",
+   "sim_pretrained_tcn": "SwipeLeft",
+   "judge": "Push"
+  },
+  {
+   "gesture": "SwipeRight",
+   "character": "rb_female_adult_03",
+   "seed": 1476915,
+   "stroke_s": [
+    1.7684433424188455,
+    2.1967584637265163
+   ],
+   "sim_pretrained_cnn": "SwipeRight",
+   "sim_pretrained_tcn": "SwipeRight",
+   "judge": "SwipeRight"
+  },
+  {
+   "gesture": "SwipeUp",
+   "character": "rb_female_adult_03",
+   "seed": 1264556,
+   "stroke_s": [
+    1.742587227512526,
+    2.1534731709495967
+   ],
+   "sim_pretrained_cnn": "SwipeUp",
+   "sim_pretrained_tcn": "SwipeUp",
+   "judge": "SwipeDown"
+  },
+  {
+   "gesture": "SwipeDown",
+   "character": "rb_female_adult_03",
+   "seed": 1016927,
+   "stroke_s": [
+    0.6233718368933482,
+    1.0422007497683885
+   ],
+   "sim_pretrained_cnn": "SwipeDown",
+   "sim_pretrained_tcn": "SwipeDown",
+   "judge": "SwipeDown"
+  },
+  {
+   "gesture": "Push",
+   "character": "rb_female_adult_03",
+   "seed": 781705,
+   "stroke_s": [
+    1.0698124454005313,
+    1.450724468818666
+   ],
+   "sim_pretrained_cnn": "Push",
+   "sim_pretrained_tcn": "Push",
+   "judge": "Push"
+  },
+  {
+   "gesture": "SwipeRight",
+   "character": "rb_female_adult_10",
+   "seed": 990105,
+   "stroke_s": [
+    0.8796654927229558,
+    1.2433384109165257
+   ],
+   "sim_pretrained_cnn": "SwipeRight",
+   "sim_pretrained_tcn": "SwipeRight",
+   "judge": "SwipeRight"
+  },
+  {
+   "gesture": "SwipeUp",
+   "character": "rb_female_adult_10",
+   "seed": 1222634,
+   "stroke_s": [
+    1.503270187319696,
+    1.8994145623682952
+   ],
+   "sim_pretrained_cnn": "SwipeUp",
+   "sim_pretrained_tcn": "SwipeUp",
+   "judge": "Push"
+  },
+  {
+   "gesture": "SwipeDown",
+   "character": "rb_female_adult_10",
+   "seed": 1483509,
+   "stroke_s": [
+    1.3716022188113968,
+    1.8366481107246695
+   ],
+   "sim_pretrained_cnn": "SwipeDown",
+   "sim_pretrained_tcn": "SwipeDown",
+   "judge": "SwipeDown"
+  },
+  {
+   "gesture": "Push",
+   "character": "rb_female_adult_10",
+   "seed": 1454371,
+   "stroke_s": [
+    1.3049116687465583,
+    1.6967825261768654
+   ],
+   "sim_pretrained_cnn": "Push",
+   "sim_pretrained_tcn": "Push",
+   "judge": "Push"
+  },
+  {
+   "gesture": "SwipeLeft",
+   "character": "rb_female_adult_10",
+   "seed": 978825,
+   "stroke_s": [
+    1.1267590303353117,
+    1.576877354555969
+   ],
+   "sim_pretrained_cnn": "SwipeLeft",
+   "sim_pretrained_tcn": "SwipeLeft",
+   "judge": "SwipeRight"
+  },
+  {
+   "gesture": "SwipeUp",
+   "character": "rb_male_adult_04",
+   "seed": 715891,
+   "stroke_s": [
+    1.5521919723131992,
+    1.9056881464931814
+   ],
+   "sim_pretrained_cnn": "SwipeUp",
+   "sim_pretrained_tcn": "SwipeUp",
+   "judge": "Push"
+  },
+  {
+   "gesture": "SwipeDown",
+   "character": "rb_male_adult_04",
+   "seed": 1019542,
+   "stroke_s": [
+    1.2353052266685751,
+    1.6029109774958386
+   ],
+   "sim_pretrained_cnn": "SwipeDown",
+   "sim_pretrained_tcn": "SwipeDown",
+   "judge": "SwipeRight"
+  },
+  {
+   "gesture": "Push",
+   "character": "rb_male_adult_04",
+   "seed": 879609,
+   "stroke_s": [
+    1.7516544629176731,
+    2.170189238216988
+   ],
+   "sim_pretrained_cnn": "Push",
+   "sim_pretrained_tcn": "Push",
+   "judge": "Push"
+  },
+  {
+   "gesture": "SwipeLeft",
+   "character": "rb_male_adult_04",
+   "seed": 570070,
+   "stroke_s": [
+    0.9643408251702474,
+    1.4081849862348599
+   ],
+   "sim_pretrained_cnn": "SwipeLeft",
+   "sim_pretrained_tcn": "SwipeLeft",
+   "judge": "SwipeRight"
+  },
+  {
+   "gesture": "SwipeRight",
+   "character": "rb_male_adult_04",
+   "seed": 1344234,
+   "stroke_s": [
+    1.1234008657325272,
+    1.559155792502959
+   ],
+   "sim_pretrained_cnn": "SwipeRight",
+   "sim_pretrained_tcn": "SwipeRight",
+   "judge": "SwipeRight"
+  },
+  {
+   "gesture": "SwipeDown",
+   "character": "rb_male_adult_05",
+   "seed": 618359,
+   "stroke_s": [
+    1.1572891771530696,
+    1.6196007679069617
+   ],
+   "sim_pretrained_cnn": "SwipeDown",
+   "sim_pretrained_tcn": "SwipeDown",
+   "judge": "SwipeRight"
+  },
+  {
+   "gesture": "Push",
+   "character": "rb_male_adult_05",
+   "seed": 995416,
+   "stroke_s": [
+    1.0858614362601449,
+    1.459224265450304
+   ],
+   "sim_pretrained_cnn": "SwipeRight",
+   "sim_pretrained_tcn": "Push",
+   "judge": "Push"
+  },
+  {
+   "gesture": "SwipeLeft",
+   "character": "rb_male_adult_05",
+   "seed": 1261826,
+   "stroke_s": [
+    1.6000603625878447,
+    1.9682594537882327
+   ],
+   "sim_pretrained_cnn": "SwipeLeft",
+   "sim_pretrained_tcn": "SwipeLeft",
+   "judge": "SwipeDown"
+  },
+  {
+   "gesture": "SwipeRight",
+   "character": "rb_male_adult_05",
+   "seed": 1129675,
+   "stroke_s": [
+    1.1055448866041198,
+    1.4921351759394361
+   ],
+   "sim_pretrained_cnn": "SwipeRight",
+   "sim_pretrained_tcn": "SwipeRight",
+   "judge": "Push"
+  },
+  {
+   "gesture": "SwipeUp",
+   "character": "rb_male_adult_05",
+   "seed": 659467,
+   "stroke_s": [
+    1.4520531864783084,
+    1.895161912501812
+   ],
+   "sim_pretrained_cnn": "SwipeUp",
+   "sim_pretrained_tcn": "SwipeUp",
+   "judge": "Push"
+  },
+  {
+   "gesture": "Push",
+   "character": "rb_male_adult_21",
+   "seed": 730485,
+   "stroke_s": [
+    1.225580697412965,
+    1.6648040582209955
+   ],
+   "sim_pretrained_cnn": "Push",
+   "sim_pretrained_tcn": "Push",
+   "judge": "SwipeRight"
+  },
+  {
+   "gesture": "SwipeLeft",
+   "character": "rb_male_adult_21",
+   "seed": 1139715,
+   "stroke_s": [
+    1.2927561480971694,
+    1.7468644112774951
+   ],
+   "sim_pretrained_cnn": "SwipeLeft",
+   "sim_pretrained_tcn": "SwipeLeft",
+   "judge": "Push"
+  },
+  {
+   "gesture": "SwipeRight",
+   "character": "rb_male_adult_21",
+   "seed": 1131967,
+   "stroke_s": [
+    0.8910194823743848,
+    1.332679044990637
+   ],
+   "sim_pretrained_cnn": "SwipeRight",
+   "sim_pretrained_tcn": "SwipeRight",
+   "judge": "Push"
+  },
+  {
+   "gesture": "SwipeUp",
+   "character": "rb_male_adult_21",
+   "seed": 823242,
+   "stroke_s": [
+    1.3004409549724998,
+    1.6577983977529986
+   ],
+   "sim_pretrained_cnn": "SwipeUp",
+   "sim_pretrained_tcn": "SwipeUp",
+   "judge": "SwipeLeft"
+  },
+  {
+   "gesture": "SwipeDown",
+   "character": "rb_male_adult_21",
+   "seed": 666351,
+   "stroke_s": [
+    1.2819569852951567,
+    1.7076441885193914
+   ],
+   "sim_pretrained_cnn": "SwipeDown",
+   "sim_pretrained_tcn": "SwipeDown",
+   "judge": "SwipeDown"
+  }
+ ],
+ "resources": {
+  "rss_mb": {
+   "mean": 2196.7,
+   "max": 2824.1
+  },
+  "cpu_proc_pct": {
+   "mean": 97.4,
+   "max": 100.8
+  },
+  "cpu_sys_pct": {
+   "mean": 18.1,
+   "max": 49.2
+  },
+  "gpu_alloc_mb": {
+   "mean": 38.7,
+   "max": 57.0
+  },
+  "gpu_peak_mb": {
+   "mean": 110.3,
+   "max": 475.7
+  }
+ },
+ "total_wall_s": 265.0,
+ "cprofile_buckets": {
+  "simulate": {
+   "other": {
+    "s": 207.8,
+    "pct": 81.1
+   },
+   "builtin": {
+    "s": 48.32,
+    "pct": 18.9
+   }
+  },
+  "model": {
+   "builtin": {
+    "s": 3.81,
+    "pct": 89.8
+   },
+   "other": {
+    "s": 0.43,
+    "pct": 10.2
+   }
+  }
+ }
+}

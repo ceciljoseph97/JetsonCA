@@ -1,0 +1,36 @@
+roots {'gestureedge': '/home/cj/AIDisco/JetsonCA/simbench/src/gestureedge/dist/gestureedge-simbench-linux-arm64/sim_bench/_internal', 'discosim': '/home/cj/AIDisco/JetsonCA/simbench/src/gestureedge/dist/gestureedge-simbench-linux-arm64/sim_bench/_internal'}
+[ifx] models: cnn x5, tcn x5, judge
+[ifx] take 1/30: Push       rb_female_adult_02       seed 1111281 9.5 s
+[ifx] take 2/30: SwipeLeft  rb_female_adult_02       seed 896731 8.2 s
+[ifx] take 3/30: SwipeRight rb_female_adult_02       seed 734270 8.1 s
+[ifx] take 4/30: SwipeUp    rb_female_adult_02       seed 1160909 8.3 s
+[ifx] take 5/30: SwipeDown  rb_female_adult_02       seed 1331467 8.1 s
+[ifx] take 6/30: SwipeLeft  rb_female_adult_03       seed 1224570 11.2 s
+[ifx] take 7/30: SwipeRight rb_female_adult_03       seed 1476915 8.4 s
+[ifx] take 8/30: SwipeUp    rb_female_adult_03       seed 1264556 8.4 s
+[ifx] take 9/30: SwipeDown  rb_female_adult_03       seed 1016927 8.4 s
+[ifx] take 10/30: Push       rb_female_adult_03       seed 781705 8.4 s
+[ifx] take 11/30: SwipeRight rb_female_adult_10       seed 990105 10.0 s
+[ifx] take 12/30: SwipeUp    rb_female_adult_10       seed 1222634 7.7 s
+[ifx] take 13/30: SwipeDown  rb_female_adult_10       seed 1483509 7.8 s
+[ifx] take 14/30: Push       rb_female_adult_10       seed 1454371 7.8 s
+[ifx] take 15/30: SwipeLeft  rb_female_adult_10       seed 978825 7.6 s
+[ifx] take 16/30: SwipeUp    rb_male_adult_04         seed 715891 11.0 s
+[ifx] take 17/30: SwipeDown  rb_male_adult_04         seed 1019542 8.3 s
+[ifx] take 18/30: Push       rb_male_adult_04         seed 879609 8.3 s
+[ifx] take 19/30: SwipeLeft  rb_male_adult_04         seed 570070 8.1 s
+[ifx] take 20/30: SwipeRight rb_male_adult_04         seed 1344234 8.4 s
+[ifx] take 21/30: SwipeDown  rb_male_adult_05         seed 618359 10.6 s
+[ifx] take 22/30: Push       rb_male_adult_05         seed 995416 7.9 s
+[ifx] take 23/30: SwipeLeft  rb_male_adult_05         seed 1261826 8.1 s
+[ifx] take 24/30: SwipeRight rb_male_adult_05         seed 1129675 8.1 s
+[ifx] take 25/30: SwipeUp    rb_male_adult_05         seed 659467 8.2 s
+[ifx] take 26/30: Push       rb_male_adult_21         seed 730485 10.4 s
+[ifx] take 27/30: SwipeLeft  rb_male_adult_21         seed 1139715 7.7 s
+[ifx] take 28/30: SwipeRight rb_male_adult_21         seed 1131967 7.7 s
+[ifx] take 29/30: SwipeUp    rb_male_adult_21         seed 823242 7.6 s
+[ifx] take 30/30: SwipeDown  rb_male_adult_21         seed 666351 7.7 s
+[ifx] sim_pretrained_cnn   macro-F1 0.966 acc 0.967 recall {'Push': 0.833, 'SwipeLeft': 1.0, 'SwipeRight': 1.0, 'SwipeUp': 1.0, 'SwipeDown': 1.0}
+[ifx] sim_pretrained_tcn   macro-F1 1.0 acc 1.0 recall {'Push': 1.0, 'SwipeLeft': 1.0, 'SwipeRight': 1.0, 'SwipeUp': 1.0, 'SwipeDown': 1.0}
+[ifx] judge                macro-F1 0.369 acc 0.433 recall {'Push': 0.833, 'SwipeLeft': 0.167, 'SwipeRight': 0.5, 'SwipeUp': 0.0, 'SwipeDown': 0.667}
+IFX BENCH PASS -> /home/cj/AIDisco/JetsonCA/simbench/reports/2026-12-01_jetson-orin/gestureedge/sim_bench_out/ifx/ifx_20261201_193633

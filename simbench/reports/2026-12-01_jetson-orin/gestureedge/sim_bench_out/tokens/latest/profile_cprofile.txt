@@ -1,0 +1,48 @@
+         48509206 function calls (47709307 primitive calls) in 654.775 seconds
+
+   Ordered by: cumulative time
+   List reduced from 890 to 40 due to restriction <40>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        7    0.675    0.096  654.802   93.543 token_bench.py:125(run_condition)
+     6585    0.656    0.000  489.318    0.074 token_bench.py:89(map)
+     4783    3.954    0.001  243.439    0.051 discosim/sensors/radar/fast.py:204(frame)
+    15570    0.570    0.000  161.306    0.010 torch/utils/_contextlib.py:120(decorate_context)
+     4783    0.153    0.000  150.524    0.031 token_bench.py:79(body)
+     3583    0.036    0.000  150.320    0.042 discosim/engine.py:258(body)
+     3583    0.921    0.000  150.284    0.042 discosim/avatar/skinned.py:263(surface_and_velocity)
+     7166    0.219    0.000  149.363    0.021 discosim/avatar/skinned.py:260(surface)
+     4785   43.932    0.009  147.668    0.031 discosim/sensors/radar/fast.py:100(scatterers)
+     7166    0.435    0.000  120.226    0.017 discosim/avatar/skinned.py:207(pose_source)
+     7785    2.726    0.000   97.859    0.013 gestureEdge/live_tokens.py:78(predict)
+     9568   18.767    0.002   81.834    0.009 discosim/sensors/radar/fast.py:181(_synth)
+341364/100617    2.085    0.000   80.751    0.001 torch/nn/modules/module.py:1772(_wrapped_call_impl)
+341364/100617    2.965    0.000   80.094    0.001 torch/nn/modules/module.py:1780(_call_impl)
+     7736    9.856    0.001   76.958    0.010 gestureEdge/token_model.py:134(forward_features)
+     4783    0.317    0.000   72.766    0.015 token_bench.py:96(<listcomp>)
+    14349   14.648    0.001   71.965    0.005 discosim/sensors/radar/bgt_dsp.py:32(compute_doppler_map)
+     4783   42.018    0.009   67.119    0.014 discosim/sensors/radar/fast.py:68(transmission)
+     7785    0.733    0.000   61.939    0.008 gestureEdge/live_tokens.py:68(push)
+    35822   43.386    0.001   44.266    0.001 discosim/avatar/skinned.py:169(joint_world)
+    25040   43.297    0.002   43.297    0.002 {method 'cpu' of 'torch._C.TensorBase' objects}
+     7166    0.223    0.000   42.422    0.006 discosim/avatar/motion.py:277(pose)
+   626134   36.084    0.000   36.084    0.000 {method 'reduce' of 'numpy.ufunc' objects}
+     7162    1.220    0.000   32.934    0.005 discosim/avatar/gesture.py:327(apply)
+    14349   13.073    0.001   32.479    0.002 discosim/sensors/radar/bgt_dsp.py:43(fft_spectrum)
+    38778    1.395    0.000   30.215    0.001 torch/nn/modules/container.py:248(forward)
+     7166   20.250    0.003   28.918    0.004 discosim/avatar/skinned.py:197(skin)
+     4785   18.751    0.004   25.376    0.005 discosim/sensors/radar/fast.py:83(_facets)
+    28698    0.169    0.000   25.207    0.001 numpy/fft/_pocketfft.py:122(fft)
+    28698    0.176    0.000   24.995    0.001 numpy/fft/_pocketfft.py:49(_raw_fft)
+    28698   24.792    0.001   24.792    0.001 {built-in method numpy.fft._pocketfft_internal.execute}
+     7785    0.159    0.000   22.709    0.003 gestureEdge/timing.py:205(push)
+     7736    0.624    0.000   22.668    0.003 torch/nn/modules/transformer.py:407(forward)
+     7162    2.980    0.000   22.211    0.003 discosim/avatar/gesture.py:171(body_motion)
+     7785    0.348    0.000   21.910    0.003 gestureEdge/timing.py:73(update)
+     7785    0.207    0.000   21.820    0.003 gestureEdge/token_model.py:127(encode_frames)
+     4783   11.779    0.002   21.656    0.005 discosim/sensors/radar/bgt_dsp.py:54(do_preprocessing)
+     7785    1.789    0.000   21.520    0.003 gestureEdge/timing.py:114(_fit)
+     7785    0.153    0.000   21.289    0.003 gestureEdge/model.py:48(forward)
+    15472    2.350    0.000   20.164    0.001 torch/nn/modules/transformer.py:799(forward)
+
+
